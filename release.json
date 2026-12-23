@@ -1,22 +1,10 @@
 {
-  "name": "sutra-release",
+  "name": "yuezang-site",
   "title": "阅藏",
   "version": "1.0.4",
-  "generatedAt": "2026-12-23T12:56:50.393Z",
-  "packageCount": 4,
+  "generatedAt": "2026-12-23T15:29:39.190Z",
+  "packageCount": 5,
   "packages": [
-    {
-      "platform": "macos",
-      "arch": "arm64",
-      "version": "1.0.4",
-      "ext": "dmg",
-      "name": "sutra-macos-arm64-jk-v1.0.4.dmg",
-      "size": 769690908,
-      "sha256": "4b5ea5039f2ec717b58afc40b27a33b17a107b8f276a2d35dad28a7de12a88a6",
-      "packagedAt": "2026-12-20T14:06:12.533Z",
-      "path": "packages/sutra-macos-arm64-jk-v1.0.4.dmg",
-      "source": "dist/sutra-macos/sutra-macos-arm64-jk-v1.0.4.dmg"
-    },
     {
       "platform": "android",
       "arch": "universal",
@@ -25,9 +13,21 @@
       "name": "sutra-android-universal-jk-v1.0.4.apk",
       "size": 770463579,
       "sha256": "96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1",
-      "packagedAt": "2026-12-17T14:25:24.205Z",
-      "path": "packages/sutra-android-universal-jk-v1.0.4.apk",
-      "source": "dist/sutra-android/sutra-android-universal-jk-v1.0.4.apk"
+      "packagedAt": "2026-12-20T14:11:39Z",
+      "path": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk",
+      "source": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk"
+    },
+    {
+      "platform": "macos",
+      "arch": "arm64",
+      "version": "1.0.4",
+      "ext": "dmg",
+      "name": "sutra-macos-arm64-jk-v1.0.4.dmg",
+      "size": 769693519,
+      "sha256": "1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477",
+      "packagedAt": "2026-12-20T14:13:17Z",
+      "path": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg",
+      "source": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg"
     },
     {
       "platform": "ios",
@@ -37,21 +37,33 @@
       "name": "sutra-ios-arm64-jk-v1.0.4.ipa",
       "size": 770675956,
       "sha256": "f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820",
-      "packagedAt": "2026-12-17T14:27:26.868Z",
-      "path": "packages/sutra-ios-arm64-jk-v1.0.4.ipa",
-      "source": "dist/sutra-ios/sutra-ios-arm64-jk-v1.0.4.ipa"
+      "packagedAt": "2026-12-20T14:12:00Z",
+      "path": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa",
+      "source": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa"
+    },
+    {
+      "platform": "windows",
+      "arch": "x64",
+      "version": "1.0.4",
+      "ext": "exe",
+      "name": "sutra-windows-x64-jk-v1.0.4.exe",
+      "size": 535844164,
+      "sha256": "42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6",
+      "packagedAt": "2026-12-20T16:13:22Z",
+      "path": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe",
+      "source": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe"
     },
     {
       "platform": "ohos",
       "arch": "universal",
       "version": "1.0.4",
-      "ext": "app",
-      "name": "sutra-ohos-universal-jk-v1.0.4.app",
-      "size": 832183575,
-      "sha256": "35bac7756079ea8f0e7a88921ed956eb4a2c0caf29bb8c1f69f01c53275cff3f",
-      "packagedAt": "2026-12-20T14:08:25.609Z",
-      "path": "packages/sutra-ohos-universal-jk-v1.0.4.app",
-      "source": "dist/sutra-ohos/sutra-ohos-universal-jk-v1.0.4.app"
+      "ext": "app.zip",
+      "name": "sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "size": 832226758,
+      "sha256": "ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0",
+      "packagedAt": "2026-12-20T16:16:50Z",
+      "path": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "source": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip"
     }
   ]
 }
