@@ -1,1 +1,0 @@
-../../dist/sutra-ohos/sutra-ohos-universal-jk-v1.0.4.app

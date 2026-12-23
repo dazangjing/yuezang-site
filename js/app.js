@@ -251,7 +251,7 @@
     wrap.textContent = '';
 
     if (!packages.length) {
-      wrap.appendChild(el('p', 'loading', 'dist/ 中尚无符合命名规范之安装包。'));
+      wrap.appendChild(el('p', 'loading', '尚无符合命名规范之安装包。'));
       return;
     }
 
@@ -328,7 +328,7 @@
       })
       .catch(function (err) {
         var box = document.getElementById('sys-card');
-        if (box) box.textContent = '清单载入失败：' + err.message + '（请先运行 node sutra-release/build.mjs）';
+        if (box) box.textContent = '清单载入失败：' + err.message + '（请先运行 node sync-release.mjs 生成清单）';
       });
   }
 

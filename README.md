@@ -10,10 +10,26 @@
 ⚠ **线上托管为腾讯云 COS，非 GitHub Pages** —— `www.yuezangjing.com` 之
 DNS 指向 COS（实测响应头含 `x-cos-*`），故**更新线上内容须上传静态文件
 至 COS 桶**；本目录之 `CNAME`（绑同一域名）使 GitHub Pages 之自动部署
-（`pages.yml`）虽**每次 push 皆成功**，却**不显现于该域名**（Pages 与
-COS 二者争同一域名）。二者择一：或改 DNS 指向 GitHub Pages，
-或保留 COS 而于每次更新后上传本目录（`release.json`／`release.js`
-须为 CI 自 GitHub Releases 生成之版 —— 见 `pages.yml`）。
+虽**每次 push 皆成功**，却**不显现于该域名**（Pages 与 COS 二者争同一
+域名）。二者择一：或改 DNS 指向 GitHub Pages，或保留 COS 而于每次更新后
+上传本目录（`release.json`／`release.js` 须为 `sync-release.mjs` 自
+GitHub Releases 生成之版）。
+
+本站原为 `dazangjing/sutra-web` 仓库之子目录 `sutra-release/`，
+现已**独立为新工程 `dazangjing/yuezang-site`**（2026-12-23）。
+yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用本仓库
+之 `sync-release.mjs` 更新清单与版本号并推送。
+
+## 构建与同步
+
+```bash
+node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./dist，可指 ../yuezangjing/dist），
+                              # 生成 release.json／release.js 与 packages/ 符号链接；
+                              # 所出清单 SHA-256 为本地产物，仅供预览
+node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、更新
+                              # index.html 版本号并 commit＋push（yuezangjing 发版时自动调用）
+npm test                      # 清单解析之测试
+```
 
 ## 一、下载地址（当前版本 v1.0.4）
 
@@ -31,7 +47,7 @@ COS 二者争同一域名）。二者择一：或改 DNS 指向 GitHub Pages，
 | iOS | [sutra-ios-arm64-jk-v1.0.4.ipa](https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa) |
 | 鸿蒙 | [sutra-ohos-universal-jk-v1.0.4.app.zip](https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip) |
 
-发布站清单由 `pages.yml` 自 GitHub Release 动态生成，线上以站点为准。
+发布站清单由 `sync-release.mjs` 自 GitHub Release 动态生成，线上以站点为准。
 
 ⚠ **体积单位为十进制 MB（SI，1 MB = 1,000,000 字节）** —— 与 F-Droid
 官方仓库之 `repo/index.xml` 同口径（其 1494.8 MB 亦然），故可直接比。
@@ -132,7 +148,7 @@ SHA-256 校验（**取自 GitHub Release 资产之 `digest` 字段**，
 ## 五、版本变化（v1.0.2 → v1.0.4）
 
 站点首页「版本变化」一节即此之摘要（详目见仓库之
-[`CHANGELOG.md`](../CHANGELOG.md)）。要者：
+[`CHANGELOG.md`](https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md)）。要者：
 
 - **一级目录重整** —— 新增「传灯」（历代祖师之档案，兼绘一生行迹之真地图）与
   「我的」（最近阅读／大家热读／书架／批注／纠错／分享）；一级目录由八项减为七项

@@ -1,2 +1,9 @@
 .DS_Store
+node_modules/
 
+# 本地预览生成物（build.mjs 产出，不入库）
+packages/
+.sha256-cache.json
+
+# release.json／release.js 由 sync-release.mjs 自 GitHub Releases 生成
+# （或 build-pages-manifest.mjs），入库发布 —— 勿手改。

@@ -1,54 +1,44 @@
 #!/usr/bin/env node
 /**
- * sutra-release · 构建脚本
+ * yuezang-site · 本地预览构建脚本
  *
- * 扫描仓库根 `dist/` 下各平台之安装包，生成：
+ * 扫描安装包目录（默认仓库根 `dist/`，可用第一个参数或环境变量
+ * `SUTRA_DIST_ROOT` 指定，如 `../yuezangjing/dist`），生成：
  *   1. `release.json` —— 机器可读之发布清单（平台／架构／版本／体积／SHA-256）
  *   2. `release.js`   —— 同一清单注入 `window.RELEASE_MANIFEST`（免 fetch，`file://` 亦可用）
- *   3. `packages/`    —— 指向 `dist/` 实际文件之符号链接（勿复制 800 MB 之体量）
- *   4. `privacy.html` —— 自 `packages/sutra-shared/public/privacy.md`
- *      （隐私声明之唯一真源）**整页**生成，故发布之声明与应用内声明恒同文；
- *      该页不与站内他页互链，亦不附加原文所无之文字
+ *   3. `packages/`    —— 指向安装包实际文件之符号链接（勿复制 800 MB 之体量）
+ *
+ * ⚠ 本脚本所出清单**仅供本地预览** —— 本地产物每次重建皆有微差
+ * （签名与打包时间戳），SHA-256 与已发布者不同。
+ * **正式发布之清单**由 `sync-release.mjs` 自 GitHub Releases 生成
+ * （SHA-256 取自资产之 `digest`，即发布时所上传者）。
+ *
+ * `privacy.html` 为入库之静态页，本脚本不再生成 ——
+ * 其真源为 yuezangjing 仓库之 `packages/sutra-shared/public/privacy.md`。
  *
  * 用法：
- *   node sutra-release/build.mjs
+ *   node build.mjs [安装包目录]
  *
- * 约定见根 AGENTS.md「打包产物之规范」：
- *   安装包命名 `sutra-{平台}-{架构缩写}-jk-v{版本}.{后缀}`。
+ * 安装包命名约定（见 yuezangjing 根 AGENTS.md「打包产物之规范」）：
+ *   `sutra-{平台}-{架构缩写}-jk-v{版本}.{后缀}`。
  * 不符合命名之文件不入清单（仅警告），以免杂乱之原名入发行目录。
  */
 
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { mkdir, readdir, lstat, rm, symlink, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(here, '..');
-const distRoot = path.join(repoRoot, 'dist');
-
-/**
- * 隐私声明页之正文区 —— 自 Markdown 真源生成
- *
- * 真源：`packages/sutra-shared/public/privacy.md`（唯一真源）；
- * 生成：应用内声明页之数据（`config/privacy.ts`）与本页之正文区。
- * 故发布之声明与应用内声明恒同文 —— 改文案只改 Markdown 一处。
- */
-function buildPrivacyPage() {
-  const py = process.platform === 'win32' ? 'python' : 'python3';
-  const script = path.join(repoRoot, 'packages', 'sutra-shared', 'scripts', 'build-privacy.py');
-  const res = spawnSync(py, [script], { cwd: repoRoot, stdio: 'inherit' });
-  if (res.status !== 0) {
-    throw new Error(`隐私声明生成失败（${res.status}）：${py} ${script}`);
-  }
-}
+const distRoot = path.resolve(
+  process.argv[2] || process.env.SUTRA_DIST_ROOT || path.join(here, 'dist')
+);
 
 /** 平台 → dist 子目录与后缀（顺序即页面陈列序）
  *
  * ⚠ 鸿蒙之产物为 **`.app`**（AppGallery 之应用包格式，内含 entry-default.hap），
- * 非 `.hap`（后者为侧载用之单模块包）—— 见根 `AGENTS.md`「打包产物之规范」。
+ * 非 `.hap`（后者为侧载用之单模块包）—— 见 yuezangjing 根 `AGENTS.md`「打包产物之规范」。
  * Windows 只出 NSIS `exe`（MSI 逾 WiX 单 CAB 之 65535 上限，不可出）。
  */
 const PLATFORMS = [
@@ -85,11 +75,7 @@ async function sha256(file, key) {
   return hex;
 }
 
-/* ── 隐私声明页：自 Markdown 真源生成正文区 ───────────────── */
-
-buildPrivacyPage();
-
-/* ── 扫描 dist/ ─────────────────────────────────────────── */
+/* ── 扫描安装包目录 ─────────────────────────────────────── */
 
 const packages = [];
 const warnings = [];
@@ -109,7 +95,7 @@ for (const p of PLATFORMS) {
     if (!st.isFile()) continue;
     const m = name.match(NAME_RE);
     if (!m) {
-      warnings.push(`跳过不符合命名规范之文件：dist/${p.dir}/${name}`);
+      warnings.push(`跳过不符合命名规范之文件：${abs}`);
       continue;
     }
     const [, platform, arch, version, ext] = m;
@@ -125,7 +111,7 @@ for (const p of PLATFORMS) {
       sha256: sha,
       packagedAt: new Date(st.mtimeMs).toISOString(),
       path: `packages/${name}`,
-      source: `dist/${p.dir}/${name}`,
+      source: path.relative(here, abs),
     });
   }
 }
@@ -136,8 +122,15 @@ const version = packages.length
     )[0]
   : null;
 
+/* 空清单会覆盖入库之正式清单（sync-release.mjs 所出）—— 故无包即报错退出 */
+if (!packages.length && !process.argv.includes('--force')) {
+  console.error(`✗ ${distRoot} 下未找到符合命名规范之安装包（拒绝覆盖现有 release.json／release.js）。`);
+  console.error('  确需生成空清单请加 --force；本地预览可指定目录：node build.mjs ../yuezangjing/dist');
+  process.exit(1);
+}
+
 const manifest = {
-  name: 'sutra-release',
+  name: 'yuezang-site',
   title: '阅藏',
   version,
   generatedAt: new Date().toISOString(),
@@ -151,11 +144,12 @@ await writeFile(CACHE_FILE, JSON.stringify(cache, null, 2) + '\n');
 
 /* ── 同步 packages/ 符号链接 ─────────────────────────────── */
 
-await mkdir(path.join(here, 'packages'), { recursive: true });
+const packagesDir = path.join(here, 'packages');
+await mkdir(packagesDir, { recursive: true });
 const wanted = new Set(packages.map((x) => x.name));
-for (const entry of await readdir(path.join(here, 'packages'))) {
+for (const entry of await readdir(packagesDir)) {
   if (!wanted.has(entry)) {
-    const abs = path.join(here, 'packages', entry);
+    const abs = path.join(packagesDir, entry);
     const st = await lstat(abs);
     if (st.isSymbolicLink()) {
       await rm(abs);
@@ -165,9 +159,10 @@ for (const entry of await readdir(path.join(here, 'packages'))) {
     }
   }
 }
+const distRel = path.relative(packagesDir, distRoot);
 for (const pkg of packages) {
-  const link = path.join(here, 'packages', pkg.name);
-  const target = path.join('..', '..', pkg.source);
+  const link = path.join(packagesDir, pkg.name);
+  const target = path.join(distRel, path.dirname(path.relative(here, path.resolve(distRoot, pkg.source))));
   try {
     const st = await lstat(link);
     if (st.isSymbolicLink()) {
@@ -175,8 +170,8 @@ for (const pkg of packages) {
       if (cur === null) await rm(link);
       else {
         // 已为符号链接：核对指向
-        const real = path.resolve(path.join(here, 'packages'), cur);
-        if (real !== path.resolve(here, target)) {
+        const real = path.resolve(packagesDir, cur);
+        if (real !== path.resolve(packagesDir, target)) {
           await rm(link);
           await symlink(target, link, 'junction');
         }
@@ -192,7 +187,7 @@ for (const pkg of packages) {
 /* ── 汇总 ───────────────────────────────────────────────── */
 
 const fmt = (n) => (n >= 1 << 30 ? `${(n / (1 << 30)).toFixed(1)} GB` : `${(n / (1 << 20)).toFixed(1)} MB`);
-console.log(`版本 v${version}，共 ${packages.length} 件安装包：`);
+console.log(`版本 v${version}，共 ${packages.length} 件安装包（目录：${distRoot}）：`);
 for (const p of packages) console.log(`  ${p.name}  ${fmt(p.size)}  ${p.sha256.slice(0, 12)}…`);
 for (const w of warnings) console.warn(`警告：${w}`);
-console.log('→ release.json / release.js / packages/ 已更新');
+console.log('→ release.json / release.js / packages/ 已更新（仅供本地预览）');

@@ -54,7 +54,7 @@ export function createManifest(release) {
   }
 
   return {
-    name: 'sutra-release',
+    name: 'yuezang-site',
     title: '阅藏',
     version: versions[0],
     generatedAt: new Date().toISOString(),
@@ -63,18 +63,22 @@ export function createManifest(release) {
   };
 }
 
+export function findRelease(releaseData) {
+  const releases = Array.isArray(releaseData) ? releaseData : [releaseData];
+  return releases.find(
+    (candidate) =>
+      !candidate.draft &&
+      (candidate.assets || []).some((asset) => packageDetails(asset))
+  );
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const [inputPath, outputPath] = process.argv.slice(2);
   if (!inputPath || !outputPath) {
     throw new Error('Usage: node build-pages-manifest.mjs <github-release.json> <output.json>');
   }
   const releaseData = JSON.parse(await readFile(inputPath, 'utf8'));
-  const releases = Array.isArray(releaseData) ? releaseData : [releaseData];
-  const release = releases.find(
-    (candidate) =>
-      !candidate.draft &&
-      (candidate.assets || []).some((asset) => packageDetails(asset))
-  );
+  const release = findRelease(releaseData);
   if (!release) {
     throw new Error('No published release with recognized installer assets was found');
   }

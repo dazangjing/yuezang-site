@@ -1,0 +1,12 @@
+{
+  "name": "yuezang-site",
+  "private": true,
+  "type": "module",
+  "description": "阅藏 · 版本发布站（静态站点，无框架，无构建依赖）",
+  "scripts": {
+    "build": "node build.mjs",
+    "manifest": "node build-pages-manifest.mjs",
+    "sync": "node sync-release.mjs",
+    "test": "node --test build-pages-manifest.test.mjs"
+  }
+}
