@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "generatedAt": "2026-12-24T12:14:23.781Z",
   "product": {
     "id": "chanxiu",
@@ -8,6 +8,7 @@
     "alternateName": "Chanxiu · 赛博禅修",
     "tagline": "把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说。",
     "url": "https://www.yuezangjing.com/chanxiu.html",
+    "icon": "public/chanxiu-icon.png",
     "description": "禅修是「赛博禅修」—— 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说。\n\n它不播放冥想引导音，也不做打卡签到。它把一份可依行走的仪轨，逐条拆成最小可执行的单位；再依你所选之堂规，装配成一日的作息 —— 到点则鸣、修整则静、行住坐卧皆有分寸。仪轨之内，事事有着落；仪轨之外，有人接话。\n\n装在手机上的是它，在浏览器里打开的也是它，在桌面与鸿蒙 OS 上还是它：五端同一份 web 产物为壳，界面、数据与规则一致；各自安装，各自使用，数据各存本机，互不相通，亦不往来。",
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": [
@@ -72,6 +73,7 @@
       "versionInfo": "0.1.1",
       "platform": "android",
       "arch": "debug",
+      "variant": "debug",
       "extension": "apk",
       "size": 2863686,
       "checksums": [
@@ -90,6 +92,7 @@
       "versionInfo": "0.1.1",
       "platform": "desktop",
       "arch": "darwin-arm64",
+      "variant": "darwin-arm64",
       "extension": "zip",
       "size": 360435935,
       "checksums": [
@@ -108,6 +111,7 @@
       "versionInfo": "0.1.1",
       "platform": "ios",
       "arch": "simulator",
+      "variant": "simulator",
       "extension": "zip",
       "size": 1413957,
       "checksums": [
@@ -283,5 +287,75 @@
         "note": "版权声明与许可全文"
       }
     ]
-  }
+  },
+  "installNotes": [
+    "**Web（PWA）：** 解压后以任意静态服务器托管该目录即成站点；可于浏览器中「安装」为独立应用。",
+    "**安卓：** 本包为**调试签名**，供侧载试用；安装时须允「安装未知来源应用」。正式签名之版尚未发布。",
+    "**iOS：** 本包为**模拟器**包（未签名）—— 可于模拟器安装；上真机须自行签名。",
+    "**桌面：** 解压后取其中之应用（macOS／Apple Silicon）。",
+    "**鸿蒙：** ArkWeb 工程源已备（后台提醒代理实现精确闹钟），尚待装有鸿蒙 SDK 之机器编译出包，故本版暂未发布。",
+    "**校验：** 各包附 `.sha256` 档，可核之：`shasum -a 256 -c chanxiu-web-0.1.1.zip.sha256`"
+  ],
+  "materials": [
+    {
+      "label": "应用图标（logo）",
+      "desc": "1024×1024 与 512×512 之扁平图标；另附鸿蒙（AppGallery）**分层图标** —— 前景（透明底）与背景（满幅纯色）各 1024×1024，须分别上传，不可传扁平合成图。",
+      "links": [
+        {
+          "label": "1024",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-1024.png"
+        },
+        {
+          "label": "512",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-512.png"
+        },
+        {
+          "label": "前景",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-foreground-1024.png"
+        },
+        {
+          "label": "背景",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-background-1024.png"
+        }
+      ]
+    },
+    {
+      "label": "应用截图",
+      "desc": "七张 1080×1920 手机竖屏原图（首页／禅修中／日程／计划／仪轨／历史／设置）；清单载各件之 SHA-256。",
+      "links": [
+        {
+          "label": "清单",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-store-materials-0.1.1.json"
+        }
+      ]
+    },
+    {
+      "label": "描述文案（zh-CN／en）",
+      "desc": "Google Play 与华为 AppGallery 两平台之上架文案，含完整描述、关键词、内容分级、数据安全与审核备注。",
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-listing-android.zh-CN.md"
+        },
+        {
+          "label": "鸿蒙",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-listing-harmony.zh-CN.md"
+        }
+      ]
+    },
+    {
+      "label": "上传指引",
+      "desc": "两平台之上传步骤与资质闸门（内容分级、数据安全、隐私政策、主体资格与签名要求）。",
+      "links": [
+        {
+          "label": "Android",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-upload-guide-android.md"
+        },
+        {
+          "label": "鸿蒙",
+          "url": "https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-upload-guide-harmony.md"
+        }
+      ]
+    }
+  ]
 }

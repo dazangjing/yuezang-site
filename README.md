@@ -2,23 +2,28 @@
 
 本站收录两个产品之发行件：
 
-| 产品 | 项目页 | 仓库 | 说明 |
+| 产品 | 版本页 | 仓库 | 说明 |
 | --- | --- | --- | --- |
-| **阅藏** | `yuezang.html` | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
-| **禅修** | `chanxiu.html` | [dazangjing/cyber_chanxiu](https://github.com/dazangjing/cyber_chanxiu) | 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说 |
+| **阅藏** | `releases/yuezang_v1.0.4.html` | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
+| **禅修** | `releases/chanxiu_v0.1.1.html` | [dazangjing/cyber_chanxiu](https://github.com/dazangjing/cyber_chanxiu) | 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说 |
 
 **站点之骨架**：
 
 ```
 index.html            落地首页 —— 两项目之 LOGO 与概要、开发者与联系、
                       开源运作模式、欢迎参与
-yuezang.html          阅藏之项目页（安装包、应用市场、发行说明、大藏经概要、版本变化）
-chanxiu.html          禅修之项目页（安装包、应用截图、这是什么、发行说明、上架素材、安装须知）
+releases/
+  yuezang_v1.0.4.html 阅藏之**版本页**（安装包、下载渠道、应用市场、本次更新、
+                      大藏经概要、安装须知、版权与开发者声明、项目信息）
+  chanxiu_v0.1.1.html 禅修之**版本页**（同上，另有上架素材）
 ```
 
 ⚠ **一级菜单 = 首页 ＋ 本页正文各栏目** —— 法定页（隐私政策／许可与授权）
 与另一产品之链接**移至页脚**；两项目之互链亦在页脚。
 （此约由 `tools/site-links.test.mjs` 逐页校验。）
+
+⚠ **版本页按版本号命名，一版一页** —— 新版本即新增一页，旧页保留（归档）。
+首页之链接恒指向各产品之**最新版本页**（随发版自动更新）。
 
 本目录为版本发布站源码（静态站点、无框架、无构建依赖），部署于
 <https://www.yuezangjing.com>；阅藏页依浏览器信息自动识别本机系统，直呈相应安装包。
@@ -34,26 +39,30 @@ yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用
 **本站与各产品工程之接口，唯 release json 一档** —— 站点不反查产品工程
 之内部资料，一切事实由该 json 陈述。
 
+⚠ **由该 json 生成者有二** —— Markdown 发行说明（`.md`）与 HTML 版本页
+（`.html`），二者皆**自动生成，勿手改**；版本页之一切内容（安装包、下载渠道、
+应用市场、截图、本次更新、藏经概要、安装须知、上架素材、版权与声明）皆取自 json。
+
 | 产品 | 工程 | 生成器 | 文档 |
 | --- | --- | --- | --- |
 | 阅藏 | `dazangjing/sutra-web` | `sutra_lib_tool/scripts/release-meta.mjs` | `releases/yuezang_v<版本>.md`／`.html` |
 | 禅修 | `dazangjing/cyber_chanxiu` | `scripts/release-meta.mjs` | `releases/chanxiu_v<版本>.md`／`.html` |
 
-- **契约**：`schemas/release-v1.schema.json`（JSON Schema 2020-12）——
+- **契约**：`schemas/release-v1.schema.json`（JSON Schema 2020-12，版本 **1.1.0**）——
   字段命名取业界标准：产品段依 schema.org 之 `SoftwareApplication`，
   发行段依 Apple App Store Connect 与 Google Play，安装包段依 SPDX 2.3
   （并采 CycloneDX 之 hash 写法），许可依 SPDX license expression。
   ⚠ **增删字段须升契约之次版本号**（`1.x.0`）。
 - **生成**：`node tools/release-doc.mjs --meta <档>`（或 `--all` 重建全部）；
   由 `sync-release.mjs --meta <档>` 自动调用。
-- **版式**：发行说明页**与站内诸页同款** —— 样式取站内之 `css/style.css`
+- **版式**：版本页**与站内诸页同款** —— 样式取站内之 `css/style.css`
   （非另起一套），结构亦复用站内既有之类（`site-header`／`hero`／`section`／
   `feature-list`／`market-list`／`pkg-table`／`change-list`／`stats-grid`／
-  `doc-table`／`site-footer`）；**一级菜单恒列阅藏与禅修，二者互链**。
+  `doc-table`／`mat-list`／`site-footer`）；**一级菜单 = 首页 ＋ 本页正文各栏目**。
 - **所陈**：项目基本介绍、应用截图、安装包（下载地址与 SHA-256）、
   下载渠道（GitHub／百度网盘／应用市场）、本次更新之功能清单、
   藏经（产品特有）概要、版权声明、开发者声明、官网／微信公共号／GitHub
-  等项目信息。
+  等项目信息；另有产品图标、藏经脉络图、安装须知、上架素材（皆为可选字段）。
 
 ## 构建与同步
 
@@ -62,12 +71,13 @@ node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./d
                               # 生成 release.json／release.js；
                               # 所出清单 SHA-256 为本地产物，仅供预览
 node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、更新
-                              # 页面版本号并 commit＋push（yuezangjing 发版时自动调用）；
+                              # 版本页与发行说明、首页链接并 commit＋push
+                              #（yuezangjing 发版时自动调用）；
                               # 两个产品（阅藏／禅修）皆同步，禅修为其一例外则跳过
 node sync-release.mjs --meta <release.json> [--assets <素材目录>]
                               # 收录产品工程所交付之 release json（--meta）与预览图（--assets），
-                              # 据此生成发行说明（Markdown／HTML），并更新页面之发行说明链接
-node tools/release-doc.mjs --all   # 依 releases/ 下之 release json 重建全部发行说明
+                              # 据此生成版本页（HTML）与发行说明（Markdown），并更新首页之链接
+node tools/release-doc.mjs --all   # 依 releases/ 下之 release json 重建全部版本页与发行说明
 npm test                      # 清单解析与发行说明生成之测试
 ```
 
@@ -86,17 +96,17 @@ npm test                      # 清单解析与发行说明生成之测试
 
 ```
 index.html            落地首页（两项目之 LOGO 与概要、开发者与联系、开源运作、欢迎参与）
-yuezang.html          阅藏之项目页
-chanxiu.html          禅修之项目页
 css/style.css         样式（墨夜／素白双主题）
-js/app.js             阅藏页之系统识别与清单渲染
-js/chanxiu.js         禅修页之清单渲染
+js/version-page.js    版本页之系统识别（本机安装包直呈）与复制
 public/               各页共用之资源（两项目之图标、预览图、藏经脉络图）
 release.json/.js      阅藏之发布清单（生成物，勿手改）
 chanxiu-release.json/.js  禅修之发布清单（生成物，勿手改）
 schemas/              发布元数据之契约（release-v1.schema.json）
-tools/release-doc.mjs 发行说明生成（release json → Markdown／HTML）
-releases/             发布元数据与发行说明（生成物，勿手改）
+tools/release-doc.mjs 版本页与发行说明生成（release json → HTML／Markdown）
+releases/             发布元数据、版本页与发行说明（生成物，勿手改）
+  <产品>_v<版本>.json  发布元数据（依 schema，由产品工程交付）
+  <产品>_v<版本>.html 版本页（由 json 生成）
+  <产品>_v<版本>.md   发行说明（由 json 生成）
 build.mjs             本地预览构建
 build-pages-manifest.mjs  自 GitHub Releases 生成清单（双产品）
 sync-release.mjs      发布同步（双产品）

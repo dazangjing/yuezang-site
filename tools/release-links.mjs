@@ -4,9 +4,9 @@
  * **单一真源** —— `sync-release.mjs` 与 `tools/site-links.test.mjs` 皆取之，
  * 勿于别处另写一份（两处实现易相左；曩者即因正则不容属性异序而失配）。
  *
- * 页面中之发行说明链接，以标记别之：
+ * 页面中之版本页与发行说明链接，以标记别之：
  *
- * · `data-release-of="<产品>"` —— 指向发行说明之**网页**；
+ * · `data-release-of="<产品>"` —— 指向该产品之**版本页**（`releases/<产品>_v<版本>.html`）；
  * · `data-release-md-of="<产品>"` —— 指向发行说明之 **Markdown**；
  * · `data-release-path-of="<产品>"`／`data-release-md-path-of="<产品>"` ——
  *   显示用之路径文字。

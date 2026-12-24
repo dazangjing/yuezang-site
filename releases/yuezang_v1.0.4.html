@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>阅藏 v1.0.4 · 发行说明</title>
-<meta name="description" content="阅藏 v1.0.4 之发行说明：遍阅大藏 · 云水禅心 —— 免费的中文简体佛学阅读软件 —— 桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）两端一体，内置 CBETA 大藏经全量语料，全程离线可用：不联网、不上传、不追踪、永久免费。">
+<title>阅藏 v1.0.4 · 版本页</title>
+<meta name="description" content="阅藏 v1.0.4 —— 遍阅大藏 · 云水禅心">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 412 412'%3E%3Crect width='412' height='412' rx='74' fill='%232c3137'/%3E%3Ccircle cx='206' cy='206' r='153' fill='none' stroke='%2368d8c0' stroke-width='10'/%3E%3Ccircle cx='206' cy='206' r='121' fill='none' stroke='%233fa995' stroke-width='3.5'/%3E%3Ctext x='206' y='206' font-size='100' text-anchor='middle' dominant-baseline='central' fill='%2368d8c0' font-family='PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif'%3E阅%3C/text%3E%3C/svg%3E">
 </head>
@@ -14,16 +14,20 @@
     <div class="brand">
       <span class="brand-name">阅藏</span>
       <span class="brand-sep"></span>
-      <span class="brand-sub">发行说明</span>
+      <span class="brand-sub">版本页</span>
       <span class="ver-badge">v1.0.4</span>
     </div>
     <nav class="site-nav">
       <a href="../index.html">首页</a>
       <a href="#intro">项目简介</a>
       <a href="#shots">应用截图</a>
-      <a href="#download">下载</a>
+      <a href="#install">为当前系统安装</a>
+      <a href="#packages">全部安装包</a>
+      <a href="#download">下载渠道</a>
+      <a href="#markets">应用市场</a>
       <a href="#changes">本次更新</a>
       <a href="#canon">大藏经概要</a>
+      <a href="#install-notes">安装须知</a>
       <a href="#legal">版权声明</a>
       <a href="#developer">开发者声明</a>
       <a href="#info">项目信息</a>
@@ -32,13 +36,15 @@
 </header>
 <main class="container">
   <section class="hero">
-    <p class="eyebrow">RELEASE NOTES · v1.0.4</p>
+    <p class="eyebrow">RELEASE · v1.0.4</p>
+    <img class="app-icon" src="../public/yuezang-icon.png" alt="阅藏 应用图标" width="96" height="96">
     <h1 class="hero-title">阅藏<span class="hero-ver">v1.0.4</span></h1>
-    <p class="hero-lede">遍阅大藏 · 云水禅心 —— 发布于 2026-12-20。免费的中文简体佛学阅读软件 —— 桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）两端一体，内置 CBETA 大藏经全量语料，全程离线可用：不联网、不上传、不追踪、永久免费。</p>
+    <p class="hero-lede">遍阅大藏 · 云水禅心</p>
     <div class="hero-cta">
       <a class="btn" href="https://github.com/dazangjing/sutra-web/releases/tag/v1.0.4" target="_blank" rel="noopener">GitHub Releases</a>
       <a class="btn-ghost" href="https://pan.baidu.com/s/1ojfNYdX7Zm1vaUSOplV_cQ?pwd=dywe" target="_blank" rel="noopener">百度网盘</a>
     </div>
+  </section>
   <section id="intro" class="section">
     <div class="section-head">
       <p class="eyebrow">ABOUT THE PROJECT</p>
@@ -77,11 +83,93 @@
       </figure>
     </figure>
   </section>
+  <section id="install" class="section">
+    <div class="section-head">
+      <p class="eyebrow">INSTALL FOR YOUR SYSTEM</p>
+      <h2>为当前系统安装</h2>
+      <p class="lede">本页依浏览器之系统信息自动识别，择取相应之安装包。完全离线使用 —— 不联网、不上传、不追踪。</p>
+    </div>
+    <div id="sys-card" class="sys-card" aria-live="polite">
+      <p class="loading">正在识别系统…</p>
+    </div>
+    <p class="sys-alt">直链之外，亦可自「百度网盘」取得全量安装包 —— 见下方「下载渠道」一节。</p>
+    <p class="sys-alt">安装之须知（系统要求、校验之法）见下方「安装须知」一节。</p>
+  </section>
+  <section id="packages" class="section">
+    <div class="section-head">
+      <p class="eyebrow">ALL RELEASE PACKAGES</p>
+      <h2>全部安装包</h2>
+      <p class="lede">本版本全部发行件（v1.0.4），下载后请核其校验值。</p>
+    </div>
+    <div class="pkg-table-wrap">
+      <table class="pkg-table">
+        <thead><tr><th>平台</th><th>架构</th><th>文件</th><th>体积</th><th>SHA-256</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="plat">Android</td>
+            <td class="arch">universal</td>
+            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk" title="SHA-256 96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1">sutra-android-universal-jk-v1.0.4.apk</a></td>
+            <td class="size">770.5 MB</td>
+            <td class="sha" title="96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1">96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1</td>
+            <td class="act">
+              <button class="btn-ghost" type="button" data-copy="96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1">复制校验值</button>
+              <a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk" target="_blank" rel="noopener">下载</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="plat">iOS</td>
+            <td class="arch">arm64</td>
+            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa" title="SHA-256 f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820">sutra-ios-arm64-jk-v1.0.4.ipa</a></td>
+            <td class="size">770.7 MB</td>
+            <td class="sha" title="f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820">f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820</td>
+            <td class="act">
+              <button class="btn-ghost" type="button" data-copy="f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820">复制校验值</button>
+              <a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa" target="_blank" rel="noopener">下载</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="plat">macOS</td>
+            <td class="arch">arm64</td>
+            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg" title="SHA-256 1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477">sutra-macos-arm64-jk-v1.0.4.dmg</a></td>
+            <td class="size">769.7 MB</td>
+            <td class="sha" title="1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477">1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477</td>
+            <td class="act">
+              <button class="btn-ghost" type="button" data-copy="1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477">复制校验值</button>
+              <a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg" target="_blank" rel="noopener">下载</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="plat">HarmonyOS</td>
+            <td class="arch">universal</td>
+            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip" title="SHA-256 ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0">sutra-ohos-universal-jk-v1.0.4.app.zip</a></td>
+            <td class="size">832.2 MB</td>
+            <td class="sha" title="ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0">ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0</td>
+            <td class="act">
+              <button class="btn-ghost" type="button" data-copy="ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0">复制校验值</button>
+              <a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip" target="_blank" rel="noopener">下载</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="plat">Windows</td>
+            <td class="arch">x64</td>
+            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe" title="SHA-256 42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6">sutra-windows-x64-jk-v1.0.4.exe</a></td>
+            <td class="size">535.8 MB</td>
+            <td class="sha" title="42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6">42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6</td>
+            <td class="act">
+              <button class="btn-ghost" type="button" data-copy="42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6">复制校验值</button>
+              <a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe" target="_blank" rel="noopener">下载</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pkg-note">校验值（SHA-256）取自 GitHub Release 资产之 <code>digest</code> 字段 —— 即发布时所上传者，与读者下载所得一致。</p>
+  </section>
   <section id="download" class="section">
     <div class="section-head">
-      <p class="eyebrow">DOWNLOAD</p>
-      <h2>下载</h2>
-      <p class="lede">本版本之发行件，皆内置全量语料与检索索引，下载安装即用；直链取自 GitHub Releases，校验值（SHA-256）取自资产之 digest，与下载所得一致。</p>
+      <p class="eyebrow">DOWNLOAD CHANNELS</p>
+      <h2>下载渠道</h2>
+      <p class="lede">直链之外，亦有网盘与官方入口。</p>
     </div>
     <div class="market-list">
       <div class="market">
@@ -102,8 +190,18 @@
         </div>
         <div class="market-act">
           <a class="btn-ghost" href="https://pan.baidu.com/s/1ojfNYdX7Zm1vaUSOplV_cQ?pwd=dywe" target="_blank" rel="noopener">打开</a>
+          <button class="btn-ghost" type="button" data-copy="dywe">复制提取码</button>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="markets" class="section">
+    <div class="section-head">
+      <p class="eyebrow">APP STORES</p>
+      <h2>应用市场</h2>
+      <p class="lede">同一安装包、同一签名，版本或稍迟于本版。</p>
+    </div>
+    <div class="market-list">
       <div class="market">
         <div class="market-main">
           <p class="market-title">ApkPure</p>
@@ -125,115 +223,43 @@
         </div>
       </div>
     </div>
-    <div class="pkg-table-wrap">
-      <table class="pkg-table">
-        <thead><tr><th>平台</th><th>架构</th><th>文件</th><th>体积</th><th>SHA-256</th><th></th></tr></thead>
-        <tbody>
-          <tr>
-            <td class="plat">Android</td>
-            <td class="arch">universal</td>
-            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk">sutra-android-universal-jk-v1.0.4.apk</a></td>
-            <td class="size">770.5 MB</td>
-            <td class="sha">96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1</td>
-            <td class="act"><a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk">下载</a></td>
-          </tr>
-          <tr>
-            <td class="plat">iOS</td>
-            <td class="arch">arm64</td>
-            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa">sutra-ios-arm64-jk-v1.0.4.ipa</a></td>
-            <td class="size">770.7 MB</td>
-            <td class="sha">f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820</td>
-            <td class="act"><a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa">下载</a></td>
-          </tr>
-          <tr>
-            <td class="plat">macOS</td>
-            <td class="arch">arm64</td>
-            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg">sutra-macos-arm64-jk-v1.0.4.dmg</a></td>
-            <td class="size">769.7 MB</td>
-            <td class="sha">1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477</td>
-            <td class="act"><a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg">下载</a></td>
-          </tr>
-          <tr>
-            <td class="plat">HarmonyOS</td>
-            <td class="arch">universal</td>
-            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip">sutra-ohos-universal-jk-v1.0.4.app.zip</a></td>
-            <td class="size">832.2 MB</td>
-            <td class="sha">ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0</td>
-            <td class="act"><a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip">下载</a></td>
-          </tr>
-          <tr>
-            <td class="plat">Windows</td>
-            <td class="arch">x64</td>
-            <td class="fname"><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe">sutra-windows-x64-jk-v1.0.4.exe</a></td>
-            <td class="size">535.8 MB</td>
-            <td class="sha">42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6</td>
-            <td class="act"><a class="btn-ghost" href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe">下载</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="pkg-note">校验值取自 GitHub Release 资产之 <code>digest</code> 字段（即发布时所上传者，与读者下载所得一致）。</p>
   </section>
   <section id="changes" class="section">
     <div class="section-head">
       <p class="eyebrow">WHAT'S NEW</p>
       <h2>本次更新</h2>
-      <p class="lede">阅藏 v1.0.4 之要者 —— 详目见变更记录。</p>
+      <p class="lede">阅藏 v1.0.4 之要者 —— 详目见<a href="yuezang_v1.0.4.md">发行说明（Markdown）</a>；变更记录见 <a href="https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md">CHANGELOG</a>。</p>
     </div>
     <div class="change-list">
       <div class="change">
         <h3>一级目录之「禅宗」并入宗门，一级目录由八项减为七项</h3>
       </div>
       <div class="change">
-        <h3>「传灯」之行迹年代之校正</h3>
-        <ul>
-          <li>十三处相斥者悉已据传正之</li>
-        </ul>
+        <h3>「传灯」之行迹年代之校正 —— 十三处相斥者悉已据传正之</h3>
       </div>
       <div class="change">
-        <h3>「传灯」增祖师之像</h3>
-        <ul>
-          <li>六祖之像出大理国《梵像卷》</li>
-        </ul>
+        <h3>「传灯」增祖师之像 —— 六祖之像出大理国《梵像卷》</h3>
       </div>
       <div class="change">
-        <h3>关于页增「赛博阅藏-读者群」之群聊二维码</h3>
-        <ul>
-          <li>置于公众号之下</li>
-        </ul>
+        <h3>关于页增「赛博阅藏-读者群」之群聊二维码 —— 置于公众号之下</h3>
       </div>
       <div class="change">
-        <h3>「传灯」之行迹图标出生地、圆寂地</h3>
-        <ul>
-          <li>一生所经之地悉标之</li>
-        </ul>
+        <h3>「传灯」之行迹图标出生地、圆寂地 —— 一生所经之地悉标之</h3>
       </div>
       <div class="change">
-        <h3>「返回传灯」返列表页</h3>
-        <ul>
-          <li>曩者误入「未得其祖」之空白页</li>
-        </ul>
+        <h3>「返回传灯」返列表页 —— 曩者误入「未得其祖」之空白页</h3>
       </div>
       <div class="change">
-        <h3>「传灯」之祖师著作可径入大藏经</h3>
-        <ul>
-          <li>四十一种著作有本藏者，点其名即读其书</li>
-        </ul>
+        <h3>「传灯」之祖师著作可径入大藏经 —— 四十一种著作有本藏者，点其名即读其书</h3>
       </div>
       <div class="change">
-        <h3>一生行迹之图改以高德地图渲染</h3>
-        <ul>
-          <li>真地图，含方向之箭、地点与年月</li>
-        </ul>
+        <h3>一生行迹之图改以高德地图渲染 —— 真地图，含方向之箭、地点与年月</h3>
       </div>
       <div class="change">
         <h3>一级目录增至八项：「传灯」列于一级；「专辑」改称「宗门」；顶栏六钮收入「我的」</h3>
       </div>
       <div class="change">
-        <h3>新增「传灯」（一级目录之一项）</h3>
-        <ul>
-          <li>中国本土祖师，按宗门分类</li>
-        </ul>
+        <h3>新增「传灯」（一级目录之一项）—— 中国本土祖师，按宗门分类</h3>
       </div>
       <div class="change">
         <h3>「我的」增第一目「最近阅读」；首页「检索目录」易为「续读」</h3>
@@ -290,11 +316,11 @@
     </div>
     <div class="stats-grid cols-2">
       <div class="stat"><p class="stat-num">4745</p><p class="stat-label">篇目（简体版）</p></div>
+      <div class="stat"><p class="stat-num">4745</p><p class="stat-label">分档文件</p></div>
       <div class="stat"><p class="stat-num">18161</p><p class="stat-label">卷</p></div>
       <div class="stat"><p class="stat-num">232,743,071</p><p class="stat-label">字</p></div>
       <div class="stat"><p class="stat-num">27</p><p class="stat-label">部类</p></div>
       <div class="stat"><p class="stat-num">22</p><p class="stat-label">藏经种数</p></div>
-      <div class="stat"><p class="stat-num">4745</p><p class="stat-label">分档文件</p></div>
     </div>
     <div class="divisions">
       <p class="divisions-title">部类一览</p>
@@ -359,6 +385,21 @@
         <tr><td>ZS</td><td>正史佛教资料类编</td><td>1</td></tr>
       </tbody>
     </table>
+    <figure class="lineage">
+      <img src="../public/sutra-lineage.webp" alt="大藏经脉络图" loading="lazy">
+    </figure>
+  </section>
+  <section id="install-notes" class="section">
+    <div class="section-head">
+      <p class="eyebrow">BEFORE YOU INSTALL</p>
+      <h2>安装须知</h2>
+    </div>
+    <div class="canon-prose">
+      <p><strong>Windows 7 / 8 / 8.1：</strong> 阅藏桌面版须 Windows 10（1803）及以上。旧版 Windows 上既装不上 WebView2 运行时（安装时会报「无法找到入口 PackageIdFromFullName 于动态链接库 KERNEL32.dll 上」），程序亦无法启动。请升级系统，或改用 Android / iOS / 鸿蒙版（功能相同，完全离线）。</p>
+      <p><strong>鸿蒙：</strong> 下载所得为 <code>.app.zip</code> —— 须先解压，再安装其中的 <code>.app</code>。</p>
+      <p><strong>iOS：</strong> 当前之 IPA 未签名，不能直接安装 —— 须自行签名后方可装机。</p>
+      <p><strong>校验：</strong> 各安装包之 SHA-256 见「全部安装包」一节 —— 下载后请核之，其值取自 GitHub Release 资产之 <code>digest</code>（即发布时所上传者，与读者下载所得一致）。</p>
+    </div>
   </section>
   <section id="legal" class="section">
     <div class="section-head">
@@ -403,14 +444,14 @@
     </div>
     <table class="doc-table">
       <tbody>
-        <tr><th>官网</th><td><a href="https://www.yuezangjing.com/">https://www.yuezangjing.com/</a></td></tr>
-        <tr><th>GitHub</th><td><a href="https://github.com/dazangjing/sutra-web">项目仓库（dazangjing/sutra-web）</a></td></tr>
+        <tr><th>官网</th><td><a href="../index.html">https://www.yuezangjing.com/</a></td></tr>
+        <tr><th>GitHub</th><td><a href="https://github.com/dazangjing/sutra-web" target="_blank" rel="noopener">项目仓库（dazangjing/sutra-web）</a></td></tr>
         <tr><th>微信公共号</th><td>阅藏经 —— 更新通告、读者群与纠错反馈</td></tr>
-        <tr><th>变更记录</th><td><a href="https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md">https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md</a></td></tr>
+        <tr><th>变更记录</th><td><a href="https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md" target="_blank" rel="noopener">https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md</a></td></tr>
         <tr><th>联系</th><td><a href="mailto:yuezangjing@163.com">yuezangjing@163.com</a> —— 问题、建议与授权事宜，请邮件告知</td></tr>
-        <tr><th>许可与授权</th><td><a href="https://www.yuezangjing.com/copyright.html">https://www.yuezangjing.com/copyright.html</a> —— 版权声明与许可全文</td></tr>
-        <tr><th>隐私声明</th><td><a href="https://www.yuezangjing.com/privacy.html">https://www.yuezangjing.com/privacy.html</a> —— 《关于阅藏与隐私的声明》</td></tr>
-        <tr><th>语料之谱系</th><td><a href="https://www.yuezangjing.com/sutra-lineage.webp">https://www.yuezangjing.com/sutra-lineage.webp</a> —— 藏经来源脉络图</td></tr>
+        <tr><th>许可与授权</th><td><a href="../copyright.html">../copyright.html</a> —— 版权声明与许可全文</td></tr>
+        <tr><th>隐私声明</th><td><a href="../privacy.html">../privacy.html</a> —— 《关于阅藏与隐私的声明》</td></tr>
+        <tr><th>语料之谱系</th><td><a href="../public/sutra-lineage.webp">../public/sutra-lineage.webp</a> —— 藏经来源脉络图</td></tr>
       </tbody>
     </table>
     <p class="pkg-note">本页由 <code>yuezang_v1.0.4.json</code> 自动生成（发布站之接口契约：<code>schemas/release-v1.schema.json</code>）。</p>
@@ -421,13 +462,20 @@
     <p>阅藏 v1.0.4 · 遍阅大藏 · 云水禅心 · 完全离线 · 不联网 不上传 不追踪</p>
     <p class="footer-links">
       <a href="../index.html">首页</a> ·
-      <a href="../yuezang.html">阅藏 · 项目页</a> ·
-      <a href="../chanxiu.html">禅修 · 项目页</a> ·
+      <a href="chanxiu_v0.1.1.html">禅修 · 版本页</a> ·
       <a href="../privacy.html">隐私政策</a> ·
       <a href="../copyright.html">许可与授权</a>
+ ·
+      <a href="https://github.com/dazangjing/sutra-web" target="_blank" rel="noopener">源码仓库</a>
     </p>
     <p class="footer-publisher">发布方：传魁居士 · <a href="mailto:yuezangjing@163.com">yuezangjing@163.com</a></p>
     <p class="footer-sub">阅藏 · 遍阅大藏 · 云水禅心</p>
   </div>
 </footer>
+<noscript>
+  <div class="noscript">本页之系统识别需启用 JavaScript —— 安装包之清单、体积与校验值皆已列于「全部安装包」一节，无需亦可下载。</div>
+</noscript>
+<script>window.VERSION_MANIFEST = {"version":"1.0.4","packages":[{"platform":"android","arch":"universal","variant":"","version":"1.0.4","ext":"apk","name":"sutra-android-universal-jk-v1.0.4.apk","size":770463579,"sha256":"96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1","path":"https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk"},{"platform":"ios","arch":"arm64","variant":"","version":"1.0.4","ext":"ipa","name":"sutra-ios-arm64-jk-v1.0.4.ipa","size":770675956,"sha256":"f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820","path":"https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa"},{"platform":"macos","arch":"arm64","variant":"","version":"1.0.4","ext":"dmg","name":"sutra-macos-arm64-jk-v1.0.4.dmg","size":769693519,"sha256":"1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477","path":"https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg"},{"platform":"ohos","arch":"universal","variant":"","version":"1.0.4","ext":"app.zip","name":"sutra-ohos-universal-jk-v1.0.4.app.zip","size":832226758,"sha256":"ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0","path":"https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip"},{"platform":"windows","arch":"x64","variant":"","version":"1.0.4","ext":"exe","name":"sutra-windows-x64-jk-v1.0.4.exe","size":535844164,"sha256":"42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6","path":"https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe"}]};</script>
+<script>window.VERSION_JSON = "yuezang_v1.0.4.json";</script>
+<script src="../js/version-page.js"></script>
 </body></html>

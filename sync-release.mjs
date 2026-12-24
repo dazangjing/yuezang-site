@@ -11,15 +11,15 @@
  * 流程（**两个产品**）：
  *   1. 取 `dazangjing/sutra-web`（阅藏）之 GitHub Release 列表，生成
  *      `release.json`／`release.js`（下载地址为 GitHub 直链，SHA-256 取自
- *      资产之 `digest`），并更新 `index.html` 之版本号与下载地址；
+ *      资产之 `digest`），并更新落地首页之版本徽标与版本页链接；
  *   2. 取 `dazangjing/cyber_chanxiu`（禅修）之 Release 列表，生成
- *      `chanxiu-release.json`／`chanxiu-release.js`，并更新
- *      `chanxiu.html` 之版本号；
+ *      `chanxiu-release.json`／`chanxiu-release.js`；
  *   3. **收录发布元数据** —— `--meta <档>` 指向各产品之 release json
  *      （契约见 `schemas/release-v1.schema.json`；由产品工程之发版工具生成），
  *      复制入 `releases/`（改名 `<产品>_v<版本>.json`）；
- *   4. **重生成发行说明** —— 据 `releases/` 下之 release json 生成
- *      `<产品>_v<版本>.md` 与 `.html`（工具见 `tools/release-doc.mjs`）；
+ *   4. **重生成版本页与发行说明** —— 据 `releases/` 下之 release json 生成
+ *      `<产品>_v<版本>.html`（版本页）与 `.md`（发行说明；工具见
+ *      `tools/release-doc.mjs`）；
  *   5. 提交并推送（`--no-push` 只提交不推送）。
  *
  * ⚠ **禅修之同步为「尽力而为」** —— 该产品未必随阅藏发版而更新，
@@ -46,7 +46,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { updateReleaseLinks, updateVersionBadge } from './tools/release-links.mjs';
 import { createManifest, findRelease } from './build-pages-manifest.mjs';
-import { generate as generateDoc } from './tools/release-doc.mjs';
+import { generate as generateDoc, latestVersions } from './tools/release-doc.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEMVER = /^\d+\.\d+\.\d+$/;
@@ -68,7 +68,6 @@ const PRODUCTS = [
     repo: 'dazangjing/sutra-web',
     json: 'release.json',
     js: 'release.js',
-    page: 'yuezang.html',
     jsVar: 'RELEASE_MANIFEST',
     optional: false,
   },
@@ -79,7 +78,6 @@ const PRODUCTS = [
     repo: 'dazangjing/cyber_chanxiu',
     json: 'chanxiu-release.json',
     js: 'chanxiu-release.js',
-    page: 'chanxiu.html',
     jsVar: 'CHANXIU_MANIFEST',
     optional: true, // 禅修未必随阅藏发版 —— 无其 Release 则跳过
   },
@@ -200,26 +198,6 @@ for (const product of PRODUCTS) {
   );
   console.log(`✓ ${product.json} / ${product.js} —— ${release.tag_name}，${manifest.packageCount} 件安装包`);
 
-  // 页面之版本号（页眉徽标、首屏大字、data-current-version）与下载地址
-  const pagePath = path.join(dir, product.page);
-  let html = await readFile(pagePath, 'utf8');
-  const hasMarkers = /data-current-version="[^"]*"/.test(html) && /id="ver-badge"/.test(html);
-  const updated = html
-    .replace(/data-current-version="[^"]*"/, `data-current-version="${version}"`)
-    .replace(/(id="ver-badge"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
-    .replace(/(id="hero-ver"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
-    .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`)
-    // 上架素材（logo、截图、文案）之直链亦随版本而变
-    .replace(/releases\/download\/v\d+\.\d+\.\d+/g, `releases/download/v${version}`);
-  if (!hasMarkers) {
-    console.warn(`警告：${product.page} 未匹配到版本标记（data-current-version／ver-badge）—— 跳过，请核对其标记`);
-  } else if (updated === html) {
-    console.log(`· ${product.page} —— 版本号无变化（已为 v${version}）`);
-  } else {
-    await writeFile(pagePath, updated);
-    console.log(`✓ ${product.page} —— 版本号与下载地址已更新为 v${version}`);
-  }
-
   // 落地首页之版本徽标（data-version-of）随之更新
   const landingPath = path.join(dir, LANDING);
   if (existsSync(landingPath)) {
@@ -294,6 +272,7 @@ for (const metaPath of metaArgs) {
  * `--no-docs` 可略之（只收 json，不出文档）。
  */
 if (!noDocs) {
+  const latest = await latestVersions(dir);
   const docs = metaDocs.length
     ? metaDocs
     : (existsSync(releasesDir)
@@ -305,7 +284,7 @@ if (!noDocs) {
         : []);
   for (const item of docs) {
     const meta = item.meta ?? JSON.parse(await readFile(item.file, 'utf8'));
-    const out = generateDoc(meta, { outDir: releasesDir, root: dir, format: 'both' });
+    const out = generateDoc(meta, { outDir: releasesDir, root: dir, format: 'both', latest });
     await writeFile(path.join(releasesDir, `${out.base}.md`), out.md, 'utf8');
     await writeFile(path.join(releasesDir, `${out.base}.html`), out.html, 'utf8');
     console.log(`✓ releases/${out.base}.md ／ releases/${out.base}.html`);
@@ -317,7 +296,7 @@ if (!noDocs) {
       continue;
     }
     const base = out.base;
-    for (const pageName of [LANDING, ...PRODUCTS.map((p) => p.page)]) {
+    for (const pageName of [LANDING]) {
       const pagePath = path.join(dir, pageName);
       if (!existsSync(pagePath)) continue;
       const html = await readFile(pagePath, 'utf8');

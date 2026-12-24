@@ -18,9 +18,9 @@ import { updateReleaseLinks } from './release-links.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '..');
 
-/** 站内诸页（外加 `releases/` 下之发行说明） */
+/** 站内诸页（外加 `releases/` 下之版本页） */
 async function pages() {
-  const base = ['index.html', 'yuezang.html', 'chanxiu.html', 'privacy.html', 'copyright.html'];
+  const base = ['index.html', 'privacy.html', 'copyright.html'];
   const dir = path.join(ROOT, 'releases');
   const docs = existsSync(dir)
     ? (await readdir(dir)).filter((f) => f.endsWith('.html')).map((f) => `releases/${f}`)
@@ -77,7 +77,8 @@ test('站内链接无失效（逐页校之）', async () => {
 });
 
 test('一级菜单 = 首页 ＋ 本页正文各栏目（两项目页与落地页）', async () => {
-  for (const file of ['index.html', 'yuezang.html', 'chanxiu.html']) {
+  const files = ['index.html', ...(await pages()).filter((f) => f.startsWith('releases/'))];
+  for (const file of files) {
     const html = await readFile(path.join(ROOT, file), 'utf8');
     const nav = html.match(/<nav class="site-nav">([\s\S]*?)<\/nav>/)?.[1] ?? '';
     const items = [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]);
@@ -90,23 +91,43 @@ test('一级菜单 = 首页 ＋ 本页正文各栏目（两项目页与落地页
     }
     // 页脚恒列两项目之互链与法定页
     const foot = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1] ?? '';
-    assert.match(foot, /yuezang\.html|chanxiu\.html/, `${file} —— 页脚缺项目页之链接`);
+    assert.match(
+      foot,
+      /yuezang_v[\d.]+\.html|chanxiu_v[\d.]+\.html/,
+      `${file} —— 页脚缺版本页之链接`
+    );
     assert.match(foot, /privacy\.html/, `${file} —— 页脚缺隐私政策之链接`);
     assert.match(foot, /copyright\.html/, `${file} —— 页脚缺许可与授权之链接`);
   }
 });
 
-test('落地首页载两项目之 LOGO 与概要，且链接至两项目页', async () => {
+test('落地首页载两项目之 LOGO 与概要，且链接至两项目之版本页', async () => {
   const html = await readFile(path.join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /<img class="app-icon" src="public\/yuezang-icon\.png"/);
   assert.match(html, /<img class="app-icon" src="public\/chanxiu-icon\.png"/);
-  assert.match(html, /href="yuezang\.html"/);
-  assert.match(html, /href="chanxiu\.html"/);
+  assert.match(html, /href="releases\/yuezang_v[\d.]+\.html"/);
+  assert.match(html, /href="releases\/chanxiu_v[\d.]+\.html"/);
   // 开发者与联系、开源运作模式、欢迎加入
   assert.match(html, /id="developer"/);
   assert.match(html, /id="model"/);
   assert.match(html, /id="join"/);
   assert.match(html, /yuezangjing@163\.com/);
+});
+
+test('根目录无项目页（版本页皆在 releases/ 内，且与同版本之 md、json 并存）', async () => {
+  for (const file of ['yuezang.html', 'chanxiu.html']) {
+    assert.ok(!existsSync(path.join(ROOT, file)), `${file} —— 应已移入 releases/`);
+  }
+  const dir = path.join(ROOT, 'releases');
+  const versions = (await readdir(dir)).filter((f) => f.endsWith('.html'));
+  assert.ok(versions.length >= 2, 'releases/ 下当有两产品之版本页');
+  for (const f of versions) {
+    assert.match(f, /^(yuezang|chanxiu)_v\d+\.\d+\.\d+\.html$/, `版本页之档名不合：${f}`);
+    const base = f.replace(/\.html$/, '');
+    for (const ext of ['.md', '.json']) {
+      assert.ok(existsSync(path.join(dir, base + ext)), `${base}${ext} —— 缺`);
+    }
+  }
 });
 
 test('发行说明链接随版本更新（逐产品，不误伤他者）', async () => {

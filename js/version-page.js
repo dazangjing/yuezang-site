@@ -1,7 +1,12 @@
-/* 阅藏 · 版本发布站
- * 第一部分：依浏览器之系统信息（userAgent / platform / userAgentData）
- * 识别当前 OS 与架构，择取相应安装包；
- * 第二部分：渲染全部 release 包之清单。
+/* 版本页（阅藏／禅修）· 页面之交互
+ *
+ * 一、依浏览器之系统信息（userAgent / platform / userAgentData）
+ *    识别当前 OS 与架构，择取相应之安装包，直呈于「为当前系统安装」一节；
+ * 二、复制校验值与提取码（凡带 `data-copy` 之按钮皆可）。
+ *
+ * ⚠ **清单之数据源为页面自身之 release json** —— 即同版本之正式元数据
+ * （由版本页渲染时内联为 `window.VERSION_MANIFEST`；无内联者则取同目录之 json）。
+ * 故旧版本页所列者，即该版本之正式发行件。
  */
 (function () {
   'use strict';
@@ -12,15 +17,19 @@
     android: 'Android',
     ios: 'iOS',
     ohos: '鸿蒙',
+    web: 'Web（PWA）',
+    desktop: '桌面',
   };
   var ARCH = {
     x64: 'x64（Intel）',
     arm64: 'arm64',
     universal: 'universal（不限架构）',
   };
-  /* 变体包之标识（如 Windows「7 兼容包」） */
+  /* 变体包之标识（如调试签名、模拟器包、Windows「7 兼容包」） */
   var VARIANT = {
     win7: '7 兼容版',
+    debug: '调试签名',
+    simulator: '模拟器包',
   };
   var ALL_PLATFORMS = ['macos', 'windows', 'android', 'ios', 'ohos'];
 
@@ -123,28 +132,10 @@
     return e;
   }
 
-  function copyButton(value) {
-    var b = el('button', 'btn-ghost', '复制');
-    b.addEventListener('click', function () {
-      function done() {
-        b.textContent = '已复制';
-        setTimeout(function () { b.textContent = '复制'; }, 1600);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(fallback);
-      } else {
-        fallback();
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = value;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
-        document.body.removeChild(ta);
-      }
-    });
-    return b;
+  function variantLabel(pkg) {
+    if (!pkg.variant) return '';
+    var v = VARIANT[pkg.variant];
+    return v ? ' · ' + v : ' · ' + pkg.variant;
   }
 
   function downloadLink(pkg, big) {
@@ -155,20 +146,20 @@
     return a;
   }
 
-  function variantLabel(pkg) {
-    if (!pkg.variant) return '';
-    var v = VARIANT[pkg.variant];
-    return v ? ' · ' + v : ' · ' + pkg.variant;
-  }
-
   function pkgRowHtml(pkg) {
     var main = el('div', 'pkg-main');
-    var file = el('p', 'pkg-file', pkg.name);
-    main.appendChild(file);
-    var meta = el('p', 'pkg-meta', PLAT[pkg.platform] + variantLabel(pkg) + ' · ' + ARCH[pkg.arch] + ' · v' + pkg.version + ' · ' + humanSize(pkg.size));
-    main.appendChild(meta);
-    var sha = el('p', 'pkg-sha', 'SHA-256  ' + pkg.sha256);
-    main.appendChild(sha);
+    main.appendChild(el('p', 'pkg-file', pkg.name));
+    var arch = pkg.arch && pkg.arch !== 'universal' ? ARCH[pkg.arch] || pkg.arch : '';
+    main.appendChild(
+      el(
+        'p',
+        'pkg-meta',
+        (PLAT[pkg.platform] || pkg.platform) + variantLabel(pkg) +
+          (arch ? ' · ' + arch : '') +
+          ' · v' + pkg.version + ' · ' + humanSize(pkg.size)
+      )
+    );
+    main.appendChild(el('p', 'pkg-sha', 'SHA-256  ' + pkg.sha256));
 
     var row = el('div', 'pkg-row');
     row.appendChild(main);
@@ -177,10 +168,18 @@
     return row;
   }
 
-  /* ── 第一部分 ─────────────────────────────────────────── */
+  function copyButton(value) {
+    var b = el('button', 'btn-ghost', '复制');
+    b.type = 'button';
+    b.setAttribute('data-copy', value);
+    return b;
+  }
+
+  /* ── 「为当前系统安装」一节 ───────────────────────────── */
 
   function renderInstall(sys, packages) {
     var box = document.getElementById('sys-card');
+    if (!box) return;
     box.textContent = '';
 
     var top = el('div', 'sys-top');
@@ -196,7 +195,6 @@
 
     if (res.state === 'match') {
       box.appendChild(pkgRowHtml(res.pick));
-      /* macOS 架构无法判定而恰有唯一包时，附一句提示 */
       if (sys.os === 'macos' && !sys.arch && res.same.length === 1) {
         box.appendChild(el('p', 'sys-warn',
           '本机架构未能判定；此安装包为 ' + ARCH[res.pick.arch] + ' 版，' +
@@ -222,119 +220,75 @@
       box.appendChild(el('p', 'sys-warn', '无法识别当前系统，请直接于下方「全部安装包」择取。'));
     }
 
-    var alt2 = el('p', 'sys-alt');
-    alt2.style.margin = '16px 0 0';
-    alt2.style.fontSize = '13px';
-    alt2.style.color = 'var(--ink-3)';
-    alt2.appendChild(document.createTextNode('其他平台：'));
+    var alt = el('p', 'sys-alt');
+    alt.appendChild(document.createTextNode('其他平台：'));
     var seen = {};
-    var uniq = [];
     packages.forEach(function (p) {
       if (seen[p.platform]) return;
       seen[p.platform] = 1;
-      uniq.push(p.platform);
     });
-    uniq.forEach(function (plat, i) {
-      if (i) alt2.appendChild(document.createTextNode(' · '));
+    Object.keys(seen).forEach(function (plat, i) {
+      if (i) alt.appendChild(document.createTextNode(' · '));
       var a = document.createElement('a');
       a.href = '#packages';
-      a.textContent = PLAT[plat];
-      alt2.appendChild(a);
+      a.textContent = PLAT[plat] || plat;
+      alt.appendChild(a);
     });
-    box.appendChild(alt2);
+    box.appendChild(alt);
   }
 
-  /* ── 第二部分 ─────────────────────────────────────────── */
+  /* ── 清单之取得 ───────────────────────────────────────── */
 
-  function renderPackages(packages) {
-    var wrap = document.getElementById('pkg-table-wrap');
-    wrap.textContent = '';
-
-    if (!packages.length) {
-      wrap.appendChild(el('p', 'loading', '尚无符合命名规范之安装包。'));
-      return;
-    }
-
-    var table = el('table', 'pkg-table');
-    var thead = document.createElement('thead');
-    thead.innerHTML =
-      '<tr><th>平台</th><th>文件名</th><th>架构</th><th>版本</th><th>SHA-256</th><th style="text-align:right">大小</th><th style="text-align:right">操作</th></tr>';
-    table.appendChild(thead);
-
-    var tbody = document.createElement('tbody');
-    packages.forEach(function (p) {
-      var tr = document.createElement('tr');
-      tr.appendChild(el('td', 'plat', (PLAT[p.platform] || p.platform) + variantLabel(p)));
-
-      var tdFile = el('td', 'fname');
-      var a = document.createElement('a');
-      a.href = p.path;
-      a.title = 'SHA-256 ' + p.sha256;
-      a.textContent = p.name;
-      tdFile.appendChild(a);
-      tr.appendChild(tdFile);
-
-      tr.appendChild(el('td', 'arch', ARCH[p.arch] || p.arch));
-      tr.appendChild(el('td', '', 'v' + p.version));
-
-      var tdSha = el('td', 'sha');
-      tdSha.textContent = p.sha256;
-      tdSha.title = p.sha256;
-      tr.appendChild(tdSha);
-
-      tr.appendChild(el('td', 'size', humanSize(p.size)));
-
-      var tdAct = el('td', 'act');
-      tdAct.appendChild(copyButton(p.sha256));
-      tdAct.appendChild(document.createTextNode(' '));
-      tdAct.appendChild(downloadLink(p, false));
-      tr.appendChild(tdAct);
-
-      tbody.appendChild(tr);
+  /** release json 之安装包段 → 页面所用之形状 */
+  function adapt(meta) {
+    var packages = (meta.packages || []).map(function (c) {
+      var sha = '';
+      (c.checksums || []).forEach(function (x) {
+        if (/^[A-Fa-f0-9]{64}$/.test(x.checksumValue || '')) sha = x.checksumValue;
+      });
+      return {
+        platform: c.platform,
+        arch: c.arch || '',
+        variant: c.variant || '',
+        version: c.versionInfo || meta.product.softwareVersion,
+        ext: c.extension || '',
+        name: c.name,
+        size: c.size,
+        sha256: sha,
+        path: c.downloadLocation,
+      };
     });
-    table.appendChild(tbody);
-    wrap.appendChild(table);
-
-    var present = {};
-    packages.forEach(function (p) { present[p.platform] = 1; });
-    var missing = ALL_PLATFORMS.filter(function (k) { return !present[k]; });
-    if (missing.length) {
-      var note = document.getElementById('pkg-note');
-      note.textContent = '以下平台安装包尚未发布：' +
-        missing.map(function (k) { return PLAT[k]; }).join('、') + '。';
-    }
+    return { version: meta.product.softwareVersion, packages: packages };
   }
-
-  /* ── 启动 ─────────────────────────────────────────────── */
 
   function getManifest() {
-    if (window.RELEASE_MANIFEST) return Promise.resolve(window.RELEASE_MANIFEST);
-    return fetch('release.json', { cache: 'no-store' })
+    if (window.VERSION_MANIFEST) return Promise.resolve(window.VERSION_MANIFEST);
+    var file = window.VERSION_JSON;
+    if (!file) return Promise.reject(new Error('无清单（页面未内联 manifest）'));
+    return fetch(file, { cache: 'no-store' })
       .then(function (r) {
-        if (!r.ok) throw new Error('release.json 载入失败（' + r.status + '）');
+        if (!r.ok) throw new Error(file + ' 载入失败（' + r.status + '）');
         return r.json();
-      });
+      })
+      .then(adapt);
   }
 
   function init() {
+    var box = document.getElementById('sys-card');
+    if (!box) return; /* 无「为当前系统安装」一节（如仅有 Web／桌面包者） */
     getManifest()
       .then(function (m) {
-        var ver = document.getElementById('pkg-version');
-        if (ver && m.version) ver.textContent = 'v' + m.version;
         return detectSystem().then(function (sys) {
           renderInstall(sys, m.packages || []);
-          renderPackages(m.packages || []);
         });
       })
       .catch(function (err) {
-        var box = document.getElementById('sys-card');
-        if (box) box.textContent = '清单载入失败：' + err.message + '（请先运行 node sync-release.mjs 生成清单）';
+        box.textContent = '清单载入失败：' + err.message;
       });
   }
 
-  /* ── 复制（提取码等）─────────────────────────────────────
-   * 按钮上书 data-copy="<文本>" 者，点击即复制之。
-   */
+  /* ── 复制（凡带 `data-copy` 之按钮皆可）───────────────── */
+
   function initCopy() {
     document.addEventListener('click', function (e) {
       var t = e.target;
@@ -376,6 +330,6 @@
 
   /* 测试入口：暴露纯函数于 globalThis（node 冒烟测试取用；浏览器无碍） */
   if (typeof globalThis !== 'undefined') {
-    globalThis.__SUTRA_RELEASE__ = { detectSystem, pickPackages, PLAT, ARCH };
+    globalThis.__VERSION_PAGE__ = { detectSystem: detectSystem, pickPackages: pickPackages, adapt: adapt, PLAT: PLAT, ARCH: ARCH };
   }
 })();
