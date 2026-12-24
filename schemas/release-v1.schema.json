@@ -283,6 +283,11 @@
             "canons": { "type": "integer", "minimum": 0, "description": "藏经种数。" }
           }
         },
+        "statLabels": {
+          "type": "object",
+          "description": "统计项之显示名（键为 totals 之字段名）—— 各产品自陈其名（发布站不预置术语）。",
+          "additionalProperties": { "type": "string" }
+        },
         "divisions": {
           "type": "array",
           "description": "部类之分布。",

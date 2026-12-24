@@ -380,215 +380,403 @@ function platformLabel(key) {
 }
 
 /**
- * 站点样式令牌（墨夜／素白双主题）—— 取自 `css/style.css`，故文档与站点观感一致。
- * 文档为**独立可分发**之单文件，故令牌内联于此。
+ * 站点内页面之互链（产品 → 其页面）
+ *
+ * ⚠ **阅藏与禅修互链** —— 一级菜单恒列二者，读者自任一页可至另一页。
  */
-const DOC_CSS = `
-:root{--bg:#fff;--bg-soft:#f7f9fb;--ink:#16202b;--ink-2:#46586a;--ink-3:#647484;--line:rgb(14 116 144/.18);--line-2:rgb(30 60 90/.1);--jade:#0e7490;--jade-2:#0891b2;--on-jade:#fff;--gold:#a16207;--card:#fff;--sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;--mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
-[data-theme='ink']{--bg:#2b2f35;--bg-soft:#080b10;--ink:#e2e9e6;--ink-2:#9dadaa;--ink-3:#96a3a0;--line:rgb(125 226 199/.16);--line-2:rgb(180 200 210/.1);--jade:#5fe3c0;--jade-2:#2fb392;--on-jade:#08110d;--gold:#e3c069;--card:#3a3f46}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
-.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
-h1{font-family:var(--serif);font-weight:700;font-size:34px;margin:0 0 8px;letter-spacing:.02em}
-h2{font-family:var(--serif);font-weight:700;font-size:23px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
-h3{font-size:18px;margin:28px 0 10px;color:var(--ink)}
-p{margin:0 0 14px}
-ul{margin:0 0 14px;padding-left:22px}
-li{margin:4px 0}
-a{color:var(--jade);text-decoration:none}
-a:hover{text-decoration:underline}
-code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 6px;border-radius:4px;word-break:break-all}
-blockquote{margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--jade);background:var(--bg-soft);color:var(--ink-2)}
-table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
-th{color:var(--ink-2);font-weight:400;background:var(--bg-soft)}
-td.num{text-align:right;white-space:nowrap;color:var(--ink-2)}
-td.mono{font-family:var(--mono);font-size:12.5px;word-break:break-all}
-img{max-width:100%;height:auto;border:1px solid var(--line-2);border-radius:8px;margin:8px 0}
-figure{margin:0 0 22px}
-figcaption{color:var(--ink-3);font-size:13px;margin-top:6px}
-.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.theme-btn{background:var(--bg-soft);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:var(--sans)}
-.theme-btn:hover{color:var(--jade);border-color:var(--jade)}
-.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line-2);color:var(--ink-3);font-size:13px}
-@media print{body{background:#fff;color:#000}.theme-btn{display:none}}
-`;
+const SITE_PAGES = {
+  yuezang: {
+    brand: '阅藏',
+    home: 'index.html',
+    homeLabel: '发布页',
+    other: 'chanxiu.html',
+    otherLabel: '禅修 App',
+  },
+  chanxiu: {
+    brand: '禅修',
+    home: 'chanxiu.html',
+    homeLabel: '发布页',
+    other: 'index.html',
+    otherLabel: '阅藏 · 大藏经阅读器',
+  },
+};
 
+/** 站点图标（与站内诸页同一形制：圆相闭环 ＋ 阅字） */
+const FAVICON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 412 412'%3E%3Crect width='412' height='412' rx='74' fill='%232c3137'/%3E%3Ccircle cx='206' cy='206' r='153' fill='none' stroke='%2368d8c0' stroke-width='10'/%3E%3Ccircle cx='206' cy='206' r='121' fill='none' stroke='%233fa995' stroke-width='3.5'/%3E%3Ctext x='206' y='206' font-size='100' text-anchor='middle' dominant-baseline='central' fill='%2368d8c0' font-family='PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif'%3E阅%3C/text%3E%3C/svg%3E";
+
+/**
+ * 发行说明之 HTML —— **与站内诸页同款布局与样式**
+ *
+ * · 样式：**站内之 `css/style.css`**（故与首页、禅修页观感完全一致，
+ *   墨夜／素白双主题、页首页脚、节区与表格诸类皆复用站内既有者）；
+ * · 结构：`site-header`（品牌 ＋ 一级菜单）／`container`／`hero`／
+ *   `section`（`section-head` ＋ `eyebrow` ＋ `h2` ＋ `lede`）／`site-footer`；
+ * · 表格：`pkg-table`（安装包）、`doc-table`（分布与项目信息）；
+ *   统计：`stats-grid` ＋ `stat`；截图：`preview-grid` ＋ `preview`；
+ *   渠道：`market-list` ＋ `market`；更新：`change-list` ＋ `change`。
+ *
+ * ⚠ **一级菜单恒列阅藏与禅修** —— 二者互链（读者自任一页可至另一页）。
+ */
 export function renderHtml(meta, ctx = {}) {
   const shotPath = ctx.shotPath ?? ((u) => u);
+  /** 站点根相对之路径 → 相对于本文档之路径 */
+  const rel = ctx.rel ?? ((u) => u);
   const p = meta.product;
   const r = meta.release;
   const k = meta.links;
   const dl = meta.downloads ?? [];
   const pkg = meta.packages ?? [];
   const shots = meta.screenshots ?? [];
+  const site = SITE_PAGES[p.id] ?? { brand: p.name, home: 'index.html', homeLabel: '发布页' };
   const H = [];
   const E = escapeHtml;
 
-  H.push('<!doctype html>');
+  /** 依类别择一渠道（GitHub 为主，百度网盘为辅） */
+  const byCat = (c) => dl.find((d) => d.category === c);
+  const mainDl = byCat('github') ?? dl[0];
+  const altDl = byCat('baidu') ?? byCat('appmarket') ?? byCat('official');
+
+  H.push('<!DOCTYPE html>');
   H.push(`<html lang="${E(p.inLanguage ?? 'zh-CN')}" data-theme="ink">`);
   H.push('<head>');
-  H.push('<meta charset="utf-8">');
-  H.push('<meta name="viewport" content="width=device-width,initial-scale=1">');
-  H.push(`<title>${E(r.name)} · 发行说明</title>`);
-  H.push(`<meta name="description" content="${E(p.tagline ?? p.description.slice(0, 80))}">`);
-  H.push(`<style>${DOC_CSS}</style>`);
+  H.push('<meta charset="UTF-8">');
+  H.push('<meta name="viewport" content="width=device-width, initial-scale=1.0">');
+  H.push(`<title>${E(p.name)} ${E(r.tag)} · 发行说明</title>`);
+  H.push(
+    `<meta name="description" content="${E(`${p.name} ${r.tag} 之发行说明：${p.tagline ?? ''} —— ${(p.description ?? '').split('\n')[0]}`)}">`
+  );
+  H.push(`<link rel="stylesheet" href="${E(rel('css/style.css'))}">`);
+  H.push(`<link rel="icon" href="${FAVICON}">`);
   H.push('</head>');
   H.push('<body>');
-  H.push('<div class="wrap">');
-  H.push('<div class="head">');
-  H.push('<div>');
-  H.push(`<h1>${E(r.name)}</h1>`);
-  H.push(
-    `<blockquote>${p.tagline ? `<p>${E(p.tagline)}</p>` : ''}<p>版本 ${E(p.softwareVersion)}　·　发布于 ${E(fmtDate(r.publishedAt))}　·　<a href="${E(p.url ?? k.officialWebsite)}">${E(p.url ?? k.officialWebsite)}</a></p></blockquote>`
-  );
-  H.push('</div>');
-  H.push('<button class="theme-btn" id="theme-btn" type="button">切换主题</button>');
-  H.push('</div>');
 
-  // 一、项目简介
-  H.push('<h2>一、项目简介</h2>');
-  for (const para of paragraphs(p.description)) H.push(`<p>${E(para)}</p>`);
+  /* ── 页首：品牌 ＋ 一级菜单（阅藏与禅修互链）────────────── */
+  H.push('<header class="site-header">');
+  H.push('  <div class="container header-inner">');
+  H.push('    <div class="brand">');
+  H.push(`      <span class="brand-name">${E(site.brand)}</span>`);
+  H.push('      <span class="brand-sep"></span>');
+  H.push('      <span class="brand-sub">发行说明</span>');
+  H.push(`      <span class="ver-badge">${E(r.tag)}</span>`);
+  H.push('    </div>');
+  H.push('    <nav class="site-nav">');
+  H.push(`      <a href="${E(rel(site.home))}">${E(site.homeLabel)}</a>`);
+  if (site.other) {
+    H.push(`      <a href="${E(rel(site.other))}">${E(site.otherLabel)}</a>`);
+  }
+  H.push(`      <a href="${E(rel('privacy.html'))}">隐私政策</a>`);
+  H.push(`      <a href="${E(rel('copyright.html'))}">许可与授权</a>`);
+  H.push('    </nav>');
+  H.push('  </div>');
+  H.push('</header>');
+
+  H.push('<main class="container">');
+
+  /* ── 首屏：版本与下载 ───────────────────────────────────── */
+  H.push('  <section class="hero">');
+  H.push(`    <p class="eyebrow">RELEASE NOTES · ${E(r.tag)}</p>`);
+  H.push(`    <h1 class="hero-title">${E(p.name)}<span class="hero-ver">${E(r.tag)}</span></h1>`);
+  H.push(
+    `    <p class="hero-lede">${E(p.tagline ?? '')}${p.tagline ? ' —— ' : ''}发布于 ${E(fmtDate(r.publishedAt))}。${E((p.description ?? '').split('\n')[0])}</p>`
+  );
+  if (mainDl) {
+    H.push('    <div class="hero-cta">');
+    H.push(
+      `      <a class="btn" href="${E(mainDl.url)}" target="_blank" rel="noopener">${E(mainDl.label)}</a>`
+    );
+    if (altDl) {
+      H.push(
+        `      <a class="btn-ghost" href="${E(altDl.url)}" target="_blank" rel="noopener">${E(altDl.label)}</a>`
+      );
+    }
+    H.push('    </div>');
+  }
+
+  /* ── 一、项目简介 ───────────────────────────────────────── */
+  H.push('  <section id="intro" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">ABOUT THE PROJECT</p>');
+  H.push('      <h2>项目简介</h2>');
+  const introParas = paragraphs(p.description);
+  if (introParas[0]) {
+    H.push(`      <p class="lede">${E(introParas[0])}</p>`);
+  }
+  H.push('    </div>');
+  if (introParas.length > 1) {
+    H.push('    <div class="canon-prose">');
+    for (const para of introParas.slice(1)) H.push(`      <p>${E(para)}</p>`);
+    H.push('    </div>');
+  }
   if (p.operatingSystem?.length) {
-    H.push(`<p><strong>支持平台：</strong>${E(p.operatingSystem.join('、'))}</p>`);
+    H.push(`    <p class="sys-alt"><strong>支持平台：</strong>${E(p.operatingSystem.join('、'))}</p>`);
   }
   if (p.featureList?.length) {
-    H.push('<p><strong>功能概览：</strong></p><ul>');
-    for (const f of p.featureList) H.push(`<li>${E(f)}</li>`);
-    H.push('</ul>');
+    H.push('    <div class="feature-list">');
+    for (const f of p.featureList) {
+      const [title, ...rest] = f.split('——').map((x) => x.trim());
+      const desc = rest.join('——');
+      H.push(`      <div class="feature"><h3>${E(title)}</h3>${desc ? `<p>${E(desc)}</p>` : ''}</div>`);
+    }
+    H.push('    </div>');
   }
+  H.push('  </section>');
 
-  // 二、应用截图
+  /* ── 二、应用截图 ───────────────────────────────────────── */
   if (shots.length) {
-    H.push('<h2>二、应用截图</h2>');
+    H.push('  <section id="shots" class="section">');
+    H.push('    <div class="section-head">');
+    H.push('      <p class="eyebrow">SCREENSHOTS</p>');
+    H.push('      <h2>应用截图</h2>');
+    H.push('    </div>');
+    const wide = shots.length <= 2;
+    H.push(`    <figure class="preview-grid${wide ? '' : ' shots-grid'}">`);
     for (const s of shots) {
-      H.push('<figure>');
-      H.push(`<img src="${E(shotPath(s.contentUrl))}" alt="${E(s.name)}" loading="lazy">`);
-      if (s.caption) H.push(`<figcaption>${E(s.caption)}</figcaption>`);
-      H.push('</figure>');
+      H.push('      <figure class="preview">');
+      H.push(`        <img src="${E(shotPath(s.contentUrl))}" alt="${E(s.name)}" loading="lazy">`);
+      if (s.caption) H.push(`        <figcaption>${E(s.caption)}</figcaption>`);
+      H.push('      </figure>');
     }
+    H.push('    </figure>');
+    H.push('  </section>');
   }
 
-  // 三、下载
-  H.push('<h2>三、下载</h2>');
+  /* ── 三、下载 ───────────────────────────────────────────── */
+  H.push('  <section id="download" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">DOWNLOAD</p>');
+  H.push('      <h2>下载</h2>');
+  H.push(
+    `      <p class="lede">${E(`本版本之发行件，皆内置全量语料与检索索引，下载安装即用；直链取自 GitHub Releases，校验值（SHA-256）取自资产之 digest，与下载所得一致。`)}</p>`
+  );
+  H.push('    </div>');
   if (dl.length) {
-    H.push('<h3>下载渠道</h3>');
-    H.push('<table><thead><tr><th>渠道</th><th>地址</th><th>说明</th></tr></thead><tbody>');
+    H.push('    <div class="market-list">');
     for (const d of dl) {
-      H.push(
-        `<tr><td>${E(d.label)}</td><td class="mono"><a href="${E(d.url)}">${E(d.url)}</a></td><td>${E(d.note ?? '')}</td></tr>`
-      );
+      H.push('      <div class="market">');
+      H.push('        <div class="market-main">');
+      H.push(`          <p class="market-title">${E(d.label)}</p>`);
+      if (d.note) H.push(`          <p class="market-desc">${E(d.note)}</p>`);
+      H.push(`          <p class="market-url">${E(d.url)}</p>`);
+      H.push('        </div>');
+      H.push('        <div class="market-act">');
+      H.push(`          <a class="btn-ghost" href="${E(d.url)}" target="_blank" rel="noopener">打开</a>`);
+      H.push('        </div>');
+      H.push('      </div>');
     }
-    H.push('</tbody></table>');
+    H.push('    </div>');
   }
   if (pkg.length) {
-    H.push('<h3>安装包</h3>');
-    H.push(
-      '<table><thead><tr><th>平台</th><th>架构</th><th>文件</th><th>体积</th><th>SHA-256</th><th>下载</th></tr></thead><tbody>'
-    );
+    H.push('    <div class="pkg-table-wrap">');
+    H.push('      <table class="pkg-table">');
+    H.push('        <thead><tr><th>平台</th><th>架构</th><th>文件</th><th>体积</th><th>SHA-256</th><th></th></tr></thead>');
+    H.push('        <tbody>');
     for (const c of pkg) {
       const sha = c.checksums?.find((x) => /^[A-Fa-f0-9]{64}$/.test(x.checksumValue || ''))?.checksumValue ?? '';
-      H.push(
-        `<tr><td>${E(platformLabel(c.platform))}</td><td>${E(c.arch ?? '')}</td><td class="mono">${E(c.name)}</td>` +
-          `<td class="num">${E(fmtSize(c.size))}</td><td class="mono">${E(sha)}</td>` +
-          `<td><a href="${E(c.downloadLocation)}">下载</a></td></tr>`
-      );
+      H.push('          <tr>');
+      H.push(`            <td class="plat">${E(platformLabel(c.platform))}</td>`);
+      H.push(`            <td class="arch">${E(c.arch ?? '')}</td>`);
+      H.push(`            <td class="fname"><a href="${E(c.downloadLocation)}">${E(c.name)}</a></td>`);
+      H.push(`            <td class="size">${E(fmtSize(c.size))}</td>`);
+      H.push(`            <td class="sha">${E(sha)}</td>`);
+      H.push(`            <td class="act"><a class="btn-ghost" href="${E(c.downloadLocation)}">下载</a></td>`);
+      H.push('          </tr>');
     }
-    H.push('</tbody></table>');
+    H.push('        </tbody>');
+    H.push('      </table>');
+    H.push('    </div>');
+    H.push(
+      '    <p class="pkg-note">校验值取自 GitHub Release 资产之 <code>digest</code> 字段（即发布时所上传者，与读者下载所得一致）。</p>'
+    );
   }
+  H.push('  </section>');
 
-  // 四、本次更新
+  /* ── 四、本次更新 ───────────────────────────────────────── */
   if (r.releaseNotes?.length) {
-    H.push('<h2>四、本次更新</h2><ul>');
-    for (const note of r.releaseNotes) H.push(`<li>${E(note)}</li>`);
-    H.push('</ul>');
+    H.push('  <section id="changes" class="section">');
+    H.push('    <div class="section-head">');
+    H.push('      <p class="eyebrow">WHAT\'S NEW</p>');
+    H.push('      <h2>本次更新</h2>');
+    H.push(
+      `      <p class="lede">${E(`${p.name} ${r.tag} 之要者 —— 详目见变更记录。`)}</p>`
+    );
+    H.push('    </div>');
+    H.push('    <div class="change-list">');
+    for (const note of r.releaseNotes) {
+      const [title, ...rest] = note.split('——').map((x) => x.trim());
+      const desc = rest.join('——');
+      H.push('      <div class="change">');
+      H.push(`        <h3>${E(title)}</h3>`);
+      if (desc) {
+        H.push('        <ul>');
+        H.push(`          <li>${E(desc)}</li>`);
+        H.push('        </ul>');
+      }
+      H.push('      </div>');
+    }
+    H.push('    </div>');
+    H.push('  </section>');
   }
 
-  // 五、大藏经概要
+  /* ── 五、藏经概要 ───────────────────────────────────────── */
   const canon = meta.canon;
-  H.push(`<h2>五、${E(canon.name)}概要</h2>`);
-  for (const para of paragraphs(canon.summary)) H.push(`<p>${E(para)}</p>`);
+  H.push('  <section id="canon" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">CANON</p>');
+  H.push(`      <h2>${E(canon.name)}概要</h2>`);
+  H.push('    </div>');
+  H.push('    <div class="canon-prose">');
+  for (const para of paragraphs(canon.summary)) H.push(`      <p>${E(para)}</p>`);
+  H.push('    </div>');
   if (canon.totals) {
     const t = canon.totals;
-    H.push('<h3>规模</h3>');
-    H.push('<table><thead><tr><th>项</th><th>数</th></tr></thead><tbody>');
-    if (t.works != null) H.push(`<tr><td>篇目</td><td class="num">${t.works}</td></tr>`);
-    if (t.files != null) H.push(`<tr><td>分档文件</td><td class="num">${t.files}</td></tr>`);
-    if (t.volumes != null) H.push(`<tr><td>卷数</td><td class="num">${t.volumes}</td></tr>`);
-    if (t.characters != null) {
-      H.push(`<tr><td>字数</td><td class="num">${t.characters.toLocaleString('en-US')}</td></tr>`);
+    const labels = canon.statLabels ?? {};
+    const cells = [
+      ['works', '篇目'],
+      ['volumes', '卷'],
+      ['characters', '字'],
+      ['divisions', '部类'],
+      ['canons', '藏经种数'],
+      ['files', '分档文件'],
+    ].filter(([key]) => t[key] != null);
+    H.push('    <div class="stats-grid cols-2">');
+    for (const [key, fallback] of cells) {
+      const num = key === 'characters' ? t[key].toLocaleString('en-US') : t[key];
+      H.push(`      <div class="stat"><p class="stat-num">${E(num)}</p><p class="stat-label">${E(labels[key] ?? fallback)}</p></div>`);
     }
-    if (t.divisions != null) H.push(`<tr><td>部类</td><td class="num">${t.divisions}</td></tr>`);
-    if (t.canons != null) H.push(`<tr><td>藏经种数</td><td class="num">${t.canons}</td></tr>`);
-    H.push('</tbody></table>');
+    H.push('    </div>');
   }
   if (canon.divisions?.length) {
-    H.push('<h3>部类分布</h3>');
-    H.push('<table><thead><tr><th>部类</th><th>篇目</th></tr></thead><tbody>');
-    for (const d of canon.divisions) H.push(`<tr><td>${E(d.name)}</td><td class="num">${d.works}</td></tr>`);
-    H.push('</tbody></table>');
+    H.push('    <div class="divisions">');
+    H.push('      <p class="divisions-title">部类一览</p>');
+    H.push(
+      `      <p class="divisions-list">${E(canon.divisions.map((d) => d.name).join(' · '))}</p>`
+    );
+    H.push('    </div>');
+    H.push('    <table class="doc-table">');
+    H.push('      <thead><tr><th>部类</th><th>篇目</th></tr></thead>');
+    H.push('      <tbody>');
+    for (const d of canon.divisions) {
+      H.push(`        <tr><td>${E(d.name)}</td><td>${E(d.works)}</td></tr>`);
+    }
+    H.push('      </tbody>');
+    H.push('    </table>');
   }
   if (canon.canons?.length) {
-    H.push('<h3>藏经分布</h3>');
-    H.push('<table><thead><tr><th>藏经码</th><th>藏经</th><th>篇目</th></tr></thead><tbody>');
+    H.push('    <table class="doc-table">');
+    H.push('      <thead><tr><th>藏经码</th><th>藏经</th><th>篇目</th></tr></thead>');
+    H.push('      <tbody>');
     for (const c of canon.canons) {
-      H.push(`<tr><td>${E(c.code)}</td><td>${E(c.name)}</td><td class="num">${c.works}</td></tr>`);
+      H.push(`        <tr><td>${E(c.code)}</td><td>${E(c.name)}</td><td>${E(c.works)}</td></tr>`);
     }
-    H.push('</tbody></table>');
+    H.push('      </tbody>');
+    H.push('    </table>');
   }
+  H.push('  </section>');
 
-  // 六、版权声明
-  H.push('<h2>六、版权声明</h2>');
-  for (const para of meta.legal.copyright) H.push(`<p>${E(para)}</p>`);
+  /* ── 六、版权声明 ───────────────────────────────────────── */
+  H.push('  <section id="legal" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">COPYRIGHT &amp; LICENSE</p>');
+  H.push('      <h2>版权声明</h2>');
+  H.push('    </div>');
+  H.push('    <div class="canon-prose">');
+  for (const para of meta.legal.copyright) H.push(`      <p>${E(para)}</p>`);
+  H.push('    </div>');
+  const licRows = [];
   if (meta.legal.license) {
     const lic = meta.legal.license;
-    H.push(
-      `<p><strong>软件许可：</strong>${E(lic.name ?? lic.spdxId)}（${E(lic.spdxId)}）${lic.url ? ` —— <a href="${E(lic.url)}">${E(lic.url)}</a>` : ''}</p>`
-    );
+    licRows.push(['软件许可', `${lic.name ?? lic.spdxId}（${lic.spdxId}）`, lic.url]);
   }
   if (meta.legal.corpusLicense) {
     const lic = meta.legal.corpusLicense;
-    H.push(
-      `<p><strong>语料许可：</strong>${E(lic.name ?? lic.spdxId)}（${E(lic.spdxId)}）${lic.url ? ` —— <a href="${E(lic.url)}">${E(lic.url)}</a>` : ''}</p>`
-    );
+    licRows.push(['语料许可', `${lic.name ?? lic.spdxId}（${lic.spdxId}）`, lic.url]);
   }
+  if (meta.legal.privacyPolicy) {
+    licRows.push(['隐私声明', '《关于阅藏与隐私的声明》', meta.legal.privacyPolicy]);
+  }
+  if (licRows.length) {
+    H.push('    <table class="doc-table">');
+    H.push('      <tbody>');
+    for (const [label, text, url] of licRows) {
+      H.push(`        <tr><th>${E(label)}</th><td>${E(text)}${url ? ` —— <a href="${E(url)}">${E(url)}</a>` : ''}</td></tr>`);
+    }
+    H.push('      </tbody>');
+    H.push('    </table>');
+  }
+  H.push('  </section>');
 
-  // 七、开发者声明
-  H.push('<h2>七、开发者声明</h2>');
-  for (const para of meta.legal.developerStatement) H.push(`<p>${E(para)}</p>`);
+  /* ── 七、开发者声明 ─────────────────────────────────────── */
+  H.push('  <section id="developer" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">DEVELOPER\'S STATEMENT</p>');
+  H.push('      <h2>开发者声明</h2>');
+  H.push('    </div>');
+  H.push('    <div class="canon-prose">');
+  for (const para of meta.legal.developerStatement) H.push(`      <p>${E(para)}</p>`);
+  H.push('    </div>');
+  H.push('  </section>');
 
-  // 八、项目信息
-  H.push('<h2>八、项目信息</h2>');
-  H.push('<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>');
-  H.push(`<tr><td>官网</td><td><a href="${E(k.officialWebsite)}">${E(k.officialWebsite)}</a></td></tr>`);
+  /* ── 八、项目信息 ───────────────────────────────────────── */
+  H.push('  <section id="info" class="section">');
+  H.push('    <div class="section-head">');
+  H.push('      <p class="eyebrow">MORE</p>');
+  H.push('      <h2>项目信息</h2>');
+  H.push('    </div>');
+  H.push('    <table class="doc-table">');
+  H.push('      <tbody>');
+  H.push(`        <tr><th>官网</th><td><a href="${E(k.officialWebsite)}">${E(k.officialWebsite)}</a></td></tr>`);
   if (k.github?.url) {
-    H.push(`<tr><td>GitHub</td><td><a href="${E(k.github.url)}">${E(k.github.label ?? '项目仓库')}</a></td></tr>`);
+    H.push(`        <tr><th>GitHub</th><td><a href="${E(k.github.url)}">${E(k.github.label ?? '项目仓库')}</a></td></tr>`);
   }
   if (k.wechatOfficialAccount) {
     const w = k.wechatOfficialAccount;
     H.push(
-      `<tr><td>微信公共号</td><td>${E(w.name)}${w.id ? `（${E(w.id)}）` : ''}${w.note ? ` —— ${E(w.note)}` : ''}</td></tr>`
+      `        <tr><th>微信公共号</th><td>${E(w.name)}${w.id ? `（${E(w.id)}）` : ''}${w.note ? ` —— ${E(w.note)}` : ''}</td></tr>`
     );
   }
   if (k.changelog) {
-    H.push(`<tr><td>变更记录</td><td><a href="${E(k.changelog)}">${E(k.changelog)}</a></td></tr>`);
-  }
-  if (meta.legal.privacyPolicy) {
-    H.push(`<tr><td>隐私声明</td><td><a href="${E(meta.legal.privacyPolicy)}">${E(meta.legal.privacyPolicy)}</a></td></tr>`);
+    H.push(`        <tr><th>变更记录</th><td><a href="${E(k.changelog)}">${E(k.changelog)}</a></td></tr>`);
   }
   if (k.support?.email) {
-    H.push(`<tr><td>联系</td><td>${E(k.support.email)}${k.support.note ? ` —— ${E(k.support.note)}` : ''}</td></tr>`);
+    H.push(
+      `        <tr><th>联系</th><td><a href="mailto:${E(k.support.email)}">${E(k.support.email)}</a>${k.support.note ? ` —— ${E(k.support.note)}` : ''}</td></tr>`
+    );
   }
   for (const a of k.additional ?? []) {
-    H.push(`<tr><td>${E(a.label)}</td><td><a href="${E(a.url)}">${E(a.url)}</a>${a.note ? ` —— ${E(a.note)}` : ''}</td></tr>`);
+    H.push(
+      `        <tr><th>${E(a.label)}</th><td><a href="${E(a.url)}">${E(a.url)}</a>${a.note ? ` —— ${E(a.note)}` : ''}</td></tr>`
+    );
   }
-  H.push('</tbody></table>');
-
+  H.push('      </tbody>');
+  H.push('    </table>');
   H.push(
-    `<div class="foot">本文档由 <code>${E(p.id)}_v${E(p.softwareVersion)}.json</code> 自动生成（发布站之接口契约：<code>schemas/release-v1.schema.json</code>）。</div>`
+    `    <p class="pkg-note">本页由 <code>${E(p.id)}_v${E(p.softwareVersion)}.json</code> 自动生成（发布站之接口契约：<code>schemas/release-v1.schema.json</code>）。</p>`
   );
-  H.push('</div>');
-  H.push(`<script>(function(){var b=document.getElementById('theme-btn');var t=localStorage.getItem('release-doc-theme')||'ink';document.documentElement.setAttribute('data-theme',t);b.addEventListener('click',function(){t=t==='ink'?'paper':'ink';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('release-doc-theme',t);});})();</script>`);
+  H.push('  </section>');
+
+  H.push('</main>');
+
+  /* ── 页脚 ───────────────────────────────────────────────── */
+  H.push('<footer class="site-footer">');
+  H.push('  <div class="container">');
+  H.push(
+    `    <p>${E(`${p.name} ${r.tag} · ${p.tagline ?? ''} · 完全离线 · 不联网 不上传 不追踪`)}</p>`
+  );
+  H.push('    <p class="footer-links">');
+  H.push(`      <a href="${E(rel('index.html'))}">阅藏 · 大藏经阅读器</a> ·`);
+  H.push(`      <a href="${E(rel('chanxiu.html'))}">禅修 App</a> ·`);
+  H.push(`      <a href="${E(rel('privacy.html'))}">隐私政策</a> ·`);
+  H.push(`      <a href="${E(rel('copyright.html'))}">许可与授权</a>`);
+  H.push('    </p>');
+  if (k.support?.email) {
+    H.push(
+      `    <p class="footer-publisher">发布方：${E(p.author?.name ?? 'Shijinkui')} · <a href="mailto:${E(k.support.email)}">${E(k.support.email)}</a></p>`
+    );
+  }
+  H.push(`    <p class="footer-sub">${E(p.name)} · ${E(p.tagline ?? '')}</p>`);
+  H.push('  </div>');
+  H.push('</footer>');
   H.push('</body></html>');
   H.push('');
 
@@ -602,6 +790,20 @@ function makeShotResolver(outFile, root) {
   return (contentUrl) => {
     if (/^(https?:)?\/\//.test(contentUrl) || contentUrl.startsWith('data:')) return contentUrl;
     const abs = path.resolve(root, contentUrl);
+    const rel = path.relative(path.dirname(outFile), abs);
+    return rel.split(path.sep).join('/');
+  };
+}
+
+/**
+ * 站点根相对之路径（页面、样式）→ 相对于文档所在目录之路径
+ *
+ * 文档居 `releases/`，故站内诸页皆为 `../<页名>`。
+ */
+function makeRelResolver(outFile, root) {
+  return (target) => {
+    if (/^(https?:)?\/\//.test(target)) return target;
+    const abs = path.resolve(root, target);
     const rel = path.relative(path.dirname(outFile), abs);
     return rel.split(path.sep).join('/');
   };
@@ -625,7 +827,10 @@ export function generate(meta, { outDir, root = siteRoot, format = 'both' } = {}
     out.md = renderMarkdown(meta, { shotPath: makeShotResolver(mdFile, root) });
   }
   if (format === 'html' || format === 'both') {
-    out.html = renderHtml(meta, { shotPath: makeShotResolver(htmlFile, root) });
+    out.html = renderHtml(meta, {
+      shotPath: makeShotResolver(htmlFile, root),
+      rel: makeRelResolver(htmlFile, root),
+    });
   }
   return out;
 }

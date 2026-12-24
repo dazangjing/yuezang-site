@@ -26,6 +26,7 @@ const META = {
     author: { name: 'Shijinkui', email: 'yuezangjing@163.com' },
     license: 'MIT OR Apache-2.0',
     inLanguage: 'zh-CN',
+    featureList: ['离线全文检索 —— 本地二进制倒排索引，全库检索 0–2 ms', '繁简三钮 —— 简体／繁體／对照'],
   },
   release: {
     name: '阅藏 v1.0.5',
@@ -64,7 +65,8 @@ const META = {
   canon: {
     name: '大藏经',
     summary: '概要之文字。',
-    totals: { works: 4745, files: 24719, divisions: 27, canons: 20 },
+    totals: { works: 4745, files: 4745, volumes: 18161, characters: 232743071, divisions: 27, canons: 22 },
+    statLabels: { works: '篇目', volumes: '卷', characters: '字', divisions: '部类', canons: '藏经种数', files: '分档文件' },
     divisions: [{ name: '阿含部', works: 9 }],
     canons: [{ code: 'T', name: '大正新修大藏经', works: 2431 }],
   },
@@ -121,13 +123,44 @@ test('Markdown 渲染：截图路径依站点根解析', () => {
   assert.match(md, /!\[[^\]]*\]\(\.\.\/public\/preview-home\.jpg\)/);
 });
 
-test('HTML 渲染：双主题与各节俱在', () => {
-  const html = renderHtml(META);
-  assert.match(html, /^<!doctype html>/);
+test('HTML 渲染：与站内诸页同款布局与样式', () => {
+  const html = renderHtml(META, { rel: (u) => `../${u}` });
+  // 样式取站内之 style.css（非内联之另一套）
+  assert.match(html, /<link rel="stylesheet" href="\.\.\/css\/style\.css">/);
+  // 页首：品牌 ＋ 一级菜单
+  assert.match(html, /<header class="site-header">/);
+  assert.match(html, /<span class="brand-name">阅藏<\/span>/);
+  assert.match(html, /<nav class="site-nav">/);
+  // 首屏与节区（站内既有之类）
+  assert.match(html, /<section class="hero">/);
+  assert.match(html, /<h1 class="hero-title">阅藏<span class="hero-ver">v1\.0\.5<\/span><\/h1>/);
+  assert.match(html, /<section id="intro" class="section">/);
+  assert.match(html, /<p class="eyebrow">ABOUT THE PROJECT<\/p>/);
+  assert.match(html, /<div class="feature-list">/);
+  assert.match(html, /<div class="market-list">/);
+  assert.match(html, /<table class="pkg-table">/);
+  assert.match(html, /<div class="change-list">/);
+  assert.match(html, /<div class="stats-grid cols-2">/);
+  assert.match(html, /<table class="doc-table">/);
+  assert.match(html, /<footer class="site-footer">/);
+  // 主题恒为墨夜（与首页同；站内无主题切换钮）
   assert.match(html, /data-theme="ink"/);
-  assert.match(html, /<h2>三、下载<\/h2>/);
-  assert.match(html, /pan\.baidu\.com/);
-  assert.match(html, /<img src="public\/preview-home\.jpg"/);
+  assert.ok(!html.includes('theme-btn'));
+  // 统计项之显示名取自 release json（各产品自陈其名）
+  assert.match(html, /<p class="stat-label">篇目<\/p>/);
+});
+
+test('HTML 渲染：一级菜单令阅藏与禅修互链', () => {
+  const yuezang = renderHtml(META, { rel: (u) => `../${u}` });
+  assert.match(yuezang, /<a href="\.\.\/chanxiu\.html">禅修 App<\/a>/);
+  assert.match(yuezang, /<a href="\.\.\/index\.html">阅藏 · 大藏经阅读器<\/a>/); // 页脚
+  // 禅修之发行说明页 → 指向阅藏页
+  const chanxiu = renderHtml(
+    { ...META, product: { ...META.product, id: 'chanxiu', name: '禅修' } },
+    { rel: (u) => `../${u}` }
+  );
+  assert.match(chanxiu, /<a href="\.\.\/index\.html">阅藏 · 大藏经阅读器<\/a>/);
+  assert.match(chanxiu, /<a href="\.\.\/chanxiu\.html">发布页<\/a>/);
 });
 
 test('HTML 之转义：尖括号不得泄漏', () => {
@@ -142,7 +175,7 @@ test('generate：产出档名依产品与版本', () => {
   const out = generate(META, { outDir: '/tmp', format: 'both' });
   assert.equal(out.base, 'yuezang_v1.0.5');
   assert.ok(out.md.includes('# 阅藏 v1.0.5'));
-  assert.ok(out.html.includes('<h1>阅藏 v1.0.5</h1>'));
+  assert.ok(out.html.includes('<h1 class="hero-title">阅藏<span class="hero-ver">v1.0.5</span></h1>'));
 });
 
 test('generate：不合契约者抛错', () => {
