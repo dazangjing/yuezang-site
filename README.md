@@ -19,6 +19,24 @@ DNS 指向 COS（实测响应头含 `x-cos-*`），故**更新线上内容须上
 上传本目录（`release.json`／`release.js` 须为 `sync-release.mjs` 自
 GitHub Releases 生成之版）。
 
+### 发布后须上传至 COS
+
+```bash
+node sync-release.mjs                    # 清单与版本号（生成物，勿手改）
+bash deploy-cos.sh --clean               # 上传至 COS 桶（线上内容自此而来）
+```
+
+`deploy-cos.sh` 依赖腾讯云官方 **coscli**（`brew install coscli`），
+凭据以环境变量供给：
+
+```bash
+COS_SECRET_ID=... COS_SECRET_KEY=... COS_REGION=ap-shanghai COS_BUCKET=... \
+  bash deploy-cos.sh --clean
+```
+
+⚠ **建议带 `--clean`** —— 站点文件有改名／删除时（如资源移入 `public/`），
+不清空则线上残留旧文件；`--clean` 会先清空桶再传。
+
 本站原为 `dazangjing/sutra-web` 仓库之子目录 `sutra-release/`，
 现已**独立为新工程 `dazangjing/yuezang-site`**（2026-12-23）。
 yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用本仓库
