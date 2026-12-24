@@ -565,6 +565,38 @@ code {
   transform: translateY(-1px);
 }
 
+/* ── 分享图（长图）───────────────────────────────────────── */
+
+.share {
+  margin: 32px 0 0;
+}
+.share-label {
+  margin: 0 0 12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.share-card {
+  margin: 0;
+  width: fit-content;
+  max-width: 360px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+}
+.share-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.share-card figcaption {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  text-align: center;
+}
+
 /* ── 应用图标（禅修页首屏）─────────────────────────────── */
 
 .app-icon {
