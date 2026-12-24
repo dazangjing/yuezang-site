@@ -2,10 +2,23 @@
 
 本站收录两个产品之发行件：
 
-| 产品 | 页面 | 仓库 | 说明 |
+| 产品 | 项目页 | 仓库 | 说明 |
 | --- | --- | --- | --- |
-| **阅藏** | `index.html` | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
+| **阅藏** | `yuezang.html` | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
 | **禅修** | `chanxiu.html` | [dazangjing/cyber_chanxiu](https://github.com/dazangjing/cyber_chanxiu) | 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说 |
+
+**站点之骨架**：
+
+```
+index.html            落地首页 —— 两项目之 LOGO 与概要、开发者与联系、
+                      开源运作模式、欢迎加入
+yuezang.html          阅藏之项目页（安装包、应用市场、发行说明、大藏经概要、版本变化）
+chanxiu.html          禅修之项目页（安装包、应用截图、这是什么、发行说明、上架素材、安装须知）
+```
+
+⚠ **一级菜单 = 首页 ＋ 本页正文各栏目** —— 法定页（隐私政策／许可与授权）
+与另一产品之链接**移至页脚**；两项目之互链亦在页脚。
+（此约由 `tools/site-links.test.mjs` 逐页校验。）
 
 本目录为版本发布站源码（静态站点、无框架、无构建依赖），部署于
 <https://www.yuezangjing.com>；阅藏页依浏览器信息自动识别本机系统，直呈相应安装包。
@@ -69,12 +82,13 @@ npm test                      # 清单解析与发行说明生成之测试
 ## 目录
 
 ```
-index.html            阅藏页（首页）
-chanxiu.html          禅修页
+index.html            落地首页（两项目之 LOGO 与概要、开发者与联系、开源运作、欢迎加入）
+yuezang.html          阅藏之项目页
+chanxiu.html          禅修之项目页
 css/style.css         样式（墨夜／素白双主题）
 js/app.js             阅藏页之系统识别与清单渲染
 js/chanxiu.js         禅修页之清单渲染
-public/               各页共用之资源（预览图、藏经脉络图）
+public/               各页共用之资源（两项目之图标、预览图、藏经脉络图）
 release.json/.js      阅藏之发布清单（生成物，勿手改）
 chanxiu-release.json/.js  禅修之发布清单（生成物，勿手改）
 schemas/              发布元数据之契约（release-v1.schema.json）
