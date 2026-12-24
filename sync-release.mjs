@@ -84,13 +84,22 @@ const noPush = argv.includes('--no-push');
 const dir = path.resolve(flagValue('--dir') || here);
 if (versionArg && !SEMVER.test(versionArg)) fail(`--version 不合：${versionArg}（须为 x.y.z）`);
 
-const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
+const git = (...args) =>
+  execFileSync('git', ['-c', 'http.lowSpeedLimit=0', '-c', 'http.lowSpeedTime=999999', ...args], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
 
 /* ── 0. 工作树须洁净，且先与远端同步 ───────────────────── */
 
 const dirty = git('status', '--porcelain').trim();
 if (dirty) fail(`工作树不洁净，拒绝同步（以免混入无关改动）：\n${dirty}`);
-git('pull', '--ff-only', 'origin', 'main');
+// 与远端同步为**尽力而为** —— 网络拥塞时不可阻断同步（本地多为最新）
+try {
+  git('pull', '--ff-only', 'origin', 'main');
+} catch (err) {
+  console.warn(`⚠ 自远端同步失败（${String(err.message).split('\n')[0]}）—— 继续（若推送被拒，再手动处理）`);
+}
 
 /* ── 1. 取 Release 列表 ─────────────────────────────────── */
 
