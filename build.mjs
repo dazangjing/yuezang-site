@@ -6,7 +6,11 @@
  * `SUTRA_DIST_ROOT` 指定，如 `../yuezangjing/dist`），生成：
  *   1. `release.json` —— 机器可读之发布清单（平台／架构／版本／体积／SHA-256）
  *   2. `release.js`   —— 同一清单注入 `window.RELEASE_MANIFEST`（免 fetch，`file://` 亦可用）
- *   3. `packages/`    —— 指向安装包实际文件之符号链接（勿复制 800 MB 之体量）
+ *
+ * ⚠ **下载地址一律为已发布之正式链接**（GitHub Releases 直链）——
+ * 取自入库之正式清单（`release.json`）所载之资产地址；
+ * 本地预览亦同，**不另生成本地安装包链接**（`packages/` 已废）。
+ * 故所出清单之 `path` 与正式清单同构，页面之下载按钮皆指正式 Release。
  *
  * ⚠ 本脚本所出清单**仅供本地预览** —— 本地产物每次重建皆有微差
  * （签名与打包时间戳），SHA-256 与已发布者不同。
@@ -26,7 +30,7 @@
 
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, readdir, lstat, rm, symlink, writeFile, readFile } from 'node:fs/promises';
+import { readdir, lstat, writeFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,6 +54,35 @@ const PLATFORMS = [
 ];
 
 const NAME_RE = /^sutra-(macos|windows|android|ios|ohos)-(x64|arm64|universal)-jk-v(\d+\.\d+\.\d+)\.(dmg|exe|apk|ipa|app)$/;
+
+/* ── 正式清单（下载地址之准绳）───────────────────────────── */
+
+/** GitHub 仓库 —— 正式 Release 之所在 */
+const REPO = 'dazangjing/sutra-web';
+
+/**
+ * 已发布之正式清单 —— 入库之 `release.json`（由 `sync-release.mjs` 生成）。
+ *
+ * 本地预览之清单亦以其所载之**正式 Release 直链**为下载地址；
+ * 未匹配者（本地之版本尚未发布）退回 GitHub Release 直链之模板。
+ */
+let official = [];
+try {
+  const raw = JSON.parse(await readFile(path.join(here, 'release.json'), 'utf8'));
+  official = Array.isArray(raw.packages) ? raw.packages : [];
+} catch {
+  /* 无正式清单（如尚未跑过 sync-release.mjs）—— 皆退回模板 */
+}
+
+/** 本地包 → 已发布之正式资产（同平台、同架构、同版本） */
+function officialAsset(pkg) {
+  const same = official.filter(
+    (a) => a.platform === pkg.platform && a.arch === pkg.arch && a.version === pkg.version
+  );
+  if (!same.length) return null;
+  /* 同平台同架构者若有多款（如变体包），取无变体者 */
+  return same.find((a) => !a.variant) || same[0];
+}
 
 /** SHA-256 缓存：按「文件名＋体积＋修改时间」判键，免重复哈希 800 MB 之体量 */
 const CACHE_FILE = path.join(here, '.sha256-cache.json');
@@ -101,17 +134,20 @@ for (const p of PLATFORMS) {
     const [, platform, arch, version, ext] = m;
     const key = `${name}:${st.size}:${st.mtimeMs}`;
     const sha = await sha256(abs, key);
+    /* 下载地址取已发布之正式链接 —— 本地预览亦然（本地包链接已废） */
+    const asset = officialAsset({ platform, arch, version });
+    const url = asset?.path ?? `https://github.com/${REPO}/releases/download/v${version}/${name}`;
     packages.push({
       platform,
       arch,
       version,
-      ext,
-      name,
+      ext: asset?.ext ?? ext,
+      name: asset?.name ?? name,
       size: st.size,
       sha256: sha,
       packagedAt: new Date(st.mtimeMs).toISOString(),
-      path: `packages/${name}`,
-      source: path.relative(here, abs),
+      path: url,
+      source: url,
     });
   }
 }
@@ -142,52 +178,10 @@ await writeFile(path.join(here, 'release.json'), JSON.stringify(manifest, null, 
 await writeFile(path.join(here, 'release.js'), `/* 由 build.mjs 生成，勿手改 */\nwindow.RELEASE_MANIFEST = ${JSON.stringify(manifest)};\n`);
 await writeFile(CACHE_FILE, JSON.stringify(cache, null, 2) + '\n');
 
-/* ── 同步 packages/ 符号链接 ─────────────────────────────── */
-
-const packagesDir = path.join(here, 'packages');
-await mkdir(packagesDir, { recursive: true });
-const wanted = new Set(packages.map((x) => x.name));
-for (const entry of await readdir(packagesDir)) {
-  if (!wanted.has(entry)) {
-    const abs = path.join(packagesDir, entry);
-    const st = await lstat(abs);
-    if (st.isSymbolicLink()) {
-      await rm(abs);
-      console.log(`- 移除失效链接 packages/${entry}`);
-    } else {
-      warnings.push(`packages/${entry} 非符号链接且不在清单，未动`);
-    }
-  }
-}
-const distRel = path.relative(packagesDir, distRoot);
-for (const pkg of packages) {
-  const link = path.join(packagesDir, pkg.name);
-  const target = path.join(distRel, path.dirname(path.relative(here, path.resolve(distRoot, pkg.source))));
-  try {
-    const st = await lstat(link);
-    if (st.isSymbolicLink()) {
-      const cur = await readFile(link, { encoding: 'utf8' }).catch(() => null);
-      if (cur === null) await rm(link);
-      else {
-        // 已为符号链接：核对指向
-        const real = path.resolve(packagesDir, cur);
-        if (real !== path.resolve(packagesDir, target)) {
-          await rm(link);
-          await symlink(target, link, 'junction');
-        }
-        continue;
-      }
-    }
-  } catch {
-    /* 不存在，创建 */
-  }
-  await symlink(target, link, 'junction');
-}
-
 /* ── 汇总 ───────────────────────────────────────────────── */
 
 const fmt = (n) => (n >= 1 << 30 ? `${(n / (1 << 30)).toFixed(1)} GB` : `${(n / (1 << 20)).toFixed(1)} MB`);
 console.log(`版本 v${version}，共 ${packages.length} 件安装包（目录：${distRoot}）：`);
 for (const p of packages) console.log(`  ${p.name}  ${fmt(p.size)}  ${p.sha256.slice(0, 12)}…`);
 for (const w of warnings) console.warn(`警告：${w}`);
-console.log('→ release.json / release.js / packages/ 已更新（仅供本地预览）');
+console.log('→ release.json / release.js 已更新（仅供本地预览；下载地址为已发布之正式链接）');

@@ -59,7 +59,7 @@ yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用
 
 ```bash
 node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./dist，可指 ../yuezangjing/dist），
-                              # 生成 release.json／release.js 与 packages/ 符号链接；
+                              # 生成 release.json／release.js；
                               # 所出清单 SHA-256 为本地产物，仅供预览
 node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、更新
                               # 页面版本号并 commit＋push（yuezangjing 发版时自动调用）；
@@ -73,6 +73,9 @@ npm test                      # 清单解析与发行说明生成之测试
 
 ⚠ **`sync-release.mjs` 须工作树洁净** —— 否则拒跑（以免混入无关改动）；
 且其自远端拉取为**尽力而为**（网络拥塞时不阻断同步）。
+
+⚠ **下载地址一律以已发布之正式链接为准** —— 即 GitHub Releases 直链
+（取自入库之正式清单；本地预览亦同，**不再有本地 `packages/` 安装包链接**）。
 
 ⚠ **本地 `build.mjs` 写出的 `release.json`／`release.js` 不可入库** ——
 其 SHA-256 为本地构建之值（签名与打包时间戳每次皆异），

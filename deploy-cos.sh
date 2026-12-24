@@ -101,7 +101,6 @@ fi
 coscli cp -r "${here}/" "cos://${bucket}/" \
   --exclude 'node_modules/**' \
   --exclude '.git/**' \
-  --exclude 'packages/**' \
   --exclude '.sha256-cache.json' \
   --exclude '.DS_Store' \
   --exclude 'coscli_output/**'
