@@ -5,15 +5,23 @@
  * yuezangjing 发版时（`sutra_lib_tool/scripts/release.mjs` 第 7 步）自动调用，
  * 亦可手动运行：
  *
- *   node sync-release.mjs [--version x.y.z] [--no-push] [--dir <仓库路径>]
+ *   node sync-release.mjs [--tag <tag>] [--version x.y.z] [--no-push] [--dir <仓库路径>]
  *
- * 流程：
- *   1. 取自 `dazangjing/sutra-web` 之 GitHub Release 列表（公开 API）；
- *   2. 以最新已发布 Release 之资产生成 `release.json`／`release.js`
- *      （下载地址为 GitHub 直链，SHA-256 取自资产之 `digest`）；
- *   3. 更新 `index.html` 之版本号（`data-current-version`／`ver-badge`／
- *      `hero-ver` 与下载地址 `releases/tag/v<版本>`）；
- *   4. 提交并推送（`--no-push` 只提交不推送）。
+ * 流程（**两个产品**）：
+ *   1. 取 `dazangjing/sutra-web`（阅藏）之 GitHub Release 列表，生成
+ *      `release.json`／`release.js`（下载地址为 GitHub 直链，SHA-256 取自
+ *      资产之 `digest`），并更新 `index.html` 之版本号与下载地址；
+ *   2. 取 `dazangjing/cyber_chanxiu`（禅修）之 Release 列表，生成
+ *      `chanxiu-release.json`／`chanxiu-release.js`，并更新
+ *      `chanxiu.html` 之版本号；
+ *   3. 提交并推送（`--no-push` 只提交不推送）。
+ *
+ * ⚠ **禅修之同步为「尽力而为」** —— 该产品未必随阅藏发版而更新，
+ * 且其 Release 可能尚不存在；此时跳过并告警，不阻断阅藏之同步。
+ *
+ * `--tag` 指定确切之 Release tag（发版管线用之，如 v0.2 式非严格
+ * semver 之 tag）；`--version` 则按版本号找对应 tag。二者皆无则取
+ * 最新已发布之 Release。
  *
  * 前提：工作树洁净（否则拒跑，以免混入无关改动）；推送须 git 凭据具
  * `dazangjing/yuezang-site` 之写权限。API 限速时可用环境变量
@@ -27,8 +35,31 @@ import { fileURLToPath } from 'node:url';
 import { createManifest, findRelease } from './build-pages-manifest.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const RELEASES_REPO = 'dazangjing/sutra-web';
 const SEMVER = /^\d+\.\d+\.\d+$/;
+
+/** 产品 → GitHub 仓库、清单档名、页面、版本标记之位置 */
+const PRODUCTS = [
+  {
+    id: 'sutra',
+    title: '阅藏',
+    repo: 'dazangjing/sutra-web',
+    json: 'release.json',
+    js: 'release.js',
+    page: 'index.html',
+    jsVar: 'RELEASE_MANIFEST',
+    optional: false,
+  },
+  {
+    id: 'chanxiu',
+    title: '禅修',
+    repo: 'dazangjing/cyber_chanxiu',
+    json: 'chanxiu-release.json',
+    js: 'chanxiu-release.js',
+    page: 'chanxiu.html',
+    jsVar: 'CHANXIU_MANIFEST',
+    optional: true, // 禅修未必随阅藏发版 —— 无其 Release 则跳过
+  },
+];
 
 function fail(msg) {
   console.error(`✗ ${msg}`);
@@ -37,7 +68,7 @@ function fail(msg) {
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
-  console.log('用法：node sync-release.mjs [--version x.y.z] [--no-push] [--dir <仓库路径>]');
+  console.log('用法：node sync-release.mjs [--tag <tag>] [--version x.y.z] [--no-push] [--dir <仓库路径>]');
   process.exit(0);
 }
 function flagValue(name) {
@@ -48,6 +79,7 @@ function flagValue(name) {
   return v;
 }
 const versionArg = flagValue('--version');
+const tagArg = flagValue('--tag');
 const noPush = argv.includes('--no-push');
 const dir = path.resolve(flagValue('--dir') || here);
 if (versionArg && !SEMVER.test(versionArg)) fail(`--version 不合：${versionArg}（须为 x.y.z）`);
@@ -68,47 +100,76 @@ const headers = {
 };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-const res = await fetch(`https://api.github.com/repos/${RELEASES_REPO}/releases?per_page=100`, { headers });
-if (!res.ok) fail(`取 GitHub Release 列表失败（HTTP ${res.status}）`);
-const releases = await res.json();
-
-const release = versionArg
-  ? releases.find((r) => r.tag_name === `v${versionArg}` && !r.draft)
-  : findRelease(releases);
-if (!release) {
-  fail(versionArg
-    ? `未找到 v${versionArg} 之已发布 Release`
-    : '未找到含安装包之已发布 Release');
+async function fetchReleases(repo) {
+  const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers });
+  if (!res.ok) fail(`取 ${repo} 之 Release 列表失败（HTTP ${res.status}）`);
+  return res.json();
 }
 
-/* ── 2. 生成清单 ────────────────────────────────────────── */
-
-const manifest = createManifest(release);
-const version = manifest.version;
-await writeFile(path.join(dir, 'release.json'), JSON.stringify(manifest, null, 2) + '\n');
-await writeFile(
-  path.join(dir, 'release.js'),
-  `/* Generated from GitHub release ${release.tag_name}. */\nwindow.RELEASE_MANIFEST = ${JSON.stringify(manifest)};\n`
-);
-console.log(`✓ release.json / release.js —— ${release.tag_name}，${manifest.packageCount} 件安装包`);
-
-/* ── 3. index.html 之版本号与下载地址 ───────────────────── */
-
-const idxPath = path.join(dir, 'index.html');
-const html = await readFile(idxPath, 'utf8');
-const updated = html
-  .replace(/data-current-version="[^"]*"/, `data-current-version="${version}"`)
-  .replace(/(id="ver-badge"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
-  .replace(/(id="hero-ver"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
-  .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`);
-if (updated === html) {
-  console.warn('警告：index.html 未匹配到任何版本相关内容，跳过（请核对其标记）');
-} else {
-  await writeFile(idxPath, updated);
-  console.log(`✓ index.html —— 版本号与下载地址已更新为 v${version}`);
+/** 依 --tag／--version 择定 Release；皆无则取最新含资产者 */
+function pickRelease(releases, product) {
+  if (tagArg) return releases.find((r) => r.tag_name === tagArg && !r.draft);
+  if (versionArg) return releases.find((r) => r.tag_name === `v${versionArg}` && !r.draft);
+  return findRelease(releases, product.id);
 }
 
-/* ── 4. 提交并推送 ──────────────────────────────────────── */
+/* ── 2. 逐产品生成清单并更新页面 ────────────────────────── */
+
+const synced = [];
+
+for (const product of PRODUCTS) {
+  let releases;
+  try {
+    releases = await fetchReleases(product.repo);
+  } catch (err) {
+    if (product.optional) {
+      console.warn(`⚠ ${product.title}：${err.message} —— 跳过（不影响${product.id === 'sutra' ? '阅藏' : '其他'}之同步）`);
+      continue;
+    }
+    throw err;
+  }
+
+  const release = pickRelease(releases, product);
+  if (!release) {
+    if (product.optional) {
+      console.warn(`⚠ ${product.title}：未找到符合条件之已发布 Release —— 跳过（清单保持原状）`);
+      continue;
+    }
+    fail(tagArg
+      ? `未找到 ${tagArg} 之已发布 Release`
+      : versionArg
+        ? `未找到 v${versionArg} 之已发布 Release`
+        : '未找到含安装包之已发布 Release');
+  }
+
+  const manifest = createManifest(release, product.id);
+  const version = manifest.version;
+  await writeFile(path.join(dir, product.json), JSON.stringify(manifest, null, 2) + '\n');
+  await writeFile(
+    path.join(dir, product.js),
+    `/* Generated from GitHub release ${release.tag_name}. */\nwindow.${product.jsVar} = ${JSON.stringify(manifest)};\n`
+  );
+  console.log(`✓ ${product.json} / ${product.js} —— ${release.tag_name}，${manifest.packageCount} 件安装包`);
+
+  // 页面之版本号（页眉徽标、首屏大字、data-current-version）与下载地址
+  const pagePath = path.join(dir, product.page);
+  let html = await readFile(pagePath, 'utf8');
+  const updated = html
+    .replace(/data-current-version="[^"]*"/, `data-current-version="${version}"`)
+    .replace(/(id="ver-badge"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
+    .replace(/(id="hero-ver"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
+    .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`);
+  if (updated === html) {
+    console.warn(`警告：${product.page} 未匹配到任何版本相关内容，跳过（请核对其标记）`);
+  } else {
+    await writeFile(pagePath, updated);
+    console.log(`✓ ${product.page} —— 版本号与下载地址已更新为 v${version}`);
+  }
+
+  synced.push({ product, release, version });
+}
+
+/* ── 3. 提交并推送 ──────────────────────────────────────── */
 
 git('add', '--all');
 const staged = git('diff', '--cached', '--name-only').trim();
@@ -116,7 +177,8 @@ if (!staged) {
   console.log('无变更，无需推送');
   process.exit(0);
 }
-git('commit', '-m', `chore: 同步发布清单与版本号 —— v${version}`);
+const label = synced.map((s) => `${s.product.title} v${s.version}`).join('、');
+git('commit', '-m', `chore: 同步发布清单与版本号 —— ${label}`);
 console.log(`✓ 已提交：${staged.split('\n').length} 个文件`);
 
 if (noPush) {
@@ -125,4 +187,4 @@ if (noPush) {
   git('push', 'origin', 'main');
   console.log('✓ 已推送 origin/main');
 }
-console.log(`完成：发布站已同步至 ${release.tag_name}`);
+console.log(`完成：发布站已同步 —— ${label}`);

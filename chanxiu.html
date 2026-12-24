@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink" data-current-version="0.1.1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>禅修 · 版本发布</title>
+<meta name="description" content="禅修 —— 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说。本页提供各平台安装包。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 412 412'%3E%3Crect width='412' height='412' rx='74' fill='%232c3137'/%3E%3Ccircle cx='206' cy='206' r='153' fill='none' stroke='%2368d8c0' stroke-width='10'/%3E%3Ccircle cx='206' cy='206' r='121' fill='none' stroke='%233fa995' stroke-width='3.5'/%3E%3Ctext x='206' y='206' font-size='100' text-anchor='middle' dominant-baseline='central' fill='%2368d8c0' font-family='PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif'%3E禅%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-name">禅修</span>
+      <span class="brand-sep"></span>
+      <span class="brand-sub">版本发布</span>
+      <span class="ver-badge" id="ver-badge">v0.1.1</span>
+    </div>
+    <nav class="site-nav">
+      <a href="#packages">全部安装包</a>
+      <a href="#about">这是什么</a>
+      <a href="#notes">安装须知</a>
+      <a href="index.html">阅藏 · 阅读器</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ═══ 首屏：当前版本与下载 ═══ -->
+  <section class="hero">
+    <p class="eyebrow">LATEST RELEASE</p>
+    <h1 class="hero-title">禅修<span class="hero-ver" id="hero-ver">v0.1.1</span></h1>
+    <p class="hero-lede">
+      把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，
+      并让执行者始终有话可说 —— 一百二十个仪轨单元，依山门或家庭堂规编排，
+      到点则鸣、录之可查、静处自省。
+    </p>
+    <div class="hero-cta">
+      <a class="btn" href="#packages" id="hero-dl">下载 v0.1.1</a>
+      <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases" target="_blank" rel="noopener">GitHub Releases 直链</a>
+    </div>
+  </section>
+
+  <!-- ═══ 全部安装包 ═══ -->
+  <section id="packages" class="section">
+    <div class="section-head">
+      <p class="eyebrow">ALL RELEASE PACKAGES</p>
+      <h2>全部安装包</h2>
+      <p class="lede">本版本全部发行件（当前已发布：<span id="pkg-version">…</span>）。各包附 SHA-256 校验值，下载后请核验。</p>
+    </div>
+    <div id="pkg-table-wrap" class="pkg-table-wrap">
+      <p class="loading">载入清单…</p>
+    </div>
+    <p id="pkg-note" class="pkg-note"></p>
+  </section>
+
+  <!-- ═══ 这是什么 ═══ -->
+  <section id="about" class="section">
+    <div class="section-head">
+      <p class="eyebrow">WHAT IT IS</p>
+      <h2>这是什么</h2>
+    </div>
+
+    <div class="canon-prose">
+      <p>
+        禅修把《禅七仪规》逐条拆解为 <strong>一百二十个仪轨单元</strong>，分为
+        起止、钟板、时钟、仪轨、集体、生活六类；再依所选堂规
+        （<strong>山门</strong>或<strong>家庭</strong>）编排成一份可执行的作息 ——
+        到点则鸣、修整则静、行住坐卧皆有分寸。
+      </p>
+      <p>
+        执修者始终有话可说：执行之时有<strong>旁白</strong>指引，事后有
+        <strong>静默评估</strong>（依经典标准，不作褒贬之词）、<strong>心得点评</strong>
+        与<strong>功夫账</strong>可查；<strong>禅修手记</strong>可录自述与语音，
+        皆存本地。
+      </p>
+      <p>
+        工程<strong>零运行时依赖</strong>、零外部请求 —— 音频为自研合成内核，
+        无采样文件；数据只存本机，不联网、不上传、不追踪。
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><p class="stat-num">120</p><p class="stat-label">个仪轨单元（六类）</p></div>
+      <div class="stat"><p class="stat-num">2</p><p class="stat-label">套堂规（山门／家庭）</p></div>
+      <div class="stat"><p class="stat-num">0</p><p class="stat-label">运行时依赖、零外部请求</p></div>
+      <div class="stat"><p class="stat-num">4</p><p class="stat-label">个平台（Web／桌面／安卓／iOS）</p></div>
+    </div>
+
+    <div class="feature-list">
+      <div class="feature"><h3>仪轨单元</h3><p>一百二十个原子单元，逐条核对原书；编排引擎据此生成作息表。</p></div>
+      <div class="feature"><h3>旁白与静音</h3><p>执行之时有旁白；静默评估依经典标准，不作褒贬之词。</p></div>
+      <div class="feature"><h3>心得点评</h3><p>心得送出可交由人物点评，得三段式评语；功夫账记录日课之积累。</p></div>
+      <div class="feature"><h3>手记与录音</h3><p>禅修手记可录自述与语音（Web 端），元数据与内容皆存本地。</p></div>
+      <div class="feature"><h3>堂规两套</h3><p>山门之严整、家庭之随和，同一套仪轨单元，各成一番节奏。</p></div>
+      <div class="feature"><h3>离线可用</h3><p>PWA 可安装、可离线；安卓／iOS／桌面各以同一份产物为壳。</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ 安装须知 ═══ -->
+  <section id="notes" class="section">
+    <div class="section-head">
+      <p class="eyebrow">BEFORE YOU INSTALL</p>
+      <h2>安装须知</h2>
+    </div>
+
+    <div class="canon-prose">
+      <p><strong>Web（PWA）：</strong>解压后以任意静态服务器托管该目录即成站点；
+      可于浏览器中「安装」为独立应用。</p>
+      <p><strong>安卓：</strong>本包为<strong>调试签名</strong>，供侧载试用；
+      安装时须允「安装未知来源应用」。正式签名之版尚未发布。</p>
+      <p><strong>iOS：</strong>本包为<strong>模拟器</strong>包（未签名）——
+      可于模拟器安装；上真机须自行签名。</p>
+      <p><strong>桌面：</strong>解压后取其中之应用（macOS／Apple Silicon）。</p>
+      <p><strong>校验：</strong>各包附 <code>.sha256</code> 档，可核之：</p>
+    </div>
+    <pre class="code-block">shasum -a 256 -c chanxiu-web-0.1.1.zip.sha256</pre>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      禅修 · 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟 ·
+      零运行时依赖 · 完全离线 · 不联网 不上传 不追踪
+    </p>
+    <p class="footer-links">
+      <a href="index.html">阅藏 · 大藏经阅读器</a> ·
+      <a href="https://github.com/dazangjing/cyber_chanxiu" target="_blank" rel="noopener">源码仓库</a>
+    </p>
+    <p class="footer-sub">禅修 · 遍阅大藏 云水禅心</p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript">本页之安装包清单需启用 JavaScript。</div>
+</noscript>
+
+<script src="chanxiu-release.js"></script>
+<script src="js/chanxiu.js"></script>
+</body>
+</html>
