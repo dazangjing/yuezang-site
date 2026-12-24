@@ -3,12 +3,14 @@ node_modules/
 
 # 本地预览生成物（build.mjs 产出，不入库）
 .sha256-cache.json
+preview-release.json
+preview-release.js
 
 # release.json／release.js 由 sync-release.mjs 自 GitHub Releases 生成
 # （或 build-pages-manifest.mjs），入库发布 —— 勿手改。
-# ⚠ **本地 `build.mjs` 亦写此二者**，然其 SHA-256 为本地构建之值
-# （签名与打包时间戳每次皆异），非正式发行元数据 ——
-# 读者若照之校验**必验不过**。故本地构建后须 `git checkout --` 还原。
+# ⚠ **本地构建（`npm run preview`）不写此二者** —— 其 SHA-256 为本地构建之值
+# （签名与打包时间戳每次皆异），非正式发行元数据，读者若照之校验**必验不过**；
+# 故本地预览之清单另存 `preview-release.json`（不入库）。
 
 # 禅修页之发布清单 `chanxiu-release.json`／`chanxiu-release.js`
 # —— 同上：由 sync-release.mjs 生成，**入库发布**（勿手改）

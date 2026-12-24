@@ -2,9 +2,10 @@
   "name": "yuezang-site",
   "private": true,
   "type": "module",
-  "description": "阅藏 · 版本发布站（静态站点，无框架，无构建依赖）",
+  "description": "阅藏经之发布站（静态站点，无框架、无构建依赖）",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node tools/release-doc.mjs --all",
+    "preview": "node build.mjs",
     "manifest": "node build-pages-manifest.mjs",
     "sync": "node sync-release.mjs",
     "docs": "node tools/release-doc.mjs --all",

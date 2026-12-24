@@ -71,9 +71,13 @@ copyright.html            许可与授权
 ## 构建手册
 
 ```bash
-node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./dist，可指 ../yuezangjing/dist），
-                              # 生成 release.json／release.js；
-                              # 所出清单 SHA-256 为本地产物，仅供预览
+npm run build                 # 重建站点产物 —— 依 releases/ 下之 release json，
+                              # 重生成全部版本页（.html）与发行说明（.md）
+npm run preview               # 本地包体检 —— 扫描产品工程之打包产物目录
+                              # （默认探测 ../yuezangjing/dist 等），生成
+                              # preview-release.json（本地预览，不入库），
+                              # 并与正式清单比对体积与 SHA-256
+node build.mjs [安装包目录]    # 同 preview，亦可显式指定目录
 node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、
                               # 收录元数据、重生成版本页与发行说明、更新首页链接，
                               # 并 commit＋push（yuezangjing 发版时自动调用）；
@@ -81,7 +85,7 @@ node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式�
 node sync-release.mjs --meta <release.json> [--assets <素材目录>]
                               # 收录产品工程所交付之 release json（--meta）与预览图（--assets），
                               # 据此生成版本页（HTML）与发行说明（Markdown），并更新首页之链接
-node tools/release-doc.mjs --all   # 依 releases/ 下之 release json 重建全部版本页与发行说明
+node tools/release-doc.mjs --all   # 同 npm run build
 npm test                      # 清单解析、版本页生成与站内链接之测试
 bash deploy-cos.sh --clean    # 部署至腾讯云 COS（线上域名自此读取；
                               # GitHub Pages 之部署不显现于该域名）
@@ -90,10 +94,10 @@ bash deploy-cos.sh --clean    # 部署至腾讯云 COS（线上域名自此读�
 ⚠ **`sync-release.mjs` 须工作树洁净** —— 否则拒跑（以免混入无关改动）；
 且其自远端拉取为**尽力而为**（网络拥塞时不阻断同步）。
 
-⚠ **本地 `build.mjs` 写出的 `release.json`／`release.js` 不可入库** ——
-其 SHA-256 为本地构建之值（签名与打包时间戳每次皆异），
-非正式发行元数据（读者照之校验**必验不过**）；
-本地预览后须 `git checkout -- release.json release.js` 还原。
+⚠ **本地预览不动正式清单** —— `release.json`／`release.js` 乃入库之正式
+发布清单，由 `sync-release.mjs` 自 GitHub Releases 生成（SHA-256 取自资产之
+`digest`）；本地包每次重建皆有微差（签名与打包时间戳），读者照之校验**必验不过**，
+故本地预览之清单另存 `preview-release.json`（**不入库**）。
 
 ⚠ **部署宜带 `--clean`** —— 站点文件有改名／删除时（如资源移入 `public/`、
 项目页改为版本页），不清空则线上残留旧文件。
@@ -109,6 +113,7 @@ js/version-page.js    版本页之系统识别（本机安装包直呈）与复�
 public/               各页共用之资源（两项目之图标、预览图、藏经脉络图）
 release.json/.js      阅藏之发布清单（生成物，勿手改）
 chanxiu-release.json/.js  禅修之发布清单（生成物，勿手改）
+preview-release.json/.js  本地预览之清单（本地生成物，不入库）
 schemas/              发布元数据之契约（release-v1.schema.json）
 tools/release-doc.mjs 版本页与发行说明生成（release json → HTML／Markdown）
 tools/release-links.mjs  版本页与发行说明链接之更新（单一真源）
