@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T08:57:49.312Z",
+  "generatedAt": "2026-12-24T10:52:32.352Z",
   "product": {
     "id": "yuezang",
     "name": "阅藏",
@@ -20,7 +20,7 @@
     "softwareVersion": "1.0.4",
     "versionCode": 6,
     "author": {
-      "name": "Shijinkui",
+      "name": "传魁居士",
       "email": "yuezangjing@163.com"
     },
     "license": "MIT OR Apache-2.0",
@@ -468,7 +468,7 @@
       "更正与留痕 —— 凡经文文字、标点、编排之更正，皆记于变更日志与语料谱系图，可回溯至具体批次，以供查考。"
     ],
     "developerStatement": [
-      "阅藏由 Shijinkui 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。",
+      "阅藏由 传魁居士 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。",
       "本软件仅供学习研究参考，不构成宗教活动指导，亦不提供算命占卜、法会募捐等服务。",
       "与 CBETA 之关系 —— 本项目为 CBETA 资料库之下游使用者与阅读工具，非 CBETA 成员、授权方或代理人；一切以 CBETA 名义作出之表述，均非本项目之意思表示。",
       "全程离线 —— 应用运行期不发出任何对外网络请求（鸿蒙端未声明 INTERNET 权限）；您的书架、阅读进度、批注与纠错皆仅存于您所用之设备本地，不经由我们的服务器中转。",

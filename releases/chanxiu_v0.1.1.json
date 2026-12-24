@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T08:57:50.643Z",
+  "generatedAt": "2026-12-24T10:52:34.350Z",
   "product": {
     "id": "chanxiu",
     "name": "禅修",
@@ -19,7 +19,7 @@
     ],
     "softwareVersion": "0.1.1",
     "author": {
-      "name": "Shijinkui",
+      "name": "传魁居士",
       "email": "yuezangjing@163.com"
     },
     "license": "MIT",
@@ -53,6 +53,10 @@
     "createdAt": "2026-12-23T15:38:46Z",
     "prerelease": false,
     "releaseNotes": [
+      "docs: 开发者署名改「传魁居士」（展示处）—— 发布元数据真源",
+      "fix: 法定地址改至「浙江省杭州市」（去街道一级）—— 中英文上架文案与上传指引一并",
+      "docs: 记站点之新骨架（落地首页 ＋ 两项目页）与一级菜单之约",
+      "feat: 统计项之显示名由本工程自陈（statLabels）—— 发行说明页之术语不预置于发布站",
       "feat: 增发布元数据生成器 —— 禅修与发布站之接口",
       "feat: 备齐上架素材（logo、应用截图、描述）并重理 .gitignore",
       "feat: 增发布脚本 —— 将发行件上传为 GitHub Release",
@@ -237,10 +241,10 @@
     "copyright": [
       "本项目之软件代码采 MIT License 释出（条款全文见仓库之 LICENSE）。",
       "《禅七仪规》原文之引用属可引用范围；虚云、一诚法语之段落需取得授权，或仅索引而不出全文。",
-      "本项目与「阅藏」为同一主体（Shijinkui），但为独立之工程、独立之许可声明。"
+      "本项目与「阅藏」为同一主体（传魁居士），但为独立之工程、独立之许可声明。"
     ],
     "developerStatement": [
-      "禅修由 Shijinkui 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。",
+      "禅修由 传魁居士 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。",
       "数据本地 —— 全部数据存于使用者之设备本地（localStorage 与 IndexedDB），无账号、无云端；应用本体不向任何外部服务发起请求。",
       "「语音转文字」使用浏览器之设备端识别，部分浏览器需要联网、Firefox 不支持，此时录音照常保存。",
       "仅供学习研究参考，不构成宗教活动指导，亦不提供算命占卜、法会募捐等服务。"
