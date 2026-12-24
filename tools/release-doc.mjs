@@ -385,21 +385,12 @@ function platformLabel(key) {
  * ⚠ **阅藏与禅修互链** —— 一级菜单恒列二者，读者自任一页可至另一页。
  */
 const SITE_PAGES = {
-  yuezang: {
-    brand: '阅藏',
-    home: 'index.html',
-    homeLabel: '发布页',
-    other: 'chanxiu.html',
-    otherLabel: '禅修 App',
-  },
-  chanxiu: {
-    brand: '禅修',
-    home: 'chanxiu.html',
-    homeLabel: '发布页',
-    other: 'index.html',
-    otherLabel: '阅藏 · 大藏经阅读器',
-  },
+  yuezang: { brand: '阅藏', project: 'yuezang.html', projectLabel: '阅藏 · 项目页' },
+  chanxiu: { brand: '禅修', project: 'chanxiu.html', projectLabel: '禅修 · 项目页' },
 };
+
+/** 站内诸页（自落地首页出发） */
+const SITE_HOME = 'index.html';
 
 /** 站点图标（与站内诸页同一形制：圆相闭环 ＋ 阅字） */
 const FAVICON =
@@ -428,7 +419,18 @@ export function renderHtml(meta, ctx = {}) {
   const dl = meta.downloads ?? [];
   const pkg = meta.packages ?? [];
   const shots = meta.screenshots ?? [];
-  const site = SITE_PAGES[p.id] ?? { brand: p.name, home: 'index.html', homeLabel: '发布页' };
+  const site = SITE_PAGES[p.id] ?? { brand: p.name, project: 'index.html', projectLabel: '项目页' };
+  /** 一级菜单之栏目（首页 ＋ 本页正文各栏目） */
+  const navSections = [
+    ['#intro', '项目简介'],
+    ...(shots.length ? [['#shots', '应用截图']] : []),
+    ['#download', '下载'],
+    ...(r.releaseNotes?.length ? [['#changes', '本次更新']] : []),
+    ['#canon', `${meta.canon.name}概要`],
+    ['#legal', '版权声明'],
+    ['#developer', '开发者声明'],
+    ['#info', '项目信息'],
+  ];
   const H = [];
   const E = escapeHtml;
 
@@ -461,12 +463,11 @@ export function renderHtml(meta, ctx = {}) {
   H.push(`      <span class="ver-badge">${E(r.tag)}</span>`);
   H.push('    </div>');
   H.push('    <nav class="site-nav">');
-  H.push(`      <a href="${E(rel(site.home))}">${E(site.homeLabel)}</a>`);
-  if (site.other) {
-    H.push(`      <a href="${E(rel(site.other))}">${E(site.otherLabel)}</a>`);
+  H.push(`      <a href="${E(rel(SITE_HOME))}">首页</a>`);
+  // 一级菜单 = 首页 ＋ 本页正文各栏目（与两项目页同例）
+  for (const [href, label] of navSections) {
+    H.push(`      <a href="${E(href)}">${E(label)}</a>`);
   }
-  H.push(`      <a href="${E(rel('privacy.html'))}">隐私政策</a>`);
-  H.push(`      <a href="${E(rel('copyright.html'))}">许可与授权</a>`);
   H.push('    </nav>');
   H.push('  </div>');
   H.push('</header>');
@@ -764,8 +765,9 @@ export function renderHtml(meta, ctx = {}) {
     `    <p>${E(`${p.name} ${r.tag} · ${p.tagline ?? ''} · 完全离线 · 不联网 不上传 不追踪`)}</p>`
   );
   H.push('    <p class="footer-links">');
-  H.push(`      <a href="${E(rel('index.html'))}">阅藏 · 大藏经阅读器</a> ·`);
-  H.push(`      <a href="${E(rel('chanxiu.html'))}">禅修 App</a> ·`);
+  H.push(`      <a href="${E(rel(SITE_HOME))}">首页</a> ·`);
+  H.push(`      <a href="${E(rel(site.project))}">${E(site.projectLabel)}</a> ·`);
+  H.push(`      <a href="${E(rel(p.id === 'yuezang' ? 'chanxiu.html' : 'yuezang.html'))}">${E(p.id === 'yuezang' ? '禅修 · 项目页' : '阅藏 · 项目页')}</a> ·`);
   H.push(`      <a href="${E(rel('privacy.html'))}">隐私政策</a> ·`);
   H.push(`      <a href="${E(rel('copyright.html'))}">许可与授权</a>`);
   H.push('    </p>');

@@ -150,17 +150,29 @@ test('HTML 渲染：与站内诸页同款布局与样式', () => {
   assert.match(html, /<p class="stat-label">篇目<\/p>/);
 });
 
-test('HTML 渲染：一级菜单令阅藏与禅修互链', () => {
-  const yuezang = renderHtml(META, { rel: (u) => `../${u}` });
-  assert.match(yuezang, /<a href="\.\.\/chanxiu\.html">禅修 App<\/a>/);
-  assert.match(yuezang, /<a href="\.\.\/index\.html">阅藏 · 大藏经阅读器<\/a>/); // 页脚
-  // 禅修之发行说明页 → 指向阅藏页
-  const chanxiu = renderHtml(
-    { ...META, product: { ...META.product, id: 'chanxiu', name: '禅修' } },
-    { rel: (u) => `../${u}` }
-  );
-  assert.match(chanxiu, /<a href="\.\.\/index\.html">阅藏 · 大藏经阅读器<\/a>/);
-  assert.match(chanxiu, /<a href="\.\.\/chanxiu\.html">发布页<\/a>/);
+test('HTML 渲染：一级菜单 = 首页 ＋ 本页正文各栏目', () => {
+  const html = renderHtml(META, { rel: (u) => `../${u}` });
+  // 菜单之首为「首页」，其后为本页正文之栏目
+  assert.match(html, /<nav class="site-nav">\s*<a href="\.\.\/index\.html">首页<\/a>/);
+  for (const [href, label] of [
+    ['#intro', '项目简介'],
+    ['#shots', '应用截图'],
+    ['#download', '下载'],
+    ['#changes', '本次更新'],
+    ['#canon', '大藏经概要'],
+    ['#legal', '版权声明'],
+    ['#developer', '开发者声明'],
+    ['#info', '项目信息'],
+  ]) {
+    assert.match(html, new RegExp(`<a href="${href}">${label}</a>`));
+  }
+  // 菜单中不列法定页与另一产品（皆移至页脚）
+  assert.ok(!/<nav class="site-nav">[\s\S]*?(隐私政策|许可与授权|禅修 App)<\/a>[\s\S]*?<\/nav>/.test(html));
+  // 页脚：两项目互链 ＋ 法定页
+  assert.match(html, /<a href="\.\.\/chanxiu\.html">禅修 · 项目页<\/a>/);
+  assert.match(html, /<a href="\.\.\/yuezang\.html">阅藏 · 项目页<\/a>/);
+  assert.match(html, /<a href="\.\.\/privacy\.html">隐私政策<\/a>/);
+  assert.match(html, /<a href="\.\.\/copyright\.html">许可与授权<\/a>/);
 });
 
 test('HTML 之转义：尖括号不得泄漏', () => {

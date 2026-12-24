@@ -50,6 +50,13 @@ import { generate as generateDoc } from './tools/release-doc.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
+/**
+ * 落地首页（列两项目之概要与 LOGO）—— **项目页之外之一页**
+ *
+ * 其版本徽标与发行说明链接，随各产品之同步而更新。
+ */
+const LANDING = 'index.html';
+
 /** 产品 → GitHub 仓库、清单档名、页面、版本标记之位置 */
 const PRODUCTS = [
   {
@@ -60,7 +67,7 @@ const PRODUCTS = [
     repo: 'dazangjing/sutra-web',
     json: 'release.json',
     js: 'release.js',
-    page: 'index.html',
+    page: 'yuezang.html',
     jsVar: 'RELEASE_MANIFEST',
     optional: false,
   },
@@ -212,6 +219,20 @@ for (const product of PRODUCTS) {
     console.log(`✓ ${product.page} —— 版本号与下载地址已更新为 v${version}`);
   }
 
+  // 落地首页之版本徽标（data-version-of）随之更新
+  const landingPath = path.join(dir, LANDING);
+  if (existsSync(landingPath)) {
+    const html = await readFile(landingPath, 'utf8');
+    const updated = html.replace(
+      new RegExp(`(data-version-of="${product.id}">)[^<]*(</span>)`, 'g'),
+      `$1v${version}$2`
+    );
+    if (updated !== html) {
+      await writeFile(landingPath, updated, 'utf8');
+      console.log(`✓ ${LANDING} —— ${product.title} 之版本徽标已更新为 v${version}`);
+    }
+  }
+
   synced.push({ product, release, version });
 }
 
@@ -266,6 +287,26 @@ for (const metaPath of metaArgs) {
   metaDocs.push({ meta, base });
 }
 
+/**
+ * 更新页面中之发行说明链接（按产品）
+ *
+ * · `data-release-of="<产品>"` —— 指向发行说明之**网页**；
+ * · `data-release-md-of="<产品>"` —— 指向发行说明之 **Markdown**；
+ * · `data-release-path-of="<产品>"`／`data-release-md-path-of="<产品>"` ——
+ *   显示用之路径文字。
+ *
+ * ⚠ 逐产品各行其是 —— 落地页并载两产品之链接，故按标记之 id 而非全页替换。
+ */
+function updateReleaseLinks(html, productId, base) {
+  const htmlRel = `releases/${base}.html`;
+  const mdRel = `releases/${base}.md`;
+  return html
+    .replace(new RegExp(`(<a href=")[^"]*(" data-release-of="${productId}")`, 'g'), `$1${htmlRel}$2`)
+    .replace(new RegExp(`(<a href=")[^"]*(" data-release-md-of="${productId}")`, 'g'), `$1${mdRel}$2`)
+    .replace(new RegExp(`(data-release-path-of="${productId}">)[^<]*(</p>)`, 'g'), `$1${htmlRel}$2`)
+    .replace(new RegExp(`(data-release-md-path-of="${productId}">)[^<]*(</p>)`, 'g'), `$1${mdRel}$2`);
+}
+
 /* ── 4. 重生成发行说明（Markdown／HTML）────────────────────── */
 
 /**
@@ -291,22 +332,22 @@ if (!noDocs) {
     await writeFile(path.join(releasesDir, `${out.base}.html`), out.html, 'utf8');
     console.log(`✓ releases/${out.base}.md ／ releases/${out.base}.html`);
 
-    // 页面之「发行说明」链接（data-release-notes 标记）随之更新
+    // 各页面之「发行说明」链接随之更新（落地页、项目页皆在其列）
     const product = PRODUCTS.find((p) => p.metaId === meta.product.id);
     if (!product) {
       console.warn(`⚠ 无产品对应之页面（product.id=${meta.product.id}）—— 跳过链接更新`);
       continue;
     }
-    const pagePath = path.join(dir, product.page);
-    if (!existsSync(pagePath)) continue;
-    const html = await readFile(pagePath, 'utf8');
-    const rel = `releases/${out.base}.html`;
-    const updated = html
-      .replace(/data-release-notes="[^"]*"/g, `data-release-notes="${rel}"`)
-      .replace(new RegExp(`href="releases/[^"]*\\.html"`, 'g'), `href="${rel}"`);
-    if (updated !== html) {
-      await writeFile(pagePath, updated, 'utf8');
-      console.log(`✓ ${product.page} —— 发行说明链接已更新为 ${rel}`);
+    const base = out.base;
+    for (const pageName of [LANDING, ...PRODUCTS.map((p) => p.page)]) {
+      const pagePath = path.join(dir, pageName);
+      if (!existsSync(pagePath)) continue;
+      const html = await readFile(pagePath, 'utf8');
+      const updated = updateReleaseLinks(html, product.id, base);
+      if (updated !== html) {
+        await writeFile(pagePath, updated, 'utf8');
+        console.log(`✓ ${pageName} —— 发行说明链接已更新为 releases/${base}.html`);
+      }
     }
   }
 }

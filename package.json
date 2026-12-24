@@ -8,6 +8,6 @@
     "manifest": "node build-pages-manifest.mjs",
     "sync": "node sync-release.mjs",
     "docs": "node tools/release-doc.mjs --all",
-    "test": "node --test build-pages-manifest.test.mjs tools/release-doc.test.mjs"
+    "test": "node --test build-pages-manifest.test.mjs tools/release-doc.test.mjs tools/site-links.test.mjs"
   }
 }
