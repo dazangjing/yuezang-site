@@ -511,6 +511,37 @@ code {
 
 /* ── 版本变化（附录）───────────────────────────────────── */
 
+/* ── 二维码（公众号／读者群）───────────────────────────────
+   二维码皆白底 —— 墨夜主题下须承于浅卡（观如纸本），否则不可扫 */
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 28px 0 0;
+}
+.qr {
+  margin: 0;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+}
+.qr img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: #fff;
+}
+.qr figcaption {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  text-align: center;
+}
+
 /* ── 应用图标（禅修页首屏）─────────────────────────────── */
 
 .app-icon {
