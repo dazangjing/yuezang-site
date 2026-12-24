@@ -57,6 +57,11 @@ npm test                      # 清单解析之测试
 ⚠ **`sync-release.mjs` 须工作树洁净** —— 否则拒跑（以免混入无关改动）；
 且其自远端拉取为**尽力而为**（网络拥塞时不阻断同步）。
 
+⚠ **本地 `build.mjs` 写出的 `release.json`／`release.js` 不可入库** ——
+其 SHA-256 为本地构建之值（签名与打包时间戳每次皆异），
+非正式发行元数据（读者照之校验**必验不过**）；
+本地预览后须 `git checkout -- release.json release.js` 还原。
+
 ## 目录
 
 ```
