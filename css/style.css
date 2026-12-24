@@ -516,15 +516,17 @@ code {
 
 .qr-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  /* 列宽按内容定（不铺满）—— 二维码不大，卡片亦不必撑满 */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+  justify-content: start;
+  gap: 20px;
   margin: 28px 0 0;
 }
 .qr {
   margin: 0;
   background: var(--card);
   border-radius: 12px;
-  padding: 18px;
+  padding: 14px;
   /* 二图并排而高下不齐 —— 故内容纵向居中，免短图之下留大片空白 */
   display: flex;
   flex-direction: column;
@@ -533,7 +535,7 @@ code {
 .qr img {
   display: block;
   width: 100%;
-  max-width: 300px;
+  max-width: 200px;
   height: auto;
   margin: 0 auto;
   border-radius: 10px;
