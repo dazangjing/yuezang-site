@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅藏 v1.0.4 · 发行说明</title>
+<meta name="description" content="遍阅大藏 · 云水禅心">
+<style>
+:root{--bg:#fff;--bg-soft:#f7f9fb;--ink:#16202b;--ink-2:#46586a;--ink-3:#647484;--line:rgb(14 116 144/.18);--line-2:rgb(30 60 90/.1);--jade:#0e7490;--jade-2:#0891b2;--on-jade:#fff;--gold:#a16207;--card:#fff;--sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--serif:'Songti SC','STSong','Noto Serif CJK SC','SimSun',serif;--mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
+[data-theme='ink']{--bg:#2b2f35;--bg-soft:#080b10;--ink:#e2e9e6;--ink-2:#9dadaa;--ink-3:#96a3a0;--line:rgb(125 226 199/.16);--line-2:rgb(180 200 210/.1);--jade:#5fe3c0;--jade-2:#2fb392;--on-jade:#08110d;--gold:#e3c069;--card:#3a3f46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--serif);font-weight:700;font-size:34px;margin:0 0 8px;letter-spacing:.02em}
+h2{font-family:var(--serif);font-weight:700;font-size:23px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+h3{font-size:18px;margin:28px 0 10px;color:var(--ink)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+a{color:var(--jade);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 6px;border-radius:4px;word-break:break-all}
+blockquote{margin:0 0 18px;padding:12px 16px;border-left:3px solid var(--jade);background:var(--bg-soft);color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+th{color:var(--ink-2);font-weight:400;background:var(--bg-soft)}
+td.num{text-align:right;white-space:nowrap;color:var(--ink-2)}
+td.mono{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+img{max-width:100%;height:auto;border:1px solid var(--line-2);border-radius:8px;margin:8px 0}
+figure{margin:0 0 22px}
+figcaption{color:var(--ink-3);font-size:13px;margin-top:6px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.theme-btn{background:var(--bg-soft);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:var(--sans)}
+.theme-btn:hover{color:var(--jade);border-color:var(--jade)}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line-2);color:var(--ink-3);font-size:13px}
+@media print{body{background:#fff;color:#000}.theme-btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+<div>
+<h1>阅藏 v1.0.4</h1>
+<blockquote><p>遍阅大藏 · 云水禅心</p><p>版本 1.0.4　·　发布于 2026-12-20　·　<a href="https://www.yuezangjing.com/">https://www.yuezangjing.com/</a></p></blockquote>
+</div>
+<button class="theme-btn" id="theme-btn" type="button">切换主题</button>
+</div>
+<h2>一、项目简介</h2>
+<p>免费的中文简体佛学阅读软件 —— 桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）两端一体，内置 CBETA 大藏经全量语料，全程离线可用：不联网、不上传、不追踪、永久免费。</p>
+<p>阅藏收录历史上大藏经的全量语料，按二十七部类分置，另有十五个专辑横跨全藏。正文为简体中文，减少阅读障碍；同时提供繁体底本与简繁对照阅读 —— 繁体底本逐字未改，可按原典核对。</p>
+<p>主要功能：离线全文检索（本地二进制倒排索引，全库检索 0–2 ms）、繁简三钮（简体／繁體／对照）、书架与阅读进度、批注与摘录、正文划线与纠错（大众点校，可提交 GitHub Issue）、导出（Markdown／纯文本／PDF）、传灯（祖师档案：生卒、师承、开悟、行迹）、宗门（宗派专辑）、入门（佛学入门指南）。</p>
+<p><strong>支持平台：</strong>macOS 11+、Windows 10 1803+、Android 8+、iOS 15+、HarmonyOS 4+</p>
+<p><strong>功能概览：</strong></p><ul>
+<li>离线全文检索 —— 本地二进制倒排索引收录 214 万词条，全库检索 0–2 ms</li>
+<li>繁简三钮 —— 简体／繁體／对照；对照为简繁双栏并排</li>
+<li>书架与阅读进度 —— 皆存本机，不上传</li>
+<li>批注、摘录与划线纠错 —— 可导出，可提交 GitHub Issue</li>
+<li>导出 —— Markdown／纯文本／PDF（篇末附版权声明）</li>
+<li>传灯 —— 祖师档案：生卒、师承、开悟、行迹，附史料出处</li>
+<li>宗门 —— 十五个专辑横跨全藏；入门 —— 佛学入门指南</li>
+<li>双主题 —— 墨夜／素白；界面九语（简繁之外八种外语）</li>
+</ul>
+<h2>二、应用截图</h2>
+<figure>
+<img src="../public/preview-home.jpg" alt="首页" loading="lazy">
+<figcaption>阅藏之首页：全藏、宗门、入门、传灯，一览无余</figcaption>
+</figure>
+<figure>
+<img src="../public/preview-reading.jpg" alt="内容页" loading="lazy">
+<figcaption>阅藏之阅读页：正文铺满，卷品目录、古制章节、繁简三钮俱全</figcaption>
+</figure>
+<h2>三、下载</h2>
+<h3>下载渠道</h3>
+<table><thead><tr><th>渠道</th><th>地址</th><th>说明</th></tr></thead><tbody>
+<tr><td>GitHub Releases</td><td class="mono"><a href="https://github.com/dazangjing/sutra-web/releases/tag/v1.0.4">https://github.com/dazangjing/sutra-web/releases/tag/v1.0.4</a></td><td>各平台安装包直链（校验值取自资产之 digest，与下载所得一致）</td></tr>
+<tr><td>百度网盘</td><td class="mono"><a href="https://pan.baidu.com/s/1ojfNYdX7Zm1vaUSOplV_cQ?pwd=dywe">https://pan.baidu.com/s/1ojfNYdX7Zm1vaUSOplV_cQ?pwd=dywe</a></td><td>全量安装包（文件名 yuezang_dist，提取码 dywe）</td></tr>
+<tr><td>ApkPure</td><td class="mono"><a href="https://apkpure.com/group/com.yuezangjing.read">https://apkpure.com/group/com.yuezangjing.read</a></td><td>第三方 APK 站之「阅藏」应用组（与本站同包同签名）</td></tr>
+<tr><td>华为应用市场（海外版）</td><td class="mono"><a href="https://appgallery.huawei.com/">https://appgallery.huawei.com/</a></td><td>搜「阅藏」即得；不含中国大陆区（大陆区上架须企业主体＋APP 备案＋宗教主管部门审核同意文件，个人不可申请）</td></tr>
+</tbody></table>
+<h3>安装包</h3>
+<table><thead><tr><th>平台</th><th>架构</th><th>文件</th><th>体积</th><th>SHA-256</th><th>下载</th></tr></thead><tbody>
+<tr><td>Android</td><td>universal</td><td class="mono">sutra-android-universal-jk-v1.0.4.apk</td><td class="num">770.5 MB</td><td class="mono">96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1</td><td><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk">下载</a></td></tr>
+<tr><td>iOS</td><td>arm64</td><td class="mono">sutra-ios-arm64-jk-v1.0.4.ipa</td><td class="num">770.7 MB</td><td class="mono">f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820</td><td><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa">下载</a></td></tr>
+<tr><td>macOS</td><td>arm64</td><td class="mono">sutra-macos-arm64-jk-v1.0.4.dmg</td><td class="num">769.7 MB</td><td class="mono">1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477</td><td><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg">下载</a></td></tr>
+<tr><td>HarmonyOS</td><td>universal</td><td class="mono">sutra-ohos-universal-jk-v1.0.4.app.zip</td><td class="num">832.2 MB</td><td class="mono">ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0</td><td><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip">下载</a></td></tr>
+<tr><td>Windows</td><td>x64</td><td class="mono">sutra-windows-x64-jk-v1.0.4.exe</td><td class="num">535.8 MB</td><td class="mono">42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6</td><td><a href="https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe">下载</a></td></tr>
+</tbody></table>
+<h2>四、本次更新</h2><ul>
+<li>一级目录之「禅宗」并入宗门，一级目录由八项减为七项</li>
+<li>「传灯」之行迹年代之校正 —— 十三处相斥者悉已据传正之</li>
+<li>「传灯」增祖师之像 —— 六祖之像出大理国《梵像卷》</li>
+<li>关于页增「赛博阅藏-读者群」之群聊二维码 —— 置于公众号之下</li>
+<li>「传灯」之行迹图标出生地、圆寂地 —— 一生所经之地悉标之</li>
+<li>「返回传灯」返列表页 —— 曩者误入「未得其祖」之空白页</li>
+<li>「传灯」之祖师著作可径入大藏经 —— 四十一种著作有本藏者，点其名即读其书</li>
+<li>一生行迹之图改以高德地图渲染 —— 真地图，含方向之箭、地点与年月</li>
+<li>一级目录增至八项：「传灯」列于一级；「专辑」改称「宗门」；顶栏六钮收入「我的」</li>
+<li>新增「传灯」（一级目录之一项）—— 中国本土祖师，按宗门分类</li>
+<li>「我的」增第一目「最近阅读」；首页「检索目录」易为「续读」</li>
+<li>新增「我的」：一级目录之一项，其下分最近阅读／大家热读／书架／批注／纠错／分享</li>
+<li>语料数字更正：篇数 4,747 → **4,745**，配图 4,137 → **4,135** 幅</li>
+<li>分享功能：顶栏分享整个应用，正文页分享本篇首屏</li>
+<li>正文之下拉式章节目录：依古制章节法（序文／品／分／章／节／卷／跋）</li>
+<li>移动版：五处修复（一级菜单居左、检索可出结果、下拉框不被遮、正文检索高亮、返回键退页）</li>
+<li>修复：Windows 版安装后「所有正文皆空」</li>
+<li>Windows 安装器：中文界面，旧版 Windows 上以中文说明而非报错框</li>
+<li>包名全平台统一为 `com.yuezangjing.read`</li>
+<li>隐私声明与服务模式（基本功能服务／全量功能服务）</li>
+<li>鸿蒙 AGC 提审之功能异常诸项（2026-12）</li>
+<li>新增优化一：「检查更新」改为离线（不请求网络）</li>
+<li>新增优化二：多语言折叠菜单</li>
+<li>系统返回手势之接通（鸿蒙 AGC 提审之机器检测项）</li>
+</ul>
+<h2>五、大藏经概要</h2>
+<p>语料依 CBETA 中華電子佛典協會 XML P5 整理本录入，繁体底本逐字未改，简体阅读版由繁体版转换而来。除大正藏主干外，并收《卍续藏》《嘉兴藏》系统诸本、藏外佛教文献、北朝石刻拓片、房山石经、国家图书馆善本佛典，以及南传与近代撰述，构成一部可互补参校的阅读本。</p>
+<p>经文正文之授权为 CBETA 之 CC BY-NC-SA 4.0（全库适用，无一例外）；「阅藏经」（本软件）自身之代码与编排成果另按 MIT 或 Apache-2.0 双许可释出 —— 二者不可混同。</p>
+<h3>规模</h3>
+<table><thead><tr><th>项</th><th>数</th></tr></thead><tbody>
+<tr><td>篇目</td><td class="num">4745</td></tr>
+<tr><td>分档文件</td><td class="num">4745</td></tr>
+<tr><td>卷数</td><td class="num">18161</td></tr>
+<tr><td>字数</td><td class="num">232,743,071</td></tr>
+<tr><td>部类</td><td class="num">27</td></tr>
+<tr><td>藏经种数</td><td class="num">22</td></tr>
+</tbody></table>
+<h3>部类分布</h3>
+<table><thead><tr><th>部类</th><th>篇目</th></tr></thead><tbody>
+<tr><td>阿含部</td><td class="num">9</td></tr>
+<tr><td>本缘部</td><td class="num">80</td></tr>
+<tr><td>般若部</td><td class="num">147</td></tr>
+<tr><td>法华部</td><td class="num">51</td></tr>
+<tr><td>华严部</td><td class="num">93</td></tr>
+<tr><td>宝积部</td><td class="num">7</td></tr>
+<tr><td>涅盘部</td><td class="num">31</td></tr>
+<tr><td>大集部</td><td class="num">7</td></tr>
+<tr><td>经集部</td><td class="num">917</td></tr>
+<tr><td>密教部</td><td class="num">529</td></tr>
+<tr><td>律部</td><td class="num">95</td></tr>
+<tr><td>释经论部</td><td class="num">22</td></tr>
+<tr><td>毗昙部</td><td class="num">22</td></tr>
+<tr><td>中观部</td><td class="num">14</td></tr>
+<tr><td>瑜伽部</td><td class="num">74</td></tr>
+<tr><td>论集部</td><td class="num">177</td></tr>
+<tr><td>经疏部</td><td class="num">994</td></tr>
+<tr><td>律疏部</td><td class="num">42</td></tr>
+<tr><td>论疏部</td><td class="num">52</td></tr>
+<tr><td>诸宗部</td><td class="num">680</td></tr>
+<tr><td>史传部</td><td class="num">212</td></tr>
+<tr><td>事汇部</td><td class="num">64</td></tr>
+<tr><td>外教部</td><td class="num">9</td></tr>
+<tr><td>目录部</td><td class="num">119</td></tr>
+<tr><td>古逸部</td><td class="num">24</td></tr>
+<tr><td>疑似部</td><td class="num">8</td></tr>
+<tr><td>近代撰述</td><td class="num">266</td></tr>
+</tbody></table>
+<h3>藏经分布</h3>
+<table><thead><tr><th>藏经码</th><th>藏经</th><th>篇目</th></tr></thead><tbody>
+<tr><td>T</td><td>大正新修大藏经（大正藏）</td><td class="num">2431</td></tr>
+<tr><td>X</td><td>卍新纂大日本续藏经（卍续藏）</td><td class="num">1230</td></tr>
+<tr><td>J</td><td>嘉兴大藏经（新文丰版）</td><td class="num">285</td></tr>
+<tr><td>B</td><td>大藏经补编</td><td class="num">200</td></tr>
+<tr><td>ZW</td><td>藏外佛教文献</td><td class="num">176</td></tr>
+<tr><td>I</td><td>北朝佛教石刻拓片百品</td><td class="num">101</td></tr>
+<tr><td>G</td><td>佛教大藏经</td><td class="num">65</td></tr>
+<tr><td>D</td><td>国家图书馆善本佛典</td><td class="num">64</td></tr>
+<tr><td>GA</td><td>中国佛寺史志汇刊</td><td class="num">51</td></tr>
+<tr><td>N</td><td>汉译南传大藏经（元亨寺版）</td><td class="num">38</td></tr>
+<tr><td>F</td><td>房山石经</td><td class="num">27</td></tr>
+<tr><td>L</td><td>乾隆大藏经（新文丰版）</td><td class="num">21</td></tr>
+<tr><td>P</td><td>永乐北藏</td><td class="num">13</td></tr>
+<tr><td>C</td><td>中华大藏经（中华书局版）</td><td class="num">11</td></tr>
+<tr><td>K</td><td>高丽大藏经（新文丰版）</td><td class="num">9</td></tr>
+<tr><td>A</td><td>赵城金藏</td><td class="num">9</td></tr>
+<tr><td>CC</td><td>《般若融心论》（文明书局，1940）</td><td class="num">6</td></tr>
+<tr><td>S</td><td>宋藏遗珍（新文丰版）</td><td class="num">2</td></tr>
+<tr><td>U</td><td>洪武南藏</td><td class="num">2</td></tr>
+<tr><td>GB</td><td>中国佛寺志丛刊</td><td class="num">2</td></tr>
+<tr><td>M</td><td>卍正藏经（新文丰版）</td><td class="num">1</td></tr>
+<tr><td>ZS</td><td>正史佛教资料类编</td><td class="num">1</td></tr>
+</tbody></table>
+<h2>六、版权声明</h2>
+<p>本节说明「阅藏经」（本软件）自身之著作权归属与许可条件；经文正文之授权另见「内容来源」，二者不可混同。</p>
+<p>著作权人 —— 阅藏编委会（Yuezangjing Editorial Board）。</p>
+<p>许可 —— 双许可：MIT License 或 Apache License 2.0，择一即可（Copyright (c) 2026 阅藏编委会）。二者皆为宽松之自由软件许可，可自由使用、修改、再发布，含闭源商用，唯须保留版权声明与许可声明全文。</p>
+<p>本软件著作权所覆盖者为：桌面端与移动端之全部源代码、公共层（组件、业务逻辑、配置、类型、设计令牌、导读）、语料处理工具链；阅藏经之 Markdown 格式（抬头字段与顺序、目录与正文之界、卷品层级、偈颂引用块、段序 data-para、图片与字形图引用写法、繁简对照左右栏之约定，及由此格式产出之段落化 JSON 与倒排索引 YZJI 之产出格式）；以及由编委会创作或编排之成果 —— 含十六篇手写导读、十五个专辑与两级分类之编排、繁简转换规则与检索规范、界面与图标（「圆相闭环」）。</p>
+<p>本软件著作权不覆盖经文正文、正文配图与生僻字字形图 —— 此三者属 CBETA 電子佛典基金會及其各底本著作权人，其授权条件为 CC BY-NC-SA 4.0。</p>
+<p>⚠ 格式与代码采 MIT／Apache-2.0，不等于经文正文亦然 —— 经文正文仍受 CBETA 之条款约束（非营利、署名、相同方式共享）。演绎与共享：由繁体版转换而成之简体阅读版，属「相同方式共享」之演绎，依与原文相同之许可释出。</p>
+<p>名称与商标 —— 「阅藏」「阅藏经」为本项目之名称，尚未注册为商标；任何第三方若认为其权利受损，可来函告知，核实后即行移除相关标识。</p>
+<p>更正与留痕 —— 凡经文文字、标点、编排之更正，皆记于变更日志与语料谱系图，可回溯至具体批次，以供查考。</p>
+<p><strong>软件许可：</strong>MIT 或 Apache-2.0（择一即可）（MIT OR Apache-2.0） —— <a href="https://github.com/dazangjing/sutra-web/blob/main/LICENSE">https://github.com/dazangjing/sutra-web/blob/main/LICENSE</a></p>
+<p><strong>语料许可：</strong>知识共享 署名-非商业性使用-相同方式共享 4.0（CBETA 整理本，全库适用）（CC-BY-NC-SA-4.0） —— <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">https://creativecommons.org/licenses/by-nc-sa/4.0/</a></p>
+<h2>七、开发者声明</h2>
+<p>阅藏由 Shijinkui 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。</p>
+<p>本软件仅供学习研究参考，不构成宗教活动指导，亦不提供算命占卜、法会募捐等服务。</p>
+<p>与 CBETA 之关系 —— 本项目为 CBETA 资料库之下游使用者与阅读工具，非 CBETA 成员、授权方或代理人；一切以 CBETA 名义作出之表述，均非本项目之意思表示。</p>
+<p>全程离线 —— 应用运行期不发出任何对外网络请求（鸿蒙端未声明 INTERNET 权限）；您的书架、阅读进度、批注与纠错皆仅存于您所用之设备本地，不经由我们的服务器中转。</p>
+<p>鸣谢 —— 承中華電子佛典協會（CBETA）公开之 xml-p5 整理本，得以逐档录入与元数据核对；鸣谢中国佛学院。</p>
+<h2>八、项目信息</h2>
+<table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>官网</td><td><a href="https://www.yuezangjing.com/">https://www.yuezangjing.com/</a></td></tr>
+<tr><td>GitHub</td><td><a href="https://github.com/dazangjing/sutra-web">项目仓库（dazangjing/sutra-web）</a></td></tr>
+<tr><td>微信公共号</td><td>阅藏经 —— 更新通告、读者群与纠错反馈</td></tr>
+<tr><td>变更记录</td><td><a href="https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md">https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md</a></td></tr>
+<tr><td>隐私声明</td><td><a href="https://www.yuezangjing.com/privacy.html">https://www.yuezangjing.com/privacy.html</a></td></tr>
+<tr><td>联系</td><td>yuezangjing@163.com —— 问题、建议与授权事宜，请邮件告知</td></tr>
+<tr><td>许可与授权</td><td><a href="https://www.yuezangjing.com/copyright.html">https://www.yuezangjing.com/copyright.html</a> —— 版权声明与许可全文</td></tr>
+<tr><td>隐私声明</td><td><a href="https://www.yuezangjing.com/privacy.html">https://www.yuezangjing.com/privacy.html</a> —— 《关于阅藏与隐私的声明》</td></tr>
+<tr><td>语料之谱系</td><td><a href="https://www.yuezangjing.com/sutra-lineage.webp">https://www.yuezangjing.com/sutra-lineage.webp</a> —— 藏经来源脉络图</td></tr>
+</tbody></table>
+<div class="foot">本文档由 <code>yuezang_v1.0.4.json</code> 自动生成（发布站之接口契约：<code>schemas/release-v1.schema.json</code>）。</div>
+</div>
+<script>(function(){var b=document.getElementById('theme-btn');var t=localStorage.getItem('release-doc-theme')||'ink';document.documentElement.setAttribute('data-theme',t);b.addEventListener('click',function(){t=t==='ink'?'paper':'ink';document.documentElement.setAttribute('data-theme',t);localStorage.setItem('release-doc-theme',t);});})();</script>
+</body></html>

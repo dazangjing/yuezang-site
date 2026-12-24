@@ -6,6 +6,7 @@
  * 亦可手动运行：
  *
  *   node sync-release.mjs [--tag <tag>] [--version x.y.z] [--no-push] [--dir <仓库路径>]
+ *                          [--meta <release.json>]… [--no-docs]
  *
  * 流程（**两个产品**）：
  *   1. 取 `dazangjing/sutra-web`（阅藏）之 GitHub Release 列表，生成
@@ -14,7 +15,12 @@
  *   2. 取 `dazangjing/cyber_chanxiu`（禅修）之 Release 列表，生成
  *      `chanxiu-release.json`／`chanxiu-release.js`，并更新
  *      `chanxiu.html` 之版本号；
- *   3. 提交并推送（`--no-push` 只提交不推送）。
+ *   3. **收录发布元数据** —— `--meta <档>` 指向各产品之 release json
+ *      （契约见 `schemas/release-v1.schema.json`；由产品工程之发版工具生成），
+ *      复制入 `releases/`（改名 `<产品>_v<版本>.json`）；
+ *   4. **重生成发行说明** —— 据 `releases/` 下之 release json 生成
+ *      `<产品>_v<版本>.md` 与 `.html`（工具见 `tools/release-doc.mjs`）；
+ *   5. 提交并推送（`--no-push` 只提交不推送）。
  *
  * ⚠ **禅修之同步为「尽力而为」** —— 该产品未必随阅藏发版而更新，
  * 且其 Release 可能尚不存在；此时跳过并告警，不阻断阅藏之同步。
@@ -26,13 +32,20 @@
  * 前提：工作树洁净（否则拒跑，以免混入无关改动）；推送须 git 凭据具
  * `dazangjing/yuezang-site` 之写权限。API 限速时可用环境变量
  * `GITHUB_TOKEN` 供给令牌（公开仓库非必需）。
+ *
+ * ⚠ **接口之单向性** —— 发布站与各产品工程之接口**唯 release json**：
+ * 站点不反查产品工程之内部资料，一切事实由该 json 陈述；
+ * 故产品工程发版时须先生成此 json，再以 `--meta` 交付站点。
  */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, copyFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createManifest, findRelease } from './build-pages-manifest.mjs';
+import { generate as generateDoc } from './tools/release-doc.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEMVER = /^\d+\.\d+\.\d+$/;
@@ -41,6 +54,8 @@ const SEMVER = /^\d+\.\d+\.\d+$/;
 const PRODUCTS = [
   {
     id: 'sutra',
+    /** release json 之 `product.id` —— 产品工程自用之机器名（与站内 id 不同） */
+    metaId: 'yuezang',
     title: '阅藏',
     repo: 'dazangjing/sutra-web',
     json: 'release.json',
@@ -51,6 +66,7 @@ const PRODUCTS = [
   },
   {
     id: 'chanxiu',
+    metaId: 'chanxiu',
     title: '禅修',
     repo: 'dazangjing/cyber_chanxiu',
     json: 'chanxiu-release.json',
@@ -68,7 +84,7 @@ function fail(msg) {
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
-  console.log('用法：node sync-release.mjs [--tag <tag>] [--version x.y.z] [--no-push] [--dir <仓库路径>]');
+  console.log('用法：node sync-release.mjs [--tag <tag>] [--version x.y.z] [--no-push] [--dir <仓库路径>] [--meta <release.json>]… [--no-docs]');
   process.exit(0);
 }
 function flagValue(name) {
@@ -78,9 +94,25 @@ function flagValue(name) {
   if (!v || v.startsWith('--')) fail(`${name} 须带值`);
   return v;
 }
+/** `--meta` 可重复给（各产品之 release json） */
+function flagValues(name) {
+  const out = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] !== name) continue;
+    const v = argv[i + 1];
+    if (!v || v.startsWith('--')) fail(`${name} 须带值`);
+    out.push(v);
+    i += 1;
+  }
+  return out;
+}
 const versionArg = flagValue('--version');
 const tagArg = flagValue('--tag');
 const noPush = argv.includes('--no-push');
+const noDocs = argv.includes('--no-docs');
+const metaArgs = flagValues('--meta');
+/** `--assets <目录>` —— 产品工程所交付之素材（如预览图），复制入 `public/` */
+const assetsArgs = flagValues('--assets');
 const dir = path.resolve(flagValue('--dir') || here);
 if (versionArg && !SEMVER.test(versionArg)) fail(`--version 不合：${versionArg}（须为 x.y.z）`);
 
@@ -183,7 +215,103 @@ for (const product of PRODUCTS) {
   synced.push({ product, release, version });
 }
 
-/* ── 3. 提交并推送 ──────────────────────────────────────── */
+/* ── 3. 收录发布元数据（release json）───────────────────────── */
+
+/**
+ * 收录各产品之素材（如预览图）—— 复制入 `public/`（同名者覆盖）。
+ *
+ * ⚠ **同名覆盖** —— 产品工程之 `docs/preview-*.jpg` 为真源，
+ * 发布站之 `public/` 为其副本；产品工程更新预览图后，须以本参数交付之，
+ * 免得站点留着旧图。
+ */
+for (const assetsDir of assetsArgs) {
+  const abs = path.resolve(assetsDir);
+  if (!existsSync(abs)) {
+    console.warn(`⚠ 无素材目录：${abs} —— 跳过`);
+    continue;
+  }
+  const dest = path.join(dir, 'public');
+  await mkdir(dest, { recursive: true });
+  for (const f of await readdir(abs)) {
+    const src = path.join(abs, f);
+    if (!(await stat(src)).isFile()) continue;
+    await copyFile(src, path.join(dest, f));
+    console.log(`✓ public/${f}`);
+  }
+}
+
+/**
+ * 收录各产品之 release json —— **发布站与产品工程之接口唯此**。
+ *
+ * 档名以 json 自身之事实为准（`<产品>_v<版本>.json`），不取源档名，
+ * 免得产品工程所出之名与契约不符而致站点文档散乱。
+ */
+const releasesDir = path.join(dir, 'releases');
+const metaDocs = [];
+
+for (const metaPath of metaArgs) {
+  const abs = path.resolve(metaPath);
+  if (!existsSync(abs)) fail(`无此 release json：${abs}`);
+  let meta;
+  try {
+    meta = JSON.parse(await readFile(abs, 'utf8'));
+  } catch (err) {
+    fail(`release json 不可解析（${abs}）：${String(err.message || err).split('\n')[0]}`);
+  }
+  const base = `${meta.product.id}_v${meta.product.softwareVersion}`;
+  await mkdir(releasesDir, { recursive: true });
+  const dest = path.join(releasesDir, `${base}.json`);
+  await writeFile(dest, `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
+  console.log(`✓ releases/${base}.json —— ${meta.product.name} v${meta.product.softwareVersion}`);
+  metaDocs.push({ meta, base });
+}
+
+/* ── 4. 重生成发行说明（Markdown／HTML）────────────────────── */
+
+/**
+ * 依 `releases/` 下之 release json 重生成发行说明。
+ *
+ * 文档生成工具居 `tools/release-doc.mjs`（与 json 契约同仓，故同版本）。
+ * `--no-docs` 可略之（只收 json，不出文档）。
+ */
+if (!noDocs) {
+  const docs = metaDocs.length
+    ? metaDocs
+    : (existsSync(releasesDir)
+        ? (await readdir(releasesDir))
+            .filter((f) => f.endsWith('.json'))
+            .sort()
+            .map((f) => path.join(releasesDir, f))
+            .map((f) => ({ file: f }))
+        : []);
+  for (const item of docs) {
+    const meta = item.meta ?? JSON.parse(await readFile(item.file, 'utf8'));
+    const out = generateDoc(meta, { outDir: releasesDir, root: dir, format: 'both' });
+    await writeFile(path.join(releasesDir, `${out.base}.md`), out.md, 'utf8');
+    await writeFile(path.join(releasesDir, `${out.base}.html`), out.html, 'utf8');
+    console.log(`✓ releases/${out.base}.md ／ releases/${out.base}.html`);
+
+    // 页面之「发行说明」链接（data-release-notes 标记）随之更新
+    const product = PRODUCTS.find((p) => p.metaId === meta.product.id);
+    if (!product) {
+      console.warn(`⚠ 无产品对应之页面（product.id=${meta.product.id}）—— 跳过链接更新`);
+      continue;
+    }
+    const pagePath = path.join(dir, product.page);
+    if (!existsSync(pagePath)) continue;
+    const html = await readFile(pagePath, 'utf8');
+    const rel = `releases/${out.base}.html`;
+    const updated = html
+      .replace(/data-release-notes="[^"]*"/g, `data-release-notes="${rel}"`)
+      .replace(new RegExp(`href="releases/[^"]*\\.html"`, 'g'), `href="${rel}"`);
+    if (updated !== html) {
+      await writeFile(pagePath, updated, 'utf8');
+      console.log(`✓ ${product.page} —— 发行说明链接已更新为 ${rel}`);
+    }
+  }
+}
+
+/* ── 5. 提交并推送 ──────────────────────────────────────── */
 
 git('add', '--all');
 const staged = git('diff', '--cached', '--name-only').trim();
@@ -192,7 +320,11 @@ if (!staged) {
   process.exit(0);
 }
 const label = synced.map((s) => `${s.product.title} v${s.version}`).join('、');
-git('commit', '-m', `chore: 同步发布清单与版本号 —— ${label}`);
+const docLabel = metaDocs.map((m) => `${m.meta.product.name} v${m.meta.product.softwareVersion}`).join('、');
+const commitMsg = docLabel
+  ? `chore: 同步发布清单、发布元数据与发行说明 —— ${label}；${docLabel}`
+  : `chore: 同步发布清单与版本号 —— ${label}`;
+git('commit', '-m', commitMsg);
 console.log(`✓ 已提交：${staged.split('\n').length} 个文件`);
 
 if (noPush) {

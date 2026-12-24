@@ -7,6 +7,7 @@
     "build": "node build.mjs",
     "manifest": "node build-pages-manifest.mjs",
     "sync": "node sync-release.mjs",
-    "test": "node --test build-pages-manifest.test.mjs"
+    "docs": "node tools/release-doc.mjs --all",
+    "test": "node --test build-pages-manifest.test.mjs tools/release-doc.test.mjs"
   }
 }

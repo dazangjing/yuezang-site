@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
+  "title": "发布元数据（release-v1）",
+  "description": "阅藏站与各产品工程之接口契约 —— 各产品之发布工具生成 `<产品>_v<版本>.json`，发布站据其生成 Markdown／HTML 发行说明。字段命名尽量取业界标准：产品段依 schema.org 之 SoftwareApplication，发行段依 Apple App Store Connect 之 appStoreVersion 与 Google Play 之 versionName／versionCode，安装包段依 SPDX 2.3 之 package（并采 CycloneDX 之 hash 写法），许可依 SPDX license expression 与 CC 之标识符。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "product",
+    "release",
+    "packages",
+    "downloads",
+    "screenshots",
+    "canon",
+    "legal",
+    "links"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "本档之 URL（线上由发布站提供）。"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "description": "本契约之版本。增删字段须升次版本号（1.x.0）；升主版本号（2.0.0）即破坏性变更。",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "本档生成之时（ISO 8601，UTC）。"
+    },
+    "product": {
+      "type": "object",
+      "description": "产品本体之信息（schema.org SoftwareApplication 之字段名）。",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "softwareVersion"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "产品之机器名（ASCII，小写短横线）—— 亦为发行文档档名之前缀。",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "description": "产品之名称（面向读者）。"
+        },
+        "alternateName": {
+          "type": "string",
+          "description": "别名／英文名。"
+        },
+        "tagline": {
+          "type": "string",
+          "description": "一句话之介绍（首页标语）。"
+        },
+        "url": {
+          "type": "string",
+          "description": "产品之官网。"
+        },
+        "description": {
+          "type": "string",
+          "description": "项目之基本介绍（可含换行；渲染为段落）。"
+        },
+        "applicationCategory": {
+          "type": "string",
+          "description": "schema.org applicationCategory（如 UtilitiesApplication）。"
+        },
+        "operatingSystem": {
+          "type": "array",
+          "description": "所支持之操作系统（schema.org operatingSystem）。",
+          "items": { "type": "string" }
+        },
+        "softwareVersion": {
+          "type": "string",
+          "description": "软件版本（schema.org softwareVersion；亦即 semver 之版本号）。",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "versionCode": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "构建计数（Google Play 之 versionCode／iOS 之 CURRENT_PROJECT_VERSION）—— 递增之构建号，与 semver 无关。"
+        },
+        "author": {
+          "type": "object",
+          "description": "开发者（schema.org Person／Organization）。",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "license": {
+          "type": "string",
+          "description": "软件许可之 SPDX license expression（如 \"MIT OR Apache-2.0\"）。"
+        },
+        "inLanguage": {
+          "type": "string",
+          "description": "内容之语言（BCP 47，如 zh-CN）。"
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "featureList": {
+          "type": "array",
+          "description": "产品之功能总览（非本次更新者）。",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "description": "本次发行之信息（Apple App Store Connect 之 appStoreVersion + Google Play 之 versionName／versionCode）。",
+      "additionalProperties": false,
+      "required": ["name", "tag", "publishedAt", "releaseNotes"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "发行之名称（如「阅藏 v1.0.5」）—— 渲染为文档标题。"
+        },
+        "tag": {
+          "type": "string",
+          "description": "Git tag（亦为发行说明之深链锚）。"
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "发布时间（ISO 8601）。",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "发行件创建时间（ISO 8601）。",
+          "format": "date-time"
+        },
+        "prerelease": {
+          "type": "boolean",
+          "description": "是否预发布。"
+        },
+        "releaseNotes": {
+          "type": "array",
+          "description": "本次发行之更新清单（每项一句；空数组则无此节）。",
+          "items": { "type": "string" }
+        },
+        "copyright": {
+          "type": "string",
+          "description": "版权行（App Store Connect 之 copyright）。"
+        },
+        "minimumSystemVersion": {
+          "type": "string",
+          "description": "最低系统版本。"
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "description": "发行件（安装包）之清单 —— SPDX 2.3 package 之字段（并采 CycloneDX 之 hash 写法）。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["spdxId", "name", "versionInfo", "platform", "size", "checksums", "downloadLocation"],
+        "properties": {
+          "spdxId": {
+            "type": "string",
+            "description": "SPDX 元素标识符（SPDXRef-…）。",
+            "pattern": "^SPDXRef-[A-Za-z0-9.-]+$"
+          },
+          "name": {
+            "type": "string",
+            "description": "发行件之名（含后缀）。"
+          },
+          "packageFileName": {
+            "type": "string",
+            "description": "发行件之文件名（SPDX packageFileName）。"
+          },
+          "versionInfo": {
+            "type": "string",
+            "description": "所含之版本（SPDX versionInfo）。"
+          },
+          "platform": {
+            "type": "string",
+            "description": "目标平台。",
+            "enum": ["macos", "windows", "android", "ios", "ohos", "web", "desktop", "linux"]
+          },
+          "arch": {
+            "type": "string",
+            "description": "架构（x64／arm64／universal…）。"
+          },
+          "extension": {
+            "type": "string",
+            "description": "后缀（dmg／exe／apk／ipa／zip…）。"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "体积（字节）。"
+          },
+          "checksums": {
+            "type": "array",
+            "description": "校验值（SPDX checksums）。",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["algorithm", "checksumValue"],
+              "properties": {
+                "algorithm": { "type": "string", "description": "算法（SHA256）。" },
+                "checksumValue": { "type": "string", "pattern": "^[A-Fa-f0-9]{64}$" }
+              }
+            }
+          },
+          "downloadLocation": {
+            "type": "string",
+            "description": "下载地址（SPDX downloadLocation）。"
+          },
+          "supplier": {
+            "type": "string",
+            "description": "供给者（SPDX supplier，形式为 \"Organization: …\"）。"
+          }
+        }
+      }
+    },
+    "downloads": {
+      "type": "array",
+      "description": "下载地址之分类（GitHub／百度网盘／应用市场…）—— 每一类一条主入口。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "label", "url"],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "渠道之类别。",
+            "enum": ["github", "baidu", "appmarket", "official", "other"]
+          },
+          "label": { "type": "string", "description": "渠道之显示名。" },
+          "url": { "type": "string", "description": "渠道之地址。" },
+          "note": { "type": "string", "description": "说明（如提取码、文件名）。" },
+          "platform": { "type": "string", "description": "所对之平台（应用市场类多用）。" }
+        }
+      }
+    },
+    "screenshots": {
+      "type": "array",
+      "description": "应用截图（schema.org ImageObject）—— contentUrl 为**站点根相对**之路径。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "contentUrl"],
+        "properties": {
+          "name": { "type": "string", "description": "截图之名（如「首页」「内容页」）。" },
+          "caption": { "type": "string", "description": "图注。" },
+          "contentUrl": { "type": "string", "description": "图片之路径（相对发布站根）。" },
+          "width": { "type": "integer", "minimum": 0 },
+          "height": { "type": "integer", "minimum": 0 },
+          "kind": {
+            "type": "string",
+            "description": "截图之类别。",
+            "enum": ["home", "content", "feature", "other"]
+          }
+        }
+      }
+    },
+    "canon": {
+      "type": "object",
+      "description": "藏经之概要（项目特有）—— 大藏经之规模、部类与藏经分布。",
+      "additionalProperties": false,
+      "required": ["name", "summary"],
+      "properties": {
+        "name": { "type": "string", "description": "藏经之称（如「大藏经」）。" },
+        "summary": { "type": "string", "description": "概要之文字（可含换行）。" },
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "works": { "type": "integer", "minimum": 0, "description": "篇数。" },
+            "files": { "type": "integer", "minimum": 0, "description": "分档文件数。" },
+            "volumes": { "type": "integer", "minimum": 0, "description": "卷数。" },
+            "characters": { "type": "integer", "minimum": 0, "description": "字数。" },
+            "divisions": { "type": "integer", "minimum": 0, "description": "部类数。" },
+            "canons": { "type": "integer", "minimum": 0, "description": "藏经种数。" }
+          }
+        },
+        "divisions": {
+          "type": "array",
+          "description": "部类之分布。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "works"],
+            "properties": {
+              "name": { "type": "string", "description": "部类之名（如「阿含部」）。" },
+              "works": { "type": "integer", "minimum": 0, "description": "篇数。" },
+              "files": { "type": "integer", "minimum": 0, "description": "文件数。" }
+            }
+          }
+        },
+        "canons": {
+          "type": "array",
+          "description": "藏经之分布（按藏经码归并）。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "name", "works"],
+            "properties": {
+              "code": { "type": "string", "description": "藏经码（T／X／J…）。" },
+              "name": { "type": "string", "description": "藏经之名。" },
+              "works": { "type": "integer", "minimum": 0, "description": "篇数。" }
+            }
+          }
+        }
+      }
+    },
+    "legal": {
+      "type": "object",
+      "description": "版权与开发者声明 —— 渲染为发行说明之末两节。",
+      "additionalProperties": false,
+      "required": ["copyright", "developerStatement"],
+      "properties": {
+        "copyright": {
+          "type": "array",
+          "description": "版权声明之段落（每项一段）。",
+          "items": { "type": "string" }
+        },
+        "developerStatement": {
+          "type": "array",
+          "description": "开发者声明之段落（每项一段）。",
+          "items": { "type": "string" }
+        },
+        "license": {
+          "type": "object",
+          "description": "软件许可。",
+          "additionalProperties": false,
+          "required": ["spdxId"],
+          "properties": {
+            "spdxId": { "type": "string", "description": "SPDX license expression。" },
+            "name": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "corpusLicense": {
+          "type": "object",
+          "description": "语料（经文正文）之许可 —— 与软件许可异，不可混同。",
+          "additionalProperties": false,
+          "required": ["spdxId"],
+          "properties": {
+            "spdxId": { "type": "string", "description": "如 CC-BY-NC-SA-4.0。" },
+            "name": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "privacyPolicy": {
+          "type": "string",
+          "description": "隐私声明之地址。"
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "description": "项目之相关信息 —— 官网、公众号、GitHub 等。",
+      "additionalProperties": false,
+      "required": ["officialWebsite", "github", "wechatOfficialAccount"],
+      "properties": {
+        "officialWebsite": { "type": "string", "description": "官网之地址。" },
+        "github": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url"],
+          "properties": {
+            "label": { "type": "string" },
+            "url": { "type": "string", "description": "GitHub 仓库之地址。" }
+          }
+        },
+        "wechatOfficialAccount": {
+          "type": "object",
+          "description": "微信公共号。",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "description": "公共号之名。" },
+            "id": { "type": "string", "description": "公共号之原始 ID（gh_…）。" },
+            "note": { "type": "string", "description": "说明（如「读者群」「更新通告」）。" }
+          }
+        },
+        "changelog": { "type": "string", "description": "变更记录之地址。" },
+        "support": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        },
+        "additional": {
+          "type": "array",
+          "description": "其余链接。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
