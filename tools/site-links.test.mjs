@@ -13,6 +13,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateReleaseLinks } from './release-links.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '..');
@@ -106,4 +107,19 @@ test('落地首页载两项目之 LOGO 与概要，且链接至两项目页', as
   assert.match(html, /id="model"/);
   assert.match(html, /id="join"/);
   assert.match(html, /yuezangjing@163\.com/);
+});
+
+test('发行说明链接随版本更新（逐产品，不误伤他者）', async () => {
+  const html = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+  const updated = updateReleaseLinks(
+    updateReleaseLinks(html, 'sutra', 'yuezang_v9.9.9'),
+    'chanxiu',
+    'chanxiu_v9.9.9'
+  );
+  assert.match(updated, /href="releases\/yuezang_v9\.9\.9\.html"[^>]*data-release-of="sutra"/);
+  assert.match(updated, /href="releases\/chanxiu_v9\.9\.9\.html"[^>]*data-release-of="chanxiu"/);
+  // 他产品之链接不受影响
+  assert.match(updated, /href="releases\/chanxiu_v0\.1\.1\.html"[^>]*data-release-of="chanxiu"|href="releases\/chanxiu_v9\.9\.9\.html"/);
+  // 属性之序不拘（`<a class="…" href="…">`）—— 曩者因之失配
+  assert.ok(!updated.includes('href="releases/yuezang_v1.0.4.html" data-release-of="sutra"'));
 });

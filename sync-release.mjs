@@ -44,6 +44,7 @@ import { stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updateReleaseLinks, updateVersionBadge } from './tools/release-links.mjs';
 import { createManifest, findRelease } from './build-pages-manifest.mjs';
 import { generate as generateDoc } from './tools/release-doc.mjs';
 
@@ -223,10 +224,7 @@ for (const product of PRODUCTS) {
   const landingPath = path.join(dir, LANDING);
   if (existsSync(landingPath)) {
     const html = await readFile(landingPath, 'utf8');
-    const updated = html.replace(
-      new RegExp(`(data-version-of="${product.id}">)[^<]*(</span>)`, 'g'),
-      `$1v${version}$2`
-    );
+    const updated = updateVersionBadge(html, product.id, version);
     if (updated !== html) {
       await writeFile(landingPath, updated, 'utf8');
       console.log(`✓ ${LANDING} —— ${product.title} 之版本徽标已更新为 v${version}`);
@@ -285,26 +283,6 @@ for (const metaPath of metaArgs) {
   await writeFile(dest, `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
   console.log(`✓ releases/${base}.json —— ${meta.product.name} v${meta.product.softwareVersion}`);
   metaDocs.push({ meta, base });
-}
-
-/**
- * 更新页面中之发行说明链接（按产品）
- *
- * · `data-release-of="<产品>"` —— 指向发行说明之**网页**；
- * · `data-release-md-of="<产品>"` —— 指向发行说明之 **Markdown**；
- * · `data-release-path-of="<产品>"`／`data-release-md-path-of="<产品>"` ——
- *   显示用之路径文字。
- *
- * ⚠ 逐产品各行其是 —— 落地页并载两产品之链接，故按标记之 id 而非全页替换。
- */
-function updateReleaseLinks(html, productId, base) {
-  const htmlRel = `releases/${base}.html`;
-  const mdRel = `releases/${base}.md`;
-  return html
-    .replace(new RegExp(`(<a href=")[^"]*(" data-release-of="${productId}")`, 'g'), `$1${htmlRel}$2`)
-    .replace(new RegExp(`(<a href=")[^"]*(" data-release-md-of="${productId}")`, 'g'), `$1${mdRel}$2`)
-    .replace(new RegExp(`(data-release-path-of="${productId}">)[^<]*(</p>)`, 'g'), `$1${htmlRel}$2`)
-    .replace(new RegExp(`(data-release-md-path-of="${productId}">)[^<]*(</p>)`, 'g'), `$1${mdRel}$2`);
 }
 
 /* ── 4. 重生成发行说明（Markdown／HTML）────────────────────── */
