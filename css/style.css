@@ -516,9 +516,8 @@ code {
 
 .qr-grid {
   display: grid;
-  /* 列宽按内容定（不铺满）—— 二维码不大，卡片亦不必撑满 */
-  grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
-  justify-content: start;
+  /* 三格并排（公众号、读者群、分享长图）—— 列宽均分 */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 20px;
   margin: 28px 0 0;
 }
@@ -535,7 +534,7 @@ code {
 .qr img {
   display: block;
   width: 100%;
-  max-width: 200px;
+  max-width: 260px;
   height: auto;
   margin: 0 auto;
   border-radius: 10px;
@@ -565,36 +564,9 @@ code {
   transform: translateY(-1px);
 }
 
-/* ── 分享图（长图）───────────────────────────────────────── */
-
-.share {
-  margin: 32px 0 0;
-}
-.share-label {
-  margin: 0 0 12px;
-  color: var(--ink-3);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-}
-.share-card {
-  margin: 0;
-  width: fit-content;
-  max-width: 360px;
-  background: var(--card);
-  border-radius: 12px;
-  padding: 14px;
-}
-.share-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-.share-card figcaption {
-  margin-top: 12px;
-  color: var(--ink-3);
-  font-size: 13px;
-  text-align: center;
+/* 分享长图 —— 满格而显（其余二维码限 200px） */
+.qr img.share-img {
+  max-width: 100%;
 }
 
 /* ── 应用图标（禅修页首屏）─────────────────────────────── */
