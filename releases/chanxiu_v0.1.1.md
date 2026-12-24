@@ -73,6 +73,7 @@
 
 ## 四、本次更新
 
+- feat: 增发布元数据生成器 —— 禅修与发布站之接口
 - feat: 备齐上架素材（logo、应用截图、描述）并重理 .gitignore
 - feat: 增发布脚本 —— 将发行件上传为 GitHub Release
 - init

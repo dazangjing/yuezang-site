@@ -16,6 +16,28 @@
 yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用本仓库
 之 `sync-release.mjs` 更新清单与版本号并推送。
 
+## 接口：发布元数据（release json）
+
+**本站与各产品工程之接口，唯 release json 一档** —— 站点不反查产品工程
+之内部资料，一切事实由该 json 陈述。
+
+| 产品 | 工程 | 生成器 | 文档 |
+| --- | --- | --- | --- |
+| 阅藏 | `dazangjing/sutra-web` | `sutra_lib_tool/scripts/release-meta.mjs` | `releases/yuezang_v<版本>.md`／`.html` |
+| 禅修 | `dazangjing/cyber_chanxiu` | `scripts/release-meta.mjs` | `releases/chanxiu_v<版本>.md`／`.html` |
+
+- **契约**：`schemas/release-v1.schema.json`（JSON Schema 2020-12）——
+  字段命名取业界标准：产品段依 schema.org 之 `SoftwareApplication`，
+  发行段依 Apple App Store Connect 与 Google Play，安装包段依 SPDX 2.3
+  （并采 CycloneDX 之 hash 写法），许可依 SPDX license expression。
+  ⚠ **增删字段须升契约之次版本号**（`1.x.0`）。
+- **生成**：`node tools/release-doc.mjs --meta <档>`（或 `--all` 重建全部）；
+  由 `sync-release.mjs --meta <档>` 自动调用。
+- **所陈**：项目基本介绍、应用截图、安装包（下载地址与 SHA-256）、
+  下载渠道（GitHub／百度网盘／应用市场）、本次更新之功能清单、
+  藏经（产品特有）概要、版权声明、开发者声明、官网／微信公共号／GitHub
+  等项目信息。
+
 ## 构建与同步
 
 ```bash
@@ -25,7 +47,11 @@ node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./d
 node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、更新
                               # 页面版本号并 commit＋push（yuezangjing 发版时自动调用）；
                               # 两个产品（阅藏／禅修）皆同步，禅修为其一例外则跳过
-npm test                      # 清单解析之测试
+node sync-release.mjs --meta <release.json> [--assets <素材目录>]
+                              # 收录产品工程所交付之 release json（--meta）与预览图（--assets），
+                              # 据此生成发行说明（Markdown／HTML），并更新页面之发行说明链接
+node tools/release-doc.mjs --all   # 依 releases/ 下之 release json 重建全部发行说明
+npm test                      # 清单解析与发行说明生成之测试
 ```
 
 ⚠ **`sync-release.mjs` 须工作树洁净** —— 否则拒跑（以免混入无关改动）；
@@ -47,6 +73,9 @@ js/chanxiu.js         禅修页之清单渲染
 public/               各页共用之资源（预览图、藏经脉络图）
 release.json/.js      阅藏之发布清单（生成物，勿手改）
 chanxiu-release.json/.js  禅修之发布清单（生成物，勿手改）
+schemas/              发布元数据之契约（release-v1.schema.json）
+tools/release-doc.mjs 发行说明生成（release json → Markdown／HTML）
+releases/             发布元数据与发行说明（生成物，勿手改）
 build.mjs             本地预览构建
 build-pages-manifest.mjs  自 GitHub Releases 生成清单（双产品）
 sync-release.mjs      发布同步（双产品）
