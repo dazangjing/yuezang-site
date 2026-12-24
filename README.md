@@ -26,12 +26,20 @@ node sync-release.mjs                    # 清单与版本号（生成物，勿�
 bash deploy-cos.sh --clean               # 上传至 COS 桶（线上内容自此而来）
 ```
 
-`deploy-cos.sh` 依赖腾讯云官方 **coscli**（`brew install coscli`），
-凭据以环境变量供给：
+`deploy-cos.sh` 依赖腾讯云官方 **coscli** —— ⚠ **Homebrew 无此 formula**
+（不在 core 仓库），须自官方 releases 取二进制
+（<https://github.com/tencentyun/coscli/releases>，macOS 取
+`coscli-v<版本>-darwin-arm64`，置于 PATH 即可）。
+
+凭据择一供给：
 
 ```bash
+# ① 环境变量
 COS_SECRET_ID=... COS_SECRET_KEY=... COS_REGION=ap-shanghai COS_BUCKET=... \
   bash deploy-cos.sh --clean
+
+# ② 凭据档（~/.config/yuezangjing/cos.env，格式同上，可持久）
+# ③ coscli 自身配置：coscli config set --secret_id … --secret_key …
 ```
 
 ⚠ **建议带 `--clean`** —— 站点文件有改名／删除时（如资源移入 `public/`），
