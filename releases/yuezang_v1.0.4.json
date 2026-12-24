@@ -1,0 +1,514 @@
+{
+  "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-24T07:38:33.362Z",
+  "product": {
+    "id": "yuezang",
+    "name": "阅藏",
+    "alternateName": "Yuezang · 大藏经全量语料阅读",
+    "tagline": "遍阅大藏 · 云水禅心",
+    "url": "https://www.yuezangjing.com/",
+    "description": "免费的中文简体佛学阅读软件 —— 桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）两端一体，内置 CBETA 大藏经全量语料，全程离线可用：不联网、不上传、不追踪、永久免费。\n\n阅藏收录历史上大藏经的全量语料，按二十七部类分置，另有十五个专辑横跨全藏。正文为简体中文，减少阅读障碍；同时提供繁体底本与简繁对照阅读 —— 繁体底本逐字未改，可按原典核对。\n\n主要功能：离线全文检索（本地二进制倒排索引，全库检索 0–2 ms）、繁简三钮（简体／繁體／对照）、书架与阅读进度、批注与摘录、正文划线与纠错（大众点校，可提交 GitHub Issue）、导出（Markdown／纯文本／PDF）、传灯（祖师档案：生卒、师承、开悟、行迹）、宗门（宗派专辑）、入门（佛学入门指南）。",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": [
+      "macOS 11+",
+      "Windows 10 1803+",
+      "Android 8+",
+      "iOS 15+",
+      "HarmonyOS 4+"
+    ],
+    "softwareVersion": "1.0.4",
+    "versionCode": 6,
+    "author": {
+      "name": "Shijinkui",
+      "email": "yuezangjing@163.com"
+    },
+    "license": "MIT OR Apache-2.0",
+    "inLanguage": "zh-CN",
+    "keywords": [
+      "大藏经",
+      "佛经",
+      "CBETA",
+      "离线阅读",
+      "繁简对照",
+      "全文检索",
+      "Tauri",
+      "Capacitor"
+    ],
+    "featureList": [
+      "离线全文检索 —— 本地二进制倒排索引收录 214 万词条，全库检索 0–2 ms",
+      "繁简三钮 —— 简体／繁體／对照；对照为简繁双栏并排",
+      "书架与阅读进度 —— 皆存本机，不上传",
+      "批注、摘录与划线纠错 —— 可导出，可提交 GitHub Issue",
+      "导出 —— Markdown／纯文本／PDF（篇末附版权声明）",
+      "传灯 —— 祖师档案：生卒、师承、开悟、行迹，附史料出处",
+      "宗门 —— 十五个专辑横跨全藏；入门 —— 佛学入门指南",
+      "双主题 —— 墨夜／素白；界面九语（简繁之外八种外语）"
+    ]
+  },
+  "release": {
+    "name": "阅藏 v1.0.4",
+    "tag": "v1.0.4",
+    "publishedAt": "2026-12-20T15:35:13Z",
+    "createdAt": "2026-12-18T14:32:39Z",
+    "prerelease": false,
+    "releaseNotes": [
+      "一级目录之「禅宗」并入宗门，一级目录由八项减为七项",
+      "「传灯」之行迹年代之校正 —— 十三处相斥者悉已据传正之",
+      "「传灯」增祖师之像 —— 六祖之像出大理国《梵像卷》",
+      "关于页增「赛博阅藏-读者群」之群聊二维码 —— 置于公众号之下",
+      "「传灯」之行迹图标出生地、圆寂地 —— 一生所经之地悉标之",
+      "「返回传灯」返列表页 —— 曩者误入「未得其祖」之空白页",
+      "「传灯」之祖师著作可径入大藏经 —— 四十一种著作有本藏者，点其名即读其书",
+      "一生行迹之图改以高德地图渲染 —— 真地图，含方向之箭、地点与年月",
+      "一级目录增至八项：「传灯」列于一级；「专辑」改称「宗门」；顶栏六钮收入「我的」",
+      "新增「传灯」（一级目录之一项）—— 中国本土祖师，按宗门分类",
+      "「我的」增第一目「最近阅读」；首页「检索目录」易为「续读」",
+      "新增「我的」：一级目录之一项，其下分最近阅读／大家热读／书架／批注／纠错／分享",
+      "语料数字更正：篇数 4,747 → **4,745**，配图 4,137 → **4,135** 幅",
+      "分享功能：顶栏分享整个应用，正文页分享本篇首屏",
+      "正文之下拉式章节目录：依古制章节法（序文／品／分／章／节／卷／跋）",
+      "移动版：五处修复（一级菜单居左、检索可出结果、下拉框不被遮、正文检索高亮、返回键退页）",
+      "修复：Windows 版安装后「所有正文皆空」",
+      "Windows 安装器：中文界面，旧版 Windows 上以中文说明而非报错框",
+      "包名全平台统一为 `com.yuezangjing.read`",
+      "隐私声明与服务模式（基本功能服务／全量功能服务）",
+      "鸿蒙 AGC 提审之功能异常诸项（2026-12）",
+      "新增优化一：「检查更新」改为离线（不请求网络）",
+      "新增优化二：多语言折叠菜单",
+      "系统返回手势之接通（鸿蒙 AGC 提审之机器检测项）"
+    ],
+    "copyright": "Copyright © 2026 阅藏编委会"
+  },
+  "packages": [
+    {
+      "spdxId": "SPDXRef-Package-sutra-android-universal-jk-v1.0.4.apk",
+      "name": "sutra-android-universal-jk-v1.0.4.apk",
+      "packageFileName": "sutra-android-universal-jk-v1.0.4.apk",
+      "versionInfo": "1.0.4",
+      "platform": "android",
+      "arch": "universal",
+      "extension": "apk",
+      "size": 770463579,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "96c0d6391c937c27a42af30d3f72010c773b6e66221d706c13e7ea26a99e51f1"
+        }
+      ],
+      "downloadLocation": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-android-universal-jk-v1.0.4.apk",
+      "supplier": "Organization: 阅藏编委会"
+    },
+    {
+      "spdxId": "SPDXRef-Package-sutra-ios-arm64-jk-v1.0.4.ipa",
+      "name": "sutra-ios-arm64-jk-v1.0.4.ipa",
+      "packageFileName": "sutra-ios-arm64-jk-v1.0.4.ipa",
+      "versionInfo": "1.0.4",
+      "platform": "ios",
+      "arch": "arm64",
+      "extension": "ipa",
+      "size": 770675956,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7a2669022110b8d94cd27328fbf066aaf4046226ac10665ce08b335aab96820"
+        }
+      ],
+      "downloadLocation": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ios-arm64-jk-v1.0.4.ipa",
+      "supplier": "Organization: 阅藏编委会"
+    },
+    {
+      "spdxId": "SPDXRef-Package-sutra-macos-arm64-jk-v1.0.4.dmg",
+      "name": "sutra-macos-arm64-jk-v1.0.4.dmg",
+      "packageFileName": "sutra-macos-arm64-jk-v1.0.4.dmg",
+      "versionInfo": "1.0.4",
+      "platform": "macos",
+      "arch": "arm64",
+      "extension": "dmg",
+      "size": 769693519,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1208a124a103d265481c5fb46ef009a629b889f6defeab19a9a6189d8eae7477"
+        }
+      ],
+      "downloadLocation": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-macos-arm64-jk-v1.0.4.dmg",
+      "supplier": "Organization: 阅藏编委会"
+    },
+    {
+      "spdxId": "SPDXRef-Package-sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "name": "sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "packageFileName": "sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "versionInfo": "1.0.4",
+      "platform": "ohos",
+      "arch": "universal",
+      "extension": "app.zip",
+      "size": 832226758,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ae24ae1b7293b2378b36948975f0d3be2ceec8984cc57dba560aeebaf54f59e0"
+        }
+      ],
+      "downloadLocation": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-ohos-universal-jk-v1.0.4.app.zip",
+      "supplier": "Organization: 阅藏编委会"
+    },
+    {
+      "spdxId": "SPDXRef-Package-sutra-windows-x64-jk-v1.0.4.exe",
+      "name": "sutra-windows-x64-jk-v1.0.4.exe",
+      "packageFileName": "sutra-windows-x64-jk-v1.0.4.exe",
+      "versionInfo": "1.0.4",
+      "platform": "windows",
+      "arch": "x64",
+      "extension": "exe",
+      "size": 535844164,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "42a9eb069eee41af9b53f67a79ba261368e35087dd032c23787ce91b3af8bfe6"
+        }
+      ],
+      "downloadLocation": "https://github.com/dazangjing/sutra-web/releases/download/v1.0.4/sutra-windows-x64-jk-v1.0.4.exe",
+      "supplier": "Organization: 阅藏编委会"
+    }
+  ],
+  "downloads": [
+    {
+      "category": "github",
+      "label": "GitHub Releases",
+      "url": "https://github.com/dazangjing/sutra-web/releases/tag/v1.0.4",
+      "note": "各平台安装包直链（校验值取自资产之 digest，与下载所得一致）"
+    },
+    {
+      "category": "baidu",
+      "label": "百度网盘",
+      "url": "https://pan.baidu.com/s/1ojfNYdX7Zm1vaUSOplV_cQ?pwd=dywe",
+      "note": "全量安装包（文件名 yuezang_dist，提取码 dywe）"
+    },
+    {
+      "category": "appmarket",
+      "label": "ApkPure",
+      "url": "https://apkpure.com/group/com.yuezangjing.read",
+      "note": "第三方 APK 站之「阅藏」应用组（与本站同包同签名）",
+      "platform": "android"
+    },
+    {
+      "category": "appmarket",
+      "label": "华为应用市场（海外版）",
+      "url": "https://appgallery.huawei.com/",
+      "note": "搜「阅藏」即得；不含中国大陆区（大陆区上架须企业主体＋APP 备案＋宗教主管部门审核同意文件，个人不可申请）",
+      "platform": "android"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "首页",
+      "caption": "阅藏之首页：全藏、宗门、入门、传灯，一览无余",
+      "contentUrl": "public/preview-home.jpg",
+      "kind": "home"
+    },
+    {
+      "name": "内容页",
+      "caption": "阅藏之阅读页：正文铺满，卷品目录、古制章节、繁简三钮俱全",
+      "contentUrl": "public/preview-reading.jpg",
+      "kind": "content"
+    }
+  ],
+  "canon": {
+    "name": "大藏经",
+    "summary": "语料依 CBETA 中華電子佛典協會 XML P5 整理本录入，繁体底本逐字未改，简体阅读版由繁体版转换而来。除大正藏主干外，并收《卍续藏》《嘉兴藏》系统诸本、藏外佛教文献、北朝石刻拓片、房山石经、国家图书馆善本佛典，以及南传与近代撰述，构成一部可互补参校的阅读本。\n\n经文正文之授权为 CBETA 之 CC BY-NC-SA 4.0（全库适用，无一例外）；「阅藏经」（本软件）自身之代码与编排成果另按 MIT 或 Apache-2.0 双许可释出 —— 二者不可混同。",
+    "totals": {
+      "works": 4745,
+      "files": 4745,
+      "volumes": 18161,
+      "characters": 232743071,
+      "divisions": 27,
+      "canons": 22
+    },
+    "divisions": [
+      {
+        "name": "阿含部",
+        "works": 9
+      },
+      {
+        "name": "本缘部",
+        "works": 80
+      },
+      {
+        "name": "般若部",
+        "works": 147
+      },
+      {
+        "name": "法华部",
+        "works": 51
+      },
+      {
+        "name": "华严部",
+        "works": 93
+      },
+      {
+        "name": "宝积部",
+        "works": 7
+      },
+      {
+        "name": "涅盘部",
+        "works": 31
+      },
+      {
+        "name": "大集部",
+        "works": 7
+      },
+      {
+        "name": "经集部",
+        "works": 917
+      },
+      {
+        "name": "密教部",
+        "works": 529
+      },
+      {
+        "name": "律部",
+        "works": 95
+      },
+      {
+        "name": "释经论部",
+        "works": 22
+      },
+      {
+        "name": "毗昙部",
+        "works": 22
+      },
+      {
+        "name": "中观部",
+        "works": 14
+      },
+      {
+        "name": "瑜伽部",
+        "works": 74
+      },
+      {
+        "name": "论集部",
+        "works": 177
+      },
+      {
+        "name": "经疏部",
+        "works": 994
+      },
+      {
+        "name": "律疏部",
+        "works": 42
+      },
+      {
+        "name": "论疏部",
+        "works": 52
+      },
+      {
+        "name": "诸宗部",
+        "works": 680
+      },
+      {
+        "name": "史传部",
+        "works": 212
+      },
+      {
+        "name": "事汇部",
+        "works": 64
+      },
+      {
+        "name": "外教部",
+        "works": 9
+      },
+      {
+        "name": "目录部",
+        "works": 119
+      },
+      {
+        "name": "古逸部",
+        "works": 24
+      },
+      {
+        "name": "疑似部",
+        "works": 8
+      },
+      {
+        "name": "近代撰述",
+        "works": 266
+      }
+    ],
+    "canons": [
+      {
+        "code": "T",
+        "name": "大正新修大藏经（大正藏）",
+        "works": 2431
+      },
+      {
+        "code": "X",
+        "name": "卍新纂大日本续藏经（卍续藏）",
+        "works": 1230
+      },
+      {
+        "code": "J",
+        "name": "嘉兴大藏经（新文丰版）",
+        "works": 285
+      },
+      {
+        "code": "B",
+        "name": "大藏经补编",
+        "works": 200
+      },
+      {
+        "code": "ZW",
+        "name": "藏外佛教文献",
+        "works": 176
+      },
+      {
+        "code": "I",
+        "name": "北朝佛教石刻拓片百品",
+        "works": 101
+      },
+      {
+        "code": "G",
+        "name": "佛教大藏经",
+        "works": 65
+      },
+      {
+        "code": "D",
+        "name": "国家图书馆善本佛典",
+        "works": 64
+      },
+      {
+        "code": "GA",
+        "name": "中国佛寺史志汇刊",
+        "works": 51
+      },
+      {
+        "code": "N",
+        "name": "汉译南传大藏经（元亨寺版）",
+        "works": 38
+      },
+      {
+        "code": "F",
+        "name": "房山石经",
+        "works": 27
+      },
+      {
+        "code": "L",
+        "name": "乾隆大藏经（新文丰版）",
+        "works": 21
+      },
+      {
+        "code": "P",
+        "name": "永乐北藏",
+        "works": 13
+      },
+      {
+        "code": "C",
+        "name": "中华大藏经（中华书局版）",
+        "works": 11
+      },
+      {
+        "code": "K",
+        "name": "高丽大藏经（新文丰版）",
+        "works": 9
+      },
+      {
+        "code": "A",
+        "name": "赵城金藏",
+        "works": 9
+      },
+      {
+        "code": "CC",
+        "name": "《般若融心论》（文明书局，1940）",
+        "works": 6
+      },
+      {
+        "code": "S",
+        "name": "宋藏遗珍（新文丰版）",
+        "works": 2
+      },
+      {
+        "code": "U",
+        "name": "洪武南藏",
+        "works": 2
+      },
+      {
+        "code": "GB",
+        "name": "中国佛寺志丛刊",
+        "works": 2
+      },
+      {
+        "code": "M",
+        "name": "卍正藏经（新文丰版）",
+        "works": 1
+      },
+      {
+        "code": "ZS",
+        "name": "正史佛教资料类编",
+        "works": 1
+      }
+    ]
+  },
+  "legal": {
+    "copyright": [
+      "本节说明「阅藏经」（本软件）自身之著作权归属与许可条件；经文正文之授权另见「内容来源」，二者不可混同。",
+      "著作权人 —— 阅藏编委会（Yuezangjing Editorial Board）。",
+      "许可 —— 双许可：MIT License 或 Apache License 2.0，择一即可（Copyright (c) 2026 阅藏编委会）。二者皆为宽松之自由软件许可，可自由使用、修改、再发布，含闭源商用，唯须保留版权声明与许可声明全文。",
+      "本软件著作权所覆盖者为：桌面端与移动端之全部源代码、公共层（组件、业务逻辑、配置、类型、设计令牌、导读）、语料处理工具链；阅藏经之 Markdown 格式（抬头字段与顺序、目录与正文之界、卷品层级、偈颂引用块、段序 data-para、图片与字形图引用写法、繁简对照左右栏之约定，及由此格式产出之段落化 JSON 与倒排索引 YZJI 之产出格式）；以及由编委会创作或编排之成果 —— 含十六篇手写导读、十五个专辑与两级分类之编排、繁简转换规则与检索规范、界面与图标（「圆相闭环」）。",
+      "本软件著作权不覆盖经文正文、正文配图与生僻字字形图 —— 此三者属 CBETA 電子佛典基金會及其各底本著作权人，其授权条件为 CC BY-NC-SA 4.0。",
+      "⚠ 格式与代码采 MIT／Apache-2.0，不等于经文正文亦然 —— 经文正文仍受 CBETA 之条款约束（非营利、署名、相同方式共享）。演绎与共享：由繁体版转换而成之简体阅读版，属「相同方式共享」之演绎，依与原文相同之许可释出。",
+      "名称与商标 —— 「阅藏」「阅藏经」为本项目之名称，尚未注册为商标；任何第三方若认为其权利受损，可来函告知，核实后即行移除相关标识。",
+      "更正与留痕 —— 凡经文文字、标点、编排之更正，皆记于变更日志与语料谱系图，可回溯至具体批次，以供查考。"
+    ],
+    "developerStatement": [
+      "阅藏由 Shijinkui 业余时间开发，完全开源公益，非商业、无广告、无内购、无订阅。",
+      "本软件仅供学习研究参考，不构成宗教活动指导，亦不提供算命占卜、法会募捐等服务。",
+      "与 CBETA 之关系 —— 本项目为 CBETA 资料库之下游使用者与阅读工具，非 CBETA 成员、授权方或代理人；一切以 CBETA 名义作出之表述，均非本项目之意思表示。",
+      "全程离线 —— 应用运行期不发出任何对外网络请求（鸿蒙端未声明 INTERNET 权限）；您的书架、阅读进度、批注与纠错皆仅存于您所用之设备本地，不经由我们的服务器中转。",
+      "鸣谢 —— 承中華電子佛典協會（CBETA）公开之 xml-p5 整理本，得以逐档录入与元数据核对；鸣谢中国佛学院。"
+    ],
+    "license": {
+      "spdxId": "MIT OR Apache-2.0",
+      "name": "MIT 或 Apache-2.0（择一即可）",
+      "url": "https://github.com/dazangjing/sutra-web/blob/main/LICENSE"
+    },
+    "corpusLicense": {
+      "spdxId": "CC-BY-NC-SA-4.0",
+      "name": "知识共享 署名-非商业性使用-相同方式共享 4.0（CBETA 整理本，全库适用）",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "privacyPolicy": "https://www.yuezangjing.com/privacy.html"
+  },
+  "links": {
+    "officialWebsite": "https://www.yuezangjing.com/",
+    "github": {
+      "label": "项目仓库（dazangjing/sutra-web）",
+      "url": "https://github.com/dazangjing/sutra-web"
+    },
+    "wechatOfficialAccount": {
+      "name": "阅藏经",
+      "note": "更新通告、读者群与纠错反馈"
+    },
+    "changelog": "https://github.com/dazangjing/sutra-web/blob/main/CHANGELOG.md",
+    "support": {
+      "email": "yuezangjing@163.com",
+      "note": "问题、建议与授权事宜，请邮件告知"
+    },
+    "additional": [
+      {
+        "label": "许可与授权",
+        "url": "https://www.yuezangjing.com/copyright.html",
+        "note": "版权声明与许可全文"
+      },
+      {
+        "label": "隐私声明",
+        "url": "https://www.yuezangjing.com/privacy.html",
+        "note": "《关于阅藏与隐私的声明》"
+      },
+      {
+        "label": "语料之谱系",
+        "url": "https://www.yuezangjing.com/sutra-lineage.webp",
+        "note": "藏经来源脉络图"
+      }
+    ]
+  }
+}
