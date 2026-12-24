@@ -380,6 +380,8 @@ code {
   overflow: hidden;
   margin: 32px 0;
 }
+/* 四项之统计格 —— 二行二列，免三列网格之失衡 */
+.stats-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .stat { background: var(--bg); padding: 22px 26px; }
 .stat-num {
   margin: 0;
@@ -611,6 +613,25 @@ code {
   color: var(--ink-2);
 }
 .doc p { margin: 10px 0; }
+.doc code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--bg-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.code-block {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+  color: var(--ink-2);
+}
 .doc .lede { color: var(--ink-2); font-size: 16px; }
 .doc .doc-meta { color: var(--ink-3); font-size: 13px; margin-top: 6px; }
 .doc ul { margin: 10px 0; padding-left: 1.4em; }
