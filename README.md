@@ -1,11 +1,15 @@
 # 阅藏 · 版本发布
 
-完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）
-**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费。
+本站收录两个产品之发行件：
+
+| 产品 | 页面 | 仓库 | 说明 |
+| --- | --- | --- | --- |
+| **阅藏** | `index.html` | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
+| **禅修** | `chanxiu.html` | [dazangjing/cyber_chanxiu](https://github.com/dazangjing/cyber_chanxiu) | 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说 |
 
 本目录为版本发布站源码（静态站点、无框架、无构建依赖），部署于
-<https://www.yuezangjing.com>；站点依浏览器信息自动识别本机系统，直呈相应安装包。
-本 README 内容与站点「全部安装包」「大藏经概要」各节保持一致 —— 改其一须改其二。
+<https://www.yuezangjing.com>；阅藏页依浏览器信息自动识别本机系统，直呈相应安装包。
+首页菜单栏可互达两页。
 
 ⚠ **线上托管为腾讯云 COS，非 GitHub Pages** —— `www.yuezangjing.com` 之
 DNS 指向 COS（实测响应头含 `x-cos-*`），故**更新线上内容须上传静态文件
@@ -27,9 +31,32 @@ node build.mjs [安装包目录]   # 本地预览：扫描安装包（默认 ./d
                               # 生成 release.json／release.js 与 packages/ 符号链接；
                               # 所出清单 SHA-256 为本地产物，仅供预览
 node sync-release.mjs         # 发布同步：自 GitHub Releases 生成正式清单、更新
-                              # index.html 版本号并 commit＋push（yuezangjing 发版时自动调用）
+                              # 页面版本号并 commit＋push（yuezangjing 发版时自动调用）；
+                              # 两个产品（阅藏／禅修）皆同步，禅修为其一例外则跳过
 npm test                      # 清单解析之测试
 ```
+
+⚠ **`sync-release.mjs` 须工作树洁净** —— 否则拒跑（以免混入无关改动）；
+且其自远端拉取为**尽力而为**（网络拥塞时不阻断同步）。
+
+## 目录
+
+```
+index.html            阅藏页（首页）
+chanxiu.html          禅修页
+css/style.css         样式（墨夜／素白双主题）
+js/app.js             阅藏页之系统识别与清单渲染
+js/chanxiu.js         禅修页之清单渲染
+public/               各页共用之资源（预览图、藏经脉络图）
+release.json/.js      阅藏之发布清单（生成物，勿手改）
+chanxiu-release.json/.js  禅修之发布清单（生成物，勿手改）
+build.mjs             本地预览构建
+build-pages-manifest.mjs  自 GitHub Releases 生成清单（双产品）
+sync-release.mjs      发布同步（双产品）
+```
+
+⚠ **F-Droid 收录材料与语料快照脚本不在此仓** —— 前者居
+`dazangjing/sutra-web` 之 `f-droid/`，后者居其 `sutra_lib_tool/scripts/`。
 
 ## 一、下载地址（当前版本 v1.0.4）
 
@@ -123,7 +150,7 @@ SHA-256 校验（**取自 GitHub Release 资产之 `digest` 字段**，
 
 ## 三、大藏经脉络图
 
-![藏经来源脉络图](sutra-lineage.webp)
+![藏经来源脉络图](public/sutra-lineage.webp)
 
 > 藏经来源脉络 —— 实线为文本承袭与底本来源，虚线为增补与汇入，
 > 框内小字为本库实算之档数与卷数。
@@ -137,11 +164,11 @@ SHA-256 校验（**取自 GitHub Release 资产之 `digest` 字段**，
 - **双主题** —— 墨夜 ↔ 素白，正文对比 15.6:1（WCAG AAA）。
 - **全文导出** —— 渲染打印版存为 PDF，卷首标注藏经来源（藏名·编号·册次·部类）；移动端经系统分享。
 
-![首页预览](preview-home.jpg)
+![首页预览](public/preview-home.jpg)
 
 *首页 —— 全藏与宗门平级陈列，一级目录七项*
 
-![阅读页预览](preview-reading.jpg)
+![阅读页预览](public/preview-reading.jpg)
 
 *阅读页 —— 繁简三钮、批注划线、卷首标注藏经来源*
 

@@ -163,13 +163,16 @@ for (const product of PRODUCTS) {
   // 页面之版本号（页眉徽标、首屏大字、data-current-version）与下载地址
   const pagePath = path.join(dir, product.page);
   let html = await readFile(pagePath, 'utf8');
+  const hasMarkers = /data-current-version="[^"]*"/.test(html) && /id="ver-badge"/.test(html);
   const updated = html
     .replace(/data-current-version="[^"]*"/, `data-current-version="${version}"`)
     .replace(/(id="ver-badge"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
     .replace(/(id="hero-ver"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
     .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`);
-  if (updated === html) {
-    console.warn(`警告：${product.page} 未匹配到任何版本相关内容，跳过（请核对其标记）`);
+  if (!hasMarkers) {
+    console.warn(`警告：${product.page} 未匹配到版本标记（data-current-version／ver-badge）—— 跳过，请核对其标记`);
+  } else if (updated === html) {
+    console.log(`· ${product.page} —— 版本号无变化（已为 v${version}）`);
   } else {
     await writeFile(pagePath, updated);
     console.log(`✓ ${product.page} —— 版本号与下载地址已更新为 v${version}`);

@@ -7,3 +7,5 @@ packages/
 
 # release.json／release.js 由 sync-release.mjs 自 GitHub Releases 生成
 # （或 build-pages-manifest.mjs），入库发布 —— 勿手改。
+
+# 禅修页之发布清单（由 sync-release.mjs 生成，入库发布）
