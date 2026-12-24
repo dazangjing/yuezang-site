@@ -20,7 +20,9 @@
     </div>
     <nav class="site-nav">
       <a href="#packages">全部安装包</a>
+      <a href="#shots">应用截图</a>
       <a href="#about">这是什么</a>
+      <a href="#materials">上架素材</a>
       <a href="#notes">安装须知</a>
       <a href="index.html">阅藏 · 阅读器</a>
     </nav>
@@ -32,6 +34,7 @@
   <!-- ═══ 首屏：当前版本与下载 ═══ -->
   <section class="hero">
     <p class="eyebrow">LATEST RELEASE</p>
+    <img class="app-icon" src="public/chanxiu-icon.png" alt="禅修 应用图标" width="96" height="96">
     <h1 class="hero-title">禅修<span class="hero-ver" id="hero-ver">v0.1.1</span></h1>
     <p class="hero-lede">
       把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，
@@ -55,6 +58,48 @@
       <p class="loading">载入清单…</p>
     </div>
     <p id="pkg-note" class="pkg-note"></p>
+  </section>
+
+  <!-- ═══ 应用截图 ═══ -->
+  <section id="shots" class="section">
+    <div class="section-head">
+      <p class="eyebrow">APP SCREENSHOTS</p>
+      <h2>应用截图</h2>
+      <p class="lede">
+        下列为应用界面实录（1080×1920 手机竖屏）—— 五端（Web／桌面／安卓／iOS／鸿蒙）
+        皆以同一份 web 产物为壳，故界面一致。原图可于<a href="#materials">上架素材</a>下载。
+      </p>
+    </div>
+    <div class="preview-grid shots-grid">
+      <figure class="preview">
+        <img src="public/chanxiu-shot-01.jpg" alt="首页：当前进行中的日程" loading="lazy">
+        <figcaption>首页 · 当前进行中的日程</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-02.jpg" alt="正在禅修：进行中的单元与旁白" loading="lazy">
+        <figcaption>正在禅修 · 单元与旁白</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-03.jpg" alt="日程：一日作息编排" loading="lazy">
+        <figcaption>日程 · 一日作息编排</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-04.jpg" alt="计划：禅修计划之排程结果" loading="lazy">
+        <figcaption>计划 · 排程结果</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-05.jpg" alt="仪轨库：一百二十个仪轨单元" loading="lazy">
+        <figcaption>仪轨库 · 一百二十个单元</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-06.jpg" alt="历史：禅修记录与趋势" loading="lazy">
+        <figcaption>历史 · 记录与趋势</figcaption>
+      </figure>
+      <figure class="preview">
+        <img src="public/chanxiu-shot-07.jpg" alt="设置：主题、堂规与旁白之配置" loading="lazy">
+        <figcaption>设置 · 主题与堂规</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- ═══ 这是什么 ═══ -->
@@ -81,6 +126,10 @@
         工程<strong>零运行时依赖</strong>、零外部请求 —— 音频为自研合成内核，
         无采样文件；数据只存本机，不联网、不上传、不追踪。
       </p>
+      <p>
+        点评语料取自内置人物库（<strong>三十位人物、四百二十七条原话</strong>，逐字索引），
+        亦可交由使用者自配之模型深评 —— 说与谁听、由谁作答，皆由使用者自决。
+      </p>
     </div>
 
     <div class="stats-grid cols-2">
@@ -100,6 +149,61 @@
     </div>
   </section>
 
+  <!-- ═══ 上架素材（logo、截图、描述）═══ -->
+  <section id="materials" class="section">
+    <div class="section-head">
+      <p class="eyebrow">STORE MATERIALS</p>
+      <h2>上架素材</h2>
+      <p class="lede">
+        禅修之上架素材 —— 应用图标（logo）、应用截图、描述文案与上传指引，
+        皆随本版 Release 一并发布，可径取用于各应用商店。
+      </p>
+    </div>
+    <div class="mat-list">
+      <div class="mat-row">
+        <div class="mat-main">
+          <p class="mat-title">应用图标（logo）</p>
+          <p class="mat-desc">1024×1024 与 512×512 之扁平图标；另附鸿蒙（AppGallery）<strong>分层图标</strong> —— 前景（透明底）与背景（满幅纯色）各 1024×1024，须分别上传，不可传扁平合成图。</p>
+        </div>
+        <div class="mat-act">
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-1024.png" target="_blank" rel="noopener">1024</a>
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-512.png" target="_blank" rel="noopener">512</a>
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-foreground-1024.png" target="_blank" rel="noopener">前景</a>
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-icon-background-1024.png" target="_blank" rel="noopener">背景</a>
+        </div>
+      </div>
+      <div class="mat-row">
+        <div class="mat-main">
+          <p class="mat-title">应用截图</p>
+          <p class="mat-desc">七张 1080×1920 手机竖屏原图（首页／禅修中／日程／计划／仪轨／历史／设置）；清单载各件之 SHA-256。</p>
+        </div>
+        <div class="mat-act">
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-store-materials-0.1.1.json" target="_blank" rel="noopener">清单</a>
+        </div>
+      </div>
+      <div class="mat-row">
+        <div class="mat-main">
+          <p class="mat-title">描述文案（zh-CN／en）</p>
+          <p class="mat-desc">Google Play 与华为 AppGallery 两平台之上架文案，含完整描述、关键词、内容分级、数据安全与审核备注。</p>
+        </div>
+        <div class="mat-act">
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-listing-android.zh-CN.md" target="_blank" rel="noopener">Android</a>
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-listing-harmony.zh-CN.md" target="_blank" rel="noopener">鸿蒙</a>
+        </div>
+      </div>
+      <div class="mat-row">
+        <div class="mat-main">
+          <p class="mat-title">上传指引</p>
+          <p class="mat-desc">两平台之上传步骤与资质闸门（内容分级、数据安全、隐私政策、主体资格与签名要求）。</p>
+        </div>
+        <div class="mat-act">
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-upload-guide-android.md" target="_blank" rel="noopener">Android</a>
+          <a class="btn-ghost" href="https://github.com/dazangjing/cyber_chanxiu/releases/download/v0.1.1/chanxiu-upload-guide-harmony.md" target="_blank" rel="noopener">鸿蒙</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ 安装须知 ═══ -->
   <section id="notes" class="section">
     <div class="section-head">
@@ -115,6 +219,8 @@
       <p><strong>iOS：</strong>本包为<strong>模拟器</strong>包（未签名）——
       可于模拟器安装；上真机须自行签名。</p>
       <p><strong>桌面：</strong>解压后取其中之应用（macOS／Apple Silicon）。</p>
+      <p><strong>鸿蒙：</strong>ArkWeb 工程源已备（后台提醒代理实现精确闹钟），
+      尚待装有鸿蒙 SDK 之机器编译出包，故本版暂未发布。</p>
       <p><strong>校验：</strong>各包附 <code>.sha256</code> 档，可核之：</p>
     </div>
     <pre class="code-block">shasum -a 256 -c chanxiu-web-0.1.1.zip.sha256</pre>

@@ -511,6 +511,54 @@ code {
 
 /* ── 版本变化（附录）───────────────────────────────────── */
 
+/* ── 应用图标（禅修页首屏）─────────────────────────────── */
+
+.app-icon {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  border: 1px solid var(--line-2);
+  margin: 0 0 18px;
+}
+
+/* 截图格：手机竖屏之比例，列数随屏宽而变 */
+.shots-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* ── 上架素材（禅修页）─────────────────────────────────── */
+
+.mat-list {
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  background: var(--bg);
+  border-top: 1px solid var(--line-2);
+}
+.mat-row:first-child { border-top: none; }
+.mat-main { min-width: 0; }
+.mat-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mat-desc { margin: 6px 0 0; color: var(--ink-2); font-size: 14px; }
+.mat-desc strong { font-weight: 600; color: var(--ink); }
+.mat-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.mat-act a { text-decoration: none; }
+
+@media (max-width: 720px) {
+  .shots-grid { grid-template-columns: repeat(2, 1fr); }
+  .mat-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
 .change-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

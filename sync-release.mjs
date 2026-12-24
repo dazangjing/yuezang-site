@@ -168,7 +168,9 @@ for (const product of PRODUCTS) {
     .replace(/data-current-version="[^"]*"/, `data-current-version="${version}"`)
     .replace(/(id="ver-badge"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
     .replace(/(id="hero-ver"[^>]*>)[^<]*(<)/, `$1v${version}$2`)
-    .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`);
+    .replace(/releases\/tag\/v\d+\.\d+\.\d+/g, `releases/tag/v${version}`)
+    // 上架素材（logo、截图、文案）之直链亦随版本而变
+    .replace(/releases\/download\/v\d+\.\d+\.\d+/g, `releases/download/v${version}`);
   if (!hasMarkers) {
     console.warn(`警告：${product.page} 未匹配到版本标记（data-current-version／ver-badge）—— 跳过，请核对其标记`);
   } else if (updated === html) {
