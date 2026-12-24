@@ -33,6 +33,10 @@ yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用
   ⚠ **增删字段须升契约之次版本号**（`1.x.0`）。
 - **生成**：`node tools/release-doc.mjs --meta <档>`（或 `--all` 重建全部）；
   由 `sync-release.mjs --meta <档>` 自动调用。
+- **版式**：发行说明页**与站内诸页同款** —— 样式取站内之 `css/style.css`
+  （非另起一套），结构亦复用站内既有之类（`site-header`／`hero`／`section`／
+  `feature-list`／`market-list`／`pkg-table`／`change-list`／`stats-grid`／
+  `doc-table`／`site-footer`）；**一级菜单恒列阅藏与禅修，二者互链**。
 - **所陈**：项目基本介绍、应用截图、安装包（下载地址与 SHA-256）、
   下载渠道（GitHub／百度网盘／应用市场）、本次更新之功能清单、
   藏经（产品特有）概要、版权声明、开发者声明、官网／微信公共号／GitHub
