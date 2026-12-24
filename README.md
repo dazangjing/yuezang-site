@@ -1,13 +1,7 @@
 # yuezang-site · 发布站
 
-**阅藏经之发布站** —— 收录各产品之发行件（安装包、发行说明、下载渠道），
-并生成本站之落地首页。静态站点，**无框架、无构建依赖**（Node 仅用于生成），
-部署于 <https://www.yuezangjing.com>（托管於腾讯云 COS，非 GitHub Pages）。
+**阅藏经之发布站** —— 产品发行件（安装包、发行说明、下载渠道），并生成本站之落地首页。静态站点，**无框架、无构建依赖**（Node 仅用于生成）
 
-本站原为 `dazangjing/sutra-web` 仓库之子目录 `sutra-release/`，
-现已**独立为新工程 `dazangjing/yuezang-site`**（2026-12-23）。
-yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用本仓库
-之 `sync-release.mjs`，收录元数据、重生成版本页并推送。
 
 ## 收录之产品
 
@@ -16,9 +10,7 @@ yuezangjing 发版时，其发布管线（`release.mjs` 第 7 步）自动调用
 | **阅藏** | [dazangjing/sutra-web](https://github.com/dazangjing/sutra-web) | 完全公开的中文简体佛学阅读软件：桌面端（macOS / Windows）与移动端（Android / iOS / 鸿蒙）**两端一体**，内置 CBETA 大藏经全量语料，**完全离线可用** —— 不联网、不上传、不追踪、不收费 |
 | **禅修** | [dazangjing/cyber_chanxiu](https://github.com/dazangjing/cyber_chanxiu) | 把《禅七仪规》拆成原子法仪单元，装配成可执行的作息闹钟，并让执行者始终有话可说 |
 
-⚠ **产品之事实（版本、安装包、语料统计、功能、变更记录等）皆不在此 README**
-—— 一切以**线上版本页**为准（`releases/<产品>_v<版本>.html`），
-由发布元数据自动生成，不在此处抄录，以免与线上相左。
+
 
 ## 站点之骨架
 
