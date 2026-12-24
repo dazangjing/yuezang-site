@@ -548,6 +548,23 @@ code {
   text-align: center;
 }
 
+/* ── 项目图标之链接（落地首页）──────────────────────────
+   图标可点，入其项目页 */
+
+.project-logo {
+  display: block;
+  width: fit-content;
+  border-radius: 20px;
+}
+.project-logo .app-icon {
+  margin-bottom: 18px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.project-logo:hover .app-icon {
+  border-color: var(--jade);
+  transform: translateY(-1px);
+}
+
 /* ── 应用图标（禅修页首屏）─────────────────────────────── */
 
 .app-icon {
