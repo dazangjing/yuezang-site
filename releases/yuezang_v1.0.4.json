@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T08:03:56.598Z",
+  "generatedAt": "2026-12-24T08:57:49.312Z",
   "product": {
     "id": "yuezang",
     "name": "阅藏",
@@ -224,6 +224,14 @@
       "characters": 232743071,
       "divisions": 27,
       "canons": 22
+    },
+    "statLabels": {
+      "works": "篇目（简体版）",
+      "files": "分档文件",
+      "volumes": "卷",
+      "characters": "字",
+      "divisions": "部类",
+      "canons": "藏经种数"
     },
     "divisions": [
       {
