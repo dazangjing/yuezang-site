@@ -1,0 +1,10 @@
+# yuezang-site · robots.txt
+# 静态站点，允许搜索引擎抓取全部公开页面。
+
+User-agent: *
+Allow: /
+
+# 抓取频率：静态页无变动负担，宽松即可
+Crawl-delay: 1
+
+Sitemap: https://www.yuezangjing.com/sitemap.xml

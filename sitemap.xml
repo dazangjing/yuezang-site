@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  yuezang-site · sitemap.xml
+  静态站点之页面清单。版本页一版一页，旧版保留归档。
+
+  维护约定（勿手改生成物）：
+  - 本文件为手工维护清单（站点页面极少，且有归档语义）。
+  - 新增版本页时，追加一条 url 元素，lastmod 填该版本发布日。
+  - 页面地址须与实际部署路径一致（线上托管於腾讯云 COS，路径同仓库根）。
+  - 校验：curl -s https://www.yuezangjing.com/sitemap.xml 然后以 XML 解析器校验。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.yuezangjing.com/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.yuezangjing.com/releases/yuezang_v1.0.4.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yuezangjing.com/releases/chanxiu_v0.1.1.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.yuezangjing.com/copyright.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.yuezangjing.com/privacy.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.yuezangjing.com/chanxiu-privacy.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
