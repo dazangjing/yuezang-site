@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.yuezangjing.com/schemas/release-v1.schema.json",
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-12-24T10:52:32.352Z",
+  "generatedAt": "2026-12-28T03:02:23.719Z",
   "product": {
     "id": "yuezang",
     "name": "阅藏",
@@ -218,7 +218,6 @@
   ],
   "canon": {
     "name": "大藏经",
-    "figure": "public/sutra-lineage.webp",
     "summary": "语料依 CBETA 中華電子佛典協會 XML P5 整理本录入，繁体底本逐字未改，简体阅读版由繁体版转换而来。除大正藏主干外，并收《卍续藏》《嘉兴藏》系统诸本、藏外佛教文献、北朝石刻拓片、房山石经、国家图书馆善本佛典，以及南传与近代撰述，构成一部可互补参校的阅读本。\n\n经文正文之授权为 CBETA 之 CC BY-NC-SA 4.0（全库适用，无一例外）；「阅藏经」（本软件）自身之代码与编排成果另按 MIT 或 Apache-2.0 双许可释出 —— 二者不可混同。",
     "totals": {
       "works": 4745,
@@ -236,6 +235,7 @@
       "divisions": "部类",
       "canons": "藏经种数"
     },
+    "figure": "public/sutra-lineage.webp",
     "divisions": [
       {
         "name": "阿含部",
@@ -459,6 +459,12 @@
       }
     ]
   },
+  "installNotes": [
+    "**Windows 7 / 8 / 8.1：** 阅藏桌面版须 Windows 10（1803）及以上。旧版 Windows 上既装不上 WebView2 运行时（安装时会报「无法找到入口 PackageIdFromFullName 于动态链接库 KERNEL32.dll 上」），程序亦无法启动。请升级系统，或改用 Android / iOS / 鸿蒙版（功能相同，完全离线）。",
+    "**鸿蒙：** 下载所得为 `.app.zip` —— 须先解压，再安装其中的 `.app`。",
+    "**iOS：** 当前之 IPA 未签名，不能直接安装 —— 须自行签名后方可装机。",
+    "**校验：** 各安装包之 SHA-256 见「全部安装包」一节 —— 下载后请核之，其值取自 GitHub Release 资产之 `digest`（即发布时所上传者，与读者下载所得一致）。"
+  ],
   "legal": {
     "copyright": [
       "本节说明「阅藏经」（本软件）自身之著作权归属与许可条件；经文正文之授权另见「内容来源」，二者不可混同。",
@@ -521,11 +527,5 @@
         "note": "藏经来源脉络图"
       }
     ]
-  },
-  "installNotes": [
-    "**Windows 7 / 8 / 8.1：** 阅藏桌面版须 Windows 10（1803）及以上。旧版 Windows 上既装不上 WebView2 运行时（安装时会报「无法找到入口 PackageIdFromFullName 于动态链接库 KERNEL32.dll 上」），程序亦无法启动。请升级系统，或改用 Android / iOS / 鸿蒙版（功能相同，完全离线）。",
-    "**鸿蒙：** 下载所得为 `.app.zip` —— 须先解压，再安装其中的 `.app`。",
-    "**iOS：** 当前之 IPA 未签名，不能直接安装 —— 须自行签名后方可装机。",
-    "**校验：** 各安装包之 SHA-256 见「全部安装包」一节 —— 下载后请核之，其值取自 GitHub Release 资产之 `digest`（即发布时所上传者，与读者下载所得一致）。"
-  ]
+  }
 }
