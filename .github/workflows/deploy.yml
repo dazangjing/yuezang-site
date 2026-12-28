@@ -1,0 +1,143 @@
+name: 构建并发布站点
+
+# ⚠ **线上 `www.yuezangjing.com` 托管於腾讯云 COS**（非 GitHub Pages）——
+# 故本工作流之「发布」为上传至 COS；Pages 即使部署成功亦不显现于该域名。
+# 部署脚本见 `deploy-cos.sh`（须 coscli ＋ COS 凭据，见其注释）。
+
+on:
+  # 阅藏发版后由 `dazangjing/sutra-web` 之 `release.mjs` 触发
+  # （release 上传并定稿之后）
+  repository_dispatch:
+    types: [release-published]
+  # 手动触发（补跑、或禅修单独发版时）
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '产品 release 之 tag（如 v1.0.5）；留空则取最新正式 release'
+        required: false
+        type: string
+      dry_run:
+        description: '只构建与提交，不发布至 COS'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write # 提交同步之结果（清单、版本页、发行说明、首页链接）
+
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: 构建并发布
+    runs-on: ubuntu-latest
+    env:
+      # 阅藏之工程（发布元数据与预览图皆自其 release 取）
+      PRODUCT_REPO: dazangjing/sutra-web
+      TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: 检出站点仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 定 tag（未指定则取产品之最新正式 release）
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TAG}" ]; then
+            TAG="$(gh release list -R "$PRODUCT_REPO" --exclude-drafts --exclude-pre-releases \
+              --limit 1 --json tagName --jq '.[0].tagName')"
+          fi
+          if [ -z "${TAG}" ]; then
+            echo "::error::未能确定产品之 release tag（手动触发时可用 inputs.tag 指定）"
+            exit 1
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "采用 tag：${TAG}"
+
+      # ⚠ **发布元数据（release json）由产品工程交付** —— 站点不反查
+      # 产品工程之内部资料，一切事实由该 json 陈述（接口唯此一档）。
+      # 故此档取自产品之 release 资产（产品发版时随安装包一并上传）。
+      - name: 取发布元数据与预览图（自产品之 release 资产）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/meta" "$RUNNER_TEMP/assets"
+          gh release download "${{ steps.tag.outputs.tag }}" -R "$PRODUCT_REPO" \
+            --pattern 'yuezang_v*.json' --dir "$RUNNER_TEMP/meta"
+          gh release download "${{ steps.tag.outputs.tag }}" -R "$PRODUCT_REPO" \
+            --pattern 'preview-*.jpg' --dir "$RUNNER_TEMP/assets"
+          ls -l "$RUNNER_TEMP/meta" "$RUNNER_TEMP/assets"
+
+      - name: 同步发布清单并收录元数据
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          meta="$(ls "$RUNNER_TEMP"/meta/yuezang_v*.json | head -1)"
+          node sync-release.mjs \
+            --tag "${{ steps.tag.outputs.tag }}" \
+            --meta "$meta" \
+            --assets "$RUNNER_TEMP/assets" \
+            --no-push
+
+      - name: 构建（依 releases/ 下之 release json 重生成全部版本页与发行说明）
+        run: npm run build
+
+      - name: 测试（清单解析、版本页生成、站内链接）
+        run: npm test
+
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 重生成版本页与发行说明 —— ${{ steps.tag.outputs.tag }}"
+          fi
+          git push origin HEAD:main
+
+      - name: 发布至腾讯云 COS
+        if: ${{ env.DRY_RUN != 'true' }}
+        env:
+          COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+          COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+          COS_REGION: ${{ secrets.COS_REGION }}
+          COS_BUCKET: ${{ secrets.COS_BUCKET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${COS_SECRET_ID}" ] || [ -z "${COS_SECRET_KEY}" ]; then
+            echo "::warning::未配置 COS 凭据（secrets.COS_SECRET_ID／COS_SECRET_KEY）—— 跳过线上发布。"
+            echo "::warning::站点内容已提交入 main；可事后手动部署：bash deploy-cos.sh --clean"
+            exit 0
+          fi
+          # coscli（Homebrew 无此 formula，须自官方 releases 取二进制）
+          ver="$(curl -fsSL https://api.github.com/repos/tencentyun/coscli/releases/latest | jq -r .tag_name)"
+          curl -fsSL -o /tmp/coscli \
+            "https://github.com/tencentyun/coscli/releases/download/${ver}/coscli-${ver}-linux-amd64"
+          chmod +x /tmp/coscli
+          export PATH="/tmp:${PATH}"
+          bash deploy-cos.sh --clean
+
+      - name: 摘要
+        if: always()
+        run: |
+          {
+            echo "### 站点构建发布"
+            echo ""
+            echo "- tag：${{ steps.tag.outputs.tag }}"
+            echo "- 运行链接：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -250,6 +250,7 @@
           "label": { "type": "string", "description": "渠道之显示名。" },
           "url": { "type": "string", "description": "渠道之地址。" },
           "note": { "type": "string", "description": "说明（如提取码、文件名）。" },
+          "code": { "type": "string", "description": "提取码（如百度网盘之 `pwd`）—— 读者可一键复制。" },
           "platform": { "type": "string", "description": "所对之平台（应用市场类多用）。" }
         }
       }
