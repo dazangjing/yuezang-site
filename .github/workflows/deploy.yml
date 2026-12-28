@@ -120,9 +120,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${COS_SECRET_ID}" ] || [ -z "${COS_SECRET_KEY}" ]; then
-            echo "::warning::未配置 COS 凭据（secrets.COS_SECRET_ID／COS_SECRET_KEY）—— 跳过线上发布。"
-            echo "::warning::站点内容已提交入 main；可事后手动部署：bash deploy-cos.sh --clean"
-            exit 0
+            echo "::error::未配置 COS 凭据（secrets.COS_SECRET_ID／COS_SECRET_KEY／COS_REGION／COS_BUCKET）"
+            echo "站点内容已提交入 main；线上仍旧版 —— 请配置上述 secrets 后重跑本工作流。"
+            exit 1
           fi
           # coscli（Homebrew 无此 formula，须自官方 releases 取二进制）
           ver="$(curl -fsSL https://api.github.com/repos/tencentyun/coscli/releases/latest | jq -r .tag_name)"
