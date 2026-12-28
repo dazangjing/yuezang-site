@@ -68,6 +68,30 @@ copyright.html            许可与授权
 - **下载地址**：一律取**已发布之正式链接**（GitHub Releases 直链，校验值
   取自资产之 `digest`）—— 不另生成本地安装包链接。
 
+## 发布（CI 自动）
+
+**阅藏发版之后，本站之构建与发布自动触发** —— 产品工程
+（`dazangjing/sutra-web`）于 release 上传并定稿之后，以
+`repository_dispatch`（事件 `release-published`）触发本仓之
+`.github/workflows/deploy.yml`，其：
+
+1. 自产品之 release 取**发布元数据**（`yuezang_v<版本>.json`）与
+   **预览图**（`preview-*.jpg`）—— 二者皆为 release 之资产；
+2. 跑 `sync-release.mjs`（收录元数据、同步正式清单、重生成版本页与
+   发行说明、更新首页链接）并 commit＋push；
+3. 跑 `npm run build` 与 `npm test`；
+4. 上传至**腾讯云 COS**（线上域名自此读取；GitHub Pages 之部署不显现
+   于该域名）。
+
+⚠ **须配置 secrets** —— `COS_SECRET_ID`、`COS_SECRET_KEY`、
+`COS_REGION`、`COS_BUCKET`（仓库或组织级）；缺之则工作流**报错退出**
+（线上仍旧版而无人知，正是此流程所要消除之坑）。
+手动补跑：`gh workflow run deploy.yml -f tag=v<版本>`。
+
+⚠ **本地不再同步站点内容** —— 曩者于产品工程本地跑 `sync-release.mjs`，
+而线上发布另须手动跑 `deploy-cos.sh`（两事两处人做，漏一处则线上仍是
+旧版）。今二者皆归本仓之 CI。
+
 ## 构建手册
 
 ```bash
