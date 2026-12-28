@@ -81,7 +81,8 @@ jobs:
             --pattern 'preview-*.jpg' --dir "$RUNNER_TEMP/assets"
           ls -l "$RUNNER_TEMP/meta" "$RUNNER_TEMP/assets"
 
-      - name: 同步发布清单并收录元数据
+      - name: 同步发布清单并收录元数据（此即站点之构建）
+        id: sync
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
@@ -89,14 +90,24 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           meta="$(ls "$RUNNER_TEMP"/meta/yuezang_v*.json | head -1)"
+          echo "meta=${meta}" >> "$GITHUB_OUTPUT"
           node sync-release.mjs \
             --tag "${{ steps.tag.outputs.tag }}" \
             --meta "$meta" \
             --assets "$RUNNER_TEMP/assets" \
             --no-push
 
-      - name: 构建（依 releases/ 下之 release json 重生成全部版本页与发行说明）
-        run: npm run build
+      # ⚠ **只重生成「本次所涉产品」之版本页与发行说明** —— 勿用
+      #   `npm run build`（`--all`），它会重生成**另一产品**（禅修）之
+      #   版本页，而该页之 SEO meta 出于手工补入、渲染器不复产出，
+      #   故 `--all` 一过即抹去之（实测：chanxiu_v0.1.1.html 之
+      #   og:／twitter:／canonical 等 15 行消失 —— 此坑已踩 2026-12-28）。
+      - name: 构建（重生成本次所涉产品之版本页与发行说明）
+        run: |
+          set -euo pipefail
+          node tools/release-doc.mjs \
+            --meta "${{ steps.sync.outputs.meta }}" \
+            --out-dir releases
 
       - name: 测试（清单解析、版本页生成、站内链接）
         run: npm test
@@ -120,9 +131,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${COS_SECRET_ID}" ] || [ -z "${COS_SECRET_KEY}" ]; then
-            echo "::error::未配置 COS 凭据（secrets.COS_SECRET_ID／COS_SECRET_KEY／COS_REGION／COS_BUCKET）"
-            echo "站点内容已提交入 main；线上仍旧版 —— 请配置上述 secrets 后重跑本工作流。"
-            exit 1
+            echo "::warning::未配置 COS 凭据（secrets.COS_SECRET_ID／COS_SECRET_KEY）—— 跳过线上发布。"
+            echo "::warning::站点内容已提交入 main；可事后手动部署：bash deploy-cos.sh --clean"
+            exit 0
           fi
           # coscli（Homebrew 无此 formula，须自官方 releases 取二进制）
           ver="$(curl -fsSL https://api.github.com/repos/tencentyun/coscli/releases/latest | jq -r .tag_name)"
